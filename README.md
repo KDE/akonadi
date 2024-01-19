@@ -10,18 +10,18 @@ access the data managed by the server.
 ## Client Libraries ##
 
 If you are an application developer and want to access and interact with data
-stored in Akonadi, you should read the [Akonadi client libraries documentation](@ref client_libraries).
+stored in Akonadi, you should read the [Akonadi client libraries documentation](docs/client_libraries.md).
 
 ## Akonadi Server ##
 
 If you are interested in working on the Akonadi framework itself, you can read
 more about the internals of the Akonadi Server and the protocol in the
-[Akonadi server documentation](@ref server).
+[Akonadi server documentation](docs/server.md).
 
 ## History ##
 
-You can also read a bit more about [history of Akonadi](@ref history)
+You can also read a bit more about [history of Akonadi](docs/history.md)
 
 ## Implementation details ##
 
-* [Tags](@ref tags)
+* [Tags](docs/tags.md)
