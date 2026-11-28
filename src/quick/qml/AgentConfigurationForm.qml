@@ -35,7 +35,12 @@ FormCard.FormCard {
         onErrorOccurred: (error) => (root.QQC2.ApplicationWindow.window as Kirigami.ApplicationWindow).showPassiveNotification(error)
         onConfigurationRequested: (session) => {
             const stack = (root.QQC2.ApplicationWindow.window as Kirigami.ApplicationWindow).pageStack;
-            const page = stack.pushDialogLayer(session.page, {configuration: session});
+            const page = stack.pushDialogLayer(session.page, {
+                configuration: session,
+            }, {
+                width: Kirigami.Units.gridUnit * 25,
+                height: Kirigami.Units.gridUnit * 40,
+            });
             if (!page) {
                 session.cancel();
                 return;
