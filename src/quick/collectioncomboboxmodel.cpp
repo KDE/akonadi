@@ -68,7 +68,10 @@ public:
             Q_UNUSED(start)
             Q_UNUSED(end)
             if (mDefaultCollectionId < 0) { // Once collections load set a non-invalid default
-                mDefaultCollectionId = mRightsFilterModel->data(mRightsFilterModel->index(0, 0), EntityTreeModel::CollectionIdRole).toLongLong();
+                const auto firstCollectionIndex = mRightsFilterModel->index(0, 0);
+                if (firstCollectionIndex.isValid()) {
+                    mDefaultCollectionId = mRightsFilterModel->data(firstCollectionIndex, EntityTreeModel::CollectionIdRole).toLongLong();
+                }
             }
             scanSubTree();
         });
