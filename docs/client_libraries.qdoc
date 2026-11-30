@@ -191,7 +191,7 @@
     \code
     Collection col;
     // This collection can contain events and nested collections.
-    col.setContentMimetypes({Akonadi::Collection::mimeType(), QStringLiteral("text/calendar")});
+    col.setContentMimeTypes({Akonadi::Collection::mimeType(), QStringLiteral("text/calendar")});
     \endcode
 
     This system makes it simple to create PIM applications. For example, to create an application for viewing and editing events, you simply need to tell Akonadi to retrieve all items matching the mimetype 'text/calendar'.
@@ -202,7 +202,7 @@
     In order to avoid typos, improve readability, and to encapsulate the correct mimetypes for particular pim items, many of the standard classes have an accessor for the kind of mimetype the can handle. For example, you can use KMime::Message::mimeType() for emails, KContacts::Addressee::mimeType() for contacts etc. It makes sense to define a similar static function in your own types.
 
     \code
-    col.setContentMimetypes({Akonadi::Collection::mimeType(), KContacts::Addressee::mimeType(), KMime::Message::mimeType()});
+    col.setContentMimeTypes({Akonadi::Collection::mimeType(), KContacts::Addressee::mimeType(), KMime::Message::mimeType()});
     \endcode
 
     \target models_and_views
@@ -270,7 +270,8 @@
     Or, create a flat model of items from the root collection and its child collections. Use \l{Akonadi::EntityTreeModel::setCollectionFetchStrategy()}:
 
     \code
-    entityTree->setRootCollection(myCollection);
+    monitor->setCollectionMonitored(Akonadi::Collection::root(), false);
+    monitor->setCollectionMonitored(myCollection);
     entityTree->setCollectionFetchStrategy(Akonadi::EntityTreeModel::FetchCollectionsMerged);
     \endcode
 
@@ -301,7 +302,8 @@
     descProxy->setSourceModel(entityTree);
 
     // #### This is new
-    descProxy->setDisplayAncestorData(true, QLatin1StringView(" / "));
+    descProxy->setDisplayAncestorData(true);
+    descProxy->setAncestorSeparator(QStringLiteral(" / "));
 
     view->setModel(descProxy);
     \endcode
