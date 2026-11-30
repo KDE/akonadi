@@ -1,8 +1,34 @@
 /*!
     \page akonadi-index.html
-    \title AkonadiCore
+    \title Akonadi Framework
 
-    PIM Storage Framework
+    Akonadi aims to be an extensible cross-desktop storage service for PIM data
+    and meta data providing concurrent read, write, and query access.
+    It provides unique desktop-wide object identification and retrieval.
+
+    Akonadi framework provides two parts: the server, and client libraries to
+    access the data managed by the server.
+
+    \section1 Client Libraries
+
+    If you are an application developer and want to access and interact with data
+    stored in Akonadi, you should read the \l{akonadi-client-libraries.html}{Akonadi client libraries documentation}.
+
+    \section1 Akonadi Server
+
+    If you are interested in working on the Akonadi framework itself, you can read
+    more about the internals of the Akonadi Server and the protocol in the
+    \l{server}{Akonadi server documentation}.
+
+    \section1 History
+
+    You can also read a bit more about \l{history}{history of Akonadi}
+
+    \section1 Implementation details
+
+    \list
+        \li \l{tags}{Tags}
+    \endlist
 
     \section1 Using the Module
 

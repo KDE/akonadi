@@ -112,16 +112,19 @@ headers += \
     tagfetchscope.h \
     tagsync.h \
     trashsettings.h
-sourcedirs += .
+sourcedirs += . ../../docs
+imagedirs += ../../docs/images
 
 outputformats = HTML
 
 depends += \
     qtcore \
+    qtgui \
+    kitemmodels \
     akonadiagentbase \
     akonadiwidgets
 
-navigation.landingpage = "AkonadiCore"
+navigation.landingpage = "Akonadi Framework"
 
 qhp.projects            = akonadicore
 
