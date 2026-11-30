@@ -25,7 +25,7 @@ namespace Akonadi
 class ResourceBasePrivate;
 
 /*!
- * \short The base class for all Akonadi resources.
+ * \brief The base class for all Akonadi resources.
  *
  * This class should be used as a base class by all resource agents,
  * because it encapsulates large parts of the protocol between
@@ -707,16 +707,22 @@ protected:
     friend class ::ResourceState;
 
     /*!
+     * \enum Akonadi::ResourceBase::SchedulePriority
+     *
      * Describes the scheduling priority of a task that has been queued
      * for execution.
      *
-     * \see scheduleCustomTask
+     * \value Prepend The task will be executed as soon as the current task has finished.
+     * \value AfterChangeReplay The task is scheduled after the last ChangeReplay task in the queue.
+     * \value Append The task will be executed after all tasks currently in the queue are finished.
+     *
+     * \sa scheduleCustomTask()
      * \since 4.4
      */
     enum SchedulePriority {
-        Prepend, ///< The task will be executed as soon as the current task has finished.
-        AfterChangeReplay, ///< The task is scheduled after the last ChangeReplay task in the queue
-        Append ///< The task will be executed after all tasks currently in the queue are finished
+        Prepend,
+        AfterChangeReplay,
+        Append
     };
 
     /*!

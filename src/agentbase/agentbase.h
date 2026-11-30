@@ -35,7 +35,7 @@ class AgentBasePrivate;
 class ChangeRecorder;
 
 /*!
- * \short The base class for all Akonadi agents and resources.
+ * \brief The base class for all Akonadi agents and resources.
  *
  * This class is a base class for all Akonadi agents, which covers the real
  * agent processes and all resources.
@@ -81,7 +81,7 @@ public:
      * \class Akonadi::AgentBase::AKONADIAGENTBASE_DEPRECATED
      * \inmodule AkonadiAgentBase
      * \inheaderfile Akonadi/AgentBase
-     * \short The interface for reacting on monitored or replayed changes.
+     * \brief The interface for reacting on monitored or replayed changes.
      *
      * The Observer provides an interface to react on monitored or replayed changes.
      *
@@ -413,14 +413,21 @@ public:
     };
 
     /*!
+     * \enum Akonadi::AgentBase::Status
+     *
      * This enum describes the different states the
      * agent can be in.
+     *
+     * \value Idle The agent is currently doing nothing.
+     * \value Running The agent is working on something.
+     * \value Broken The agent encountered an error state.
+     * \value NotConfigured The agent is lacking required configuration.
      */
     enum Status {
-        Idle = 0, ///< The agent does currently nothing.
-        Running, ///< The agent is working on something.
-        Broken, ///< The agent encountered an error state.
-        NotConfigured ///< The agent is lacking required configuration
+        Idle = 0,
+        Running,
+        Broken,
+        NotConfigured
     };
 
     /*!

@@ -20,7 +20,7 @@ class Item;
  * \class Akonadi::DifferencesAlgorithmInterface
  * \inmodule AkonadiCore
  * \inheaderfile Akonadi/DifferencesAlgorithmInterface
- * \short An interface to find out differences between two Akonadi objects.
+ * \brief An interface to find out differences between two Akonadi objects.
  *
  * \author Tobias Koenig <tokoe@kde.org>
  * \since 4.6

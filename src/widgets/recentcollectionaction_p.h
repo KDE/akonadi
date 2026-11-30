@@ -14,7 +14,7 @@ class QMenu;
 class QAbstractItemModel;
 class QAction;
 /**
- * \short A class to manage recent selected folder.
+ * \brief A class to manage recent selected folder.
  *
  * \author Montel Laurent <montel@kde.org>
  * \since 4.8

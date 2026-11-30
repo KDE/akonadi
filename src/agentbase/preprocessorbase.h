@@ -21,7 +21,7 @@ class ItemFetchScope;
 class PreprocessorBasePrivate;
 
 /*!
- * \short The base class for all Akonadi preprocessor agents.
+ * \brief The base class for all Akonadi preprocessor agents.
  *
  * This class should be used as a base class by all preprocessor agents
  * since it encapsulates large parts of the protocol between

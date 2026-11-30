@@ -23,7 +23,7 @@ class TransportResourceBasePrivate;
   * \inheaderfile Akonadi/TransportResourceBase
   * \inmodule AkonadiAgentBase
   *
-  * \short Resource implementing mail transport capability.
+  * \brief Resource implementing mail transport capability.
   *
   * This class allows a resource to provide mail transport (i.e. sending
   * mail). A resource than can provide mail transport inherits from both

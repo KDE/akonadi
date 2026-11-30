@@ -18,7 +18,7 @@ class Item;
  * \class Akonadi::GidExtractorInterface
  * \inmodule AkonadiCore
  * \inheaderfile Akonadi/GidExtractorInterface
- * \short An interface to extract the GID of an object contained in an akonadi item.
+ * \brief An interface to extract the GID of an object contained in an akonadi item.
  *
  * \author Christian Mollekopf <mollekopf@kolabsys.com>
  * \since 4.11

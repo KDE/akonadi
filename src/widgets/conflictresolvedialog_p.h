@@ -17,7 +17,7 @@ class QTextBrowser;
 namespace Akonadi
 {
 /**
- * \short A dialog to ask the user for a resolve strategy for conflicts.
+ * \brief A dialog to ask the user for a resolve strategy for conflicts.
  *
  * \author Tobias Koenig <tokoe@kde.org>
  */

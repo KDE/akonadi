@@ -175,11 +175,11 @@
     \target collections_and_items
     \section2 Collections and Items
 
-    In the Akonadi concept, Items are individual objects of PIM data, e.g. emails, contacts, events, notes etc. The data in an item is stored in a typed payload. For example, if an Akonadi Item holds a contact, the contact is available as a KABC::Addressee:
+    In the Akonadi concept, Items are individual objects of PIM data, e.g. emails, contacts, events, notes etc. The data in an item is stored in a typed payload. For example, if an Akonadi Item holds a contact, the contact is available as a KContacts::Addressee:
 
     \code
-    if (item.hasPayload<KABC::Addressee>()) {
-        KABC::Addressee addr = item.payload<KABC::Addressee>();
+    if (item.hasPayload<KContacts::Addressee>()) {
+        KContacts::Addressee addr = item.payload<KContacts::Addressee>();
         // use addr in some way...
     }
     \endcode
@@ -191,8 +191,7 @@
     \code
     Collection col;
     // This collection can contain events and nested collections.
-    col.setContentMimetypes({ Akonadi::Collection::mimeType(),
-                              QStringLiteral("text/calendar") });
+    col.setContentMimetypes({Akonadi::Collection::mimeType(), QStringLiteral("text/calendar")});
     \endcode
 
     This system makes it simple to create PIM applications. For example, to create an application for viewing and editing events, you simply need to tell Akonadi to retrieve all items matching the mimetype 'text/calendar'.
@@ -200,12 +199,10 @@
     \target convenience_mimetype_accessors
     \section2 Convenience Mimetype Accessors
 
-    In order to avoid typos, improve readability, and to encapsulate the correct mimetypes for particular pim items, many of the standard classes have an accessor for the kind of mimetype the can handle. For example, you can use KMime::Message::mimeType() for emails, KABC::Addressee::mimeType() for contacts etc. It makes sense to define a similar static function in your own types.
+    In order to avoid typos, improve readability, and to encapsulate the correct mimetypes for particular pim items, many of the standard classes have an accessor for the kind of mimetype the can handle. For example, you can use KMime::Message::mimeType() for emails, KContacts::Addressee::mimeType() for contacts etc. It makes sense to define a similar static function in your own types.
 
     \code
-    col.setContentMimetypes({ Akonadi::Collection::mimeType(),
-                              KABC::Addressee::mimeType(),
-                              KMime::Message::mimeType() });
+    col.setContentMimetypes({Akonadi::Collection::mimeType(), KContacts::Addressee::mimeType(), KMime::Message::mimeType()});
     \endcode
 
     \target models_and_views
@@ -225,7 +222,7 @@
     collectionTree->setSourceModel(mailModel);
     // Filter out everything that is not a collection.
     collectionTree->addMimeTypeInclusionFilter(Akonadi::Collection::mimeType());
-    collectionTree->setHeaderSet(Akonadi::EntityTreeModel::CollectionTreeHeaders);
+    collectionTree->setHeaderGroup(Akonadi::EntityTreeModel::CollectionTreeHeaders);
 
     collectionView = new Akonadi::EntityTreeView(this);
     collectionView->setModel(collectionTree);
@@ -234,7 +231,7 @@
     itemList->setSourceModel(mailModel);
     // Filter out collections
     itemList->addMimeTypeExclusionFilter(Akonadi::Collection::mimeType());
-    itemList->setHeaderSet(Akonadi::EntityTreeModel::ItemListHeaders);
+    itemList->setHeaderGroup(Akonadi::EntityTreeModel::ItemListHeaders);
 
     itemView = new Akonadi::EntityTreeView(this);
     itemView->setModel(itemList);
@@ -252,7 +249,7 @@
     monitor->setCollectionMonitored(Akonadi::Collection::root());
     monitor->setMimeTypeMonitored(MyEntity::mimeType());
 
-    Akonadi::Session *session = new Akonadi::Session(QByteArray("MyEmailApp-") + QByteArray::number(qrand()), this);
+    Akonadi::Session *session = new Akonadi::Session(QByteArray("MyEmailApp-") + QUuid::createUuid().toByteArray(), this);
     monitor->setSession(session);
 
     Akonadi::EntityTreeModel *entityTree = new Akonadi::EntityTreeModel(monitor, this);
@@ -270,17 +267,17 @@
 
     \image entitytreemodel-collections.png "A plain EntityTreeModel which does not fetch items."
 
-    Or, create a model of only items and not child collections. Use \l{Akonadi::EntityTreeModel::setCollectionFetchStrategy()}:
+    Or, create a flat model of items from the root collection and its child collections. Use \l{Akonadi::EntityTreeModel::setCollectionFetchStrategy()}:
 
     \code
     entityTree->setRootCollection(myCollection);
-    entityTree->setCollectionFetchStrategy(Akonadi::EntityTreeModel::FetchNoCollections);
+    entityTree->setCollectionFetchStrategy(Akonadi::EntityTreeModel::FetchCollectionsMerged);
     \endcode
 
     Or, to create a model which includes items and first level collections:
 
     \code
-    entityTree->setCollectionFetchStrategy(Akonadi::EntityTreeModel::FetchFirstLevelCollections);
+    entityTree->setCollectionFetchStrategy(Akonadi::EntityTreeModel::FetchFirstLevelChildCollections);
     \endcode
 
     The items in the model can also be inserted lazily for performance reasons. The Collection tree is always built immediately.
@@ -321,7 +318,7 @@
     // #### This is new.
     Akonadi::EntityMimeTypeFilterModel *filterModel = new Akonadi::EntityMimeTypeFilterModel(this);
     filterModel->setSourceModel(descProxy);
-    filterModel->setExclusionFilter({ Akonadi::Collection::mimeType() });
+    filterModel->addMimeTypeExclusionFilter(Akonadi::Collection::mimeType());
 
     view->setModel(filterModel);
     \endcode
@@ -340,7 +337,7 @@
 
     \code
     entityTree->setIncludeRootCollection(true);
-    entityTree->setRootCollectionDisplayName(i18nc("Name of top level for all collections in the application", "[All]"))
+    entityTree->setRootCollectionDisplayName(i18nc("Name of top level for all collections in the application", "[All]"));
     \endcode
 
     \image entitytreemodel-showrootwithname.png "An EntityTreeModel showing Collection::root with an application specific name."
@@ -352,14 +349,14 @@
     Akonadi::EntityMimeTypeFilterModel *collectionTree = new Akonadi::EntityMimeTypeFilterModel(this);
     collectionTree->setSourceModel(entityTree);
     // Filter to include collections only:
-    collectionTree->setInclusionFilter({ Akonadi:: Collection::mimeType() });
+    collectionTree->addMimeTypeInclusionFilter(Akonadi::Collection::mimeType());
     Akonadi::EntityTreeView *treeView = new Akonadi::EntityTreeView(this);
     treeView->setModel(collectionTree);
 
     Akonadi::EntityMimeTypeFilterModel *itemList = new Akonadi::EntityMimeTypeFilterModel(this);
     itemList->setSourceModel(entityTree);
     // Filter *out* collections
-    itemList->setExclusionFilter({ Akonadi::Collection::mimeType() });
+    itemList->addMimeTypeExclusionFilter(Akonadi::Collection::mimeType());
     Akonadi::EntityTreeView *listView = new Akonadi::EntityTreeView(this);
     listView->setModel(itemList);
     \endcode
@@ -482,20 +479,20 @@
     In this case, it makes more sense to use a normal qint64 as the internal identifier, and use the sign bit to determine if the identifier refers to a Collection or an Item. This is done in the implementation of \l{Akonadi::EntityTreeModel}{EntityTreeModel} to tell Collections and Items apart.
 
     \code
-    qstring getremoteidbyinternalidentifier(qint64 internalidentifier)
+    QString getRemoteIdByInternalIdentifier(qint64 internalIdentifier)
     {
-        // note:
-        // m_items is qhash<item::id, item>
-        // m_collections is qhash<collection::id, collection>
+        // Note:
+        // m_items is QHash<Item::Id, Item>
+        // m_collections is QHash<Collection::Id, Collection>
 
-        // if the id is negative, it refers to an item
+        // If the id is negative, it refers to an item
         // otherwise it refers to a collection.
 
-        if (internalidentifier < 0) {
-            // reverse the sign of the id before using it.
-            return m_items.value(-internalidentifier).remoteid();
+        if (internalIdentifier < 0) {
+            // Reverse the sign of the id before using it.
+            return m_items.value(-internalIdentifier).remoteId();
         } else {
-            return m_collections.value(internalidentifier).remoteid();
+            return m_collections.value(internalIdentifier).remoteId();
         }
     }
     \endcode
@@ -505,19 +502,34 @@
     \section3 Unordered Lists
     Collection and Item both provide a ::List to represent groups of objects. However the objects in the list are usually not ordered in any particular way, even though the API provides methods to work with an ordered list. It makes more sense to think of it as a Set instead of a list in most cases.
 
-    For example, when using an \l{Akonadi::ItemFetchJob}{ItemFetchJob} to fetch the items in a collection, the items could be in any order when returned from the job. The order that a \l{Akonadi::Monitor}{Monitor} emits notices of changes is also indeterminate. By using a Transaction however, it is sometimes possible to retrieve objects in order. Additionally, using s constructor overload in the \l{Akonadi::CollectionFetchJob}{CollectionFetchJob} it is possible to retrieve collections in a particular order.
+    For example, when using an \l{Akonadi::ItemFetchJob}{ItemFetchJob} to fetch the items in a collection, the items could be in any order when returned from the job. The order in which a \l{Akonadi::Monitor}{Monitor} emits change notifications is also indeterminate. If a particular order is required, arrange the results explicitly. This example returns collections in the order of the requested IDs:
 
     \code
     Collection::List getCollections(const QList<Collection::Id> &idsToGet)
     {
-        Collection::List getList;
-        for (Collection::Id id :  idsToGet) {
-            getList << Collection(id);
+        if (idsToGet.isEmpty()) {
+            return {};
         }
-        CollectionFetchJob *job = CollectionFetchJob(getList);
-        if (job->exec()) {
-            // job->collections() is in the same order as the ids in idsToGet.
+
+        CollectionFetchJob job(idsToGet, CollectionFetchJob::Base);
+        if (!job.exec()) {
+            return {};
         }
+
+        QHash<Collection::Id, Collection> collectionsById;
+        const Collection::List collections = job.collections();
+        for (const Collection &collection : collections) {
+            collectionsById.insert(collection.id(), collection);
+        }
+
+        Collection::List result;
+        for (Collection::Id id : idsToGet) {
+            const auto it = collectionsById.constFind(id);
+            if (it != collectionsById.cend()) {
+                result.append(it.value());
+            }
+        }
+        return result;
     }
     \endcode
 
@@ -529,7 +541,7 @@
 
     \target serializers
     \section1 Serializers
-    Serializers provide the functionality of converting raw data, for example from a file, to a strongly typed object of PIM data. For example, the addressee serializer reads data from a file and creates a KABC::Addressee object.
+    Serializers provide the functionality of converting raw data, for example from a file, to a strongly typed object of PIM data. For example, the addressee serializer reads data from a file and creates a KContacts::Addressee object.
 
     New serializers can also easily be written if the data you are dealing with is not one of the standard PIM data types.
 

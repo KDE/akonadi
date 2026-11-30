@@ -23,7 +23,7 @@
 #include <QTimer>
 
 /*!
- * \short Akonadi Replacement for QTEST_MAIN from QTestLib
+ * \brief Akonadi Replacement for QTEST_MAIN from QTestLib
  *
  * This macro should be used for classes that run inside the Akonadi Testrunner.
  * So instead of writing QTEST_MAIN( TestClass ) you write
@@ -61,7 +61,7 @@
     }
 
 /*!
- * \short Akonadi Replacement for QTEST_MAIN from QTestLib
+ * \brief Akonadi Replacement for QTEST_MAIN from QTestLib
  *
  * Same as QTEST_AKONADIMAIN but guiless.
  */
