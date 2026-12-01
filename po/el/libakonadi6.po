@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-20 01:12+0000\n"
+"POT-Creation-Date: 2026-12-01 01:00+0000\n"
 "PO-Revision-Date: 2024-09-19 14:56+0300\n"
 "Last-Translator: Antonis Geralis <capoiosct@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -662,7 +662,7 @@ msgstr ""
 "από τη δική μας (%2). Αν έχετε ενημερώσει το σύστημά σας πρόσφατα "
 "επανεκκινήστε όλες τις KDE PIM εφαρμογές."
 
-#: quick/qml/AgentConfigurationForm.qml:43
+#: quick/qml/AgentConfigurationForm.qml:58
 #, fuzzy, kde-format
 #| msgctxt "@title:window"
 #| msgid "Configure Account"
@@ -670,36 +670,42 @@ msgctxt "@title:dialog"
 msgid "Configure %1"
 msgstr "Διαμόρφωση λογαριασμού"
 
-#: quick/qml/AgentConfigurationForm.qml:49
+#: quick/qml/AgentConfigurationForm.qml:64
 #, kde-format
 msgctxt "@info"
 msgid "Modify or delete this account agent."
 msgstr ""
 
-#: quick/qml/AgentConfigurationForm.qml:65
+#: quick/qml/AgentConfigurationForm.qml:80
 #, fuzzy, kde-format
 #| msgid "&Modify..."
 msgctxt "@action:button"
 msgid "Modify"
 msgstr "&Τροποποίηση..."
 
-#: quick/qml/AgentConfigurationForm.qml:74
+#: quick/qml/AgentConfigurationForm.qml:89
 #, fuzzy, kde-format
 #| msgid "Delete?"
 msgctxt "@action:button"
 msgid "Delete"
 msgstr "Διαγραφή;"
 
-#: quick/qml/AgentConfigurationForm.qml:108
+#: quick/qml/AgentConfigurationForm.qml:123
 #, kde-format
 msgctxt "status message, progress percentage"
 msgid "%1 (%2%)"
 msgstr ""
 
-#: quick/qml/AgentConfigurationForm.qml:119
+#: quick/qml/AgentConfigurationForm.qml:134
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Account"
+msgstr ""
+
+#: quick/qml/AgentConfigurationPage.qml:27
+#, kde-format
+msgctxt "@action:button"
+msgid "Save"
 msgstr ""
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, TagManagementDialog)

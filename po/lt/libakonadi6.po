@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-20 01:12+0000\n"
+"POT-Creation-Date: 2026-12-01 01:00+0000\n"
 "PO-Revision-Date: 2026-02-24 01:59+0200\n"
 "Last-Translator: Liudas Ališauskas <liudas@akmc.lt>\n"
 "Language-Team: Lithuanian <kde-i18n-lt@kde.org>\n"
@@ -626,41 +626,47 @@ msgid ""
 "you updated your system recently please restart all KDE PIM applications."
 msgstr ""
 
-#: quick/qml/AgentConfigurationForm.qml:43
+#: quick/qml/AgentConfigurationForm.qml:58
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Configure %1"
 msgstr "Konfigūruoti %1"
 
-#: quick/qml/AgentConfigurationForm.qml:49
+#: quick/qml/AgentConfigurationForm.qml:64
 #, kde-format
 msgctxt "@info"
 msgid "Modify or delete this account agent."
 msgstr ""
 
-#: quick/qml/AgentConfigurationForm.qml:65
+#: quick/qml/AgentConfigurationForm.qml:80
 #, kde-format
 msgctxt "@action:button"
 msgid "Modify"
 msgstr "Modifikuoti"
 
-#: quick/qml/AgentConfigurationForm.qml:74
+#: quick/qml/AgentConfigurationForm.qml:89
 #, kde-format
 msgctxt "@action:button"
 msgid "Delete"
 msgstr "Trinti"
 
-#: quick/qml/AgentConfigurationForm.qml:108
+#: quick/qml/AgentConfigurationForm.qml:123
 #, kde-format
 msgctxt "status message, progress percentage"
 msgid "%1 (%2%)"
 msgstr ""
 
-#: quick/qml/AgentConfigurationForm.qml:119
+#: quick/qml/AgentConfigurationForm.qml:134
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Account"
 msgstr "Pridėti paskyrą"
+
+#: quick/qml/AgentConfigurationPage.qml:27
+#, kde-format
+msgctxt "@action:button"
+msgid "Save"
+msgstr ""
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, TagManagementDialog)
 #: quick/qml/TagManagerPage.qml:18 widgets/tagmanagementdialog.ui:14

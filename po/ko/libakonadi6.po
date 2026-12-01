@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-20 01:12+0000\n"
+"POT-Creation-Date: 2026-12-01 01:00+0000\n"
 "PO-Revision-Date: 2026-11-21 23:26+0100\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -630,41 +630,47 @@ msgstr ""
 "프로토콜 버전이 일치하지 않습니다. 서버 쪽 버전(%1)이 클라이언트 쪽 버전(%2)"
 "보다 높습니다. 시스템을 업데이트했다면 KDE PIM 앱을 다시 시작하십시오."
 
-#: quick/qml/AgentConfigurationForm.qml:43
+#: quick/qml/AgentConfigurationForm.qml:58
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Configure %1"
 msgstr "%1 설정"
 
-#: quick/qml/AgentConfigurationForm.qml:49
+#: quick/qml/AgentConfigurationForm.qml:64
 #, kde-format
 msgctxt "@info"
 msgid "Modify or delete this account agent."
 msgstr "이 계정의 에이전트를 수정하거나 삭제합니다."
 
-#: quick/qml/AgentConfigurationForm.qml:65
+#: quick/qml/AgentConfigurationForm.qml:80
 #, kde-format
 msgctxt "@action:button"
 msgid "Modify"
 msgstr "수정"
 
-#: quick/qml/AgentConfigurationForm.qml:74
+#: quick/qml/AgentConfigurationForm.qml:89
 #, kde-format
 msgctxt "@action:button"
 msgid "Delete"
 msgstr "삭제"
 
-#: quick/qml/AgentConfigurationForm.qml:108
+#: quick/qml/AgentConfigurationForm.qml:123
 #, kde-format
 msgctxt "status message, progress percentage"
 msgid "%1 (%2%)"
 msgstr "%1(%2%)"
 
-#: quick/qml/AgentConfigurationForm.qml:119
+#: quick/qml/AgentConfigurationForm.qml:134
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Account"
 msgstr "계정 추가"
+
+#: quick/qml/AgentConfigurationPage.qml:27
+#, kde-format
+msgctxt "@action:button"
+msgid "Save"
+msgstr ""
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, TagManagementDialog)
 #: quick/qml/TagManagerPage.qml:18 widgets/tagmanagementdialog.ui:14
