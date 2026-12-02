@@ -93,8 +93,6 @@ public:
     void slotTrashRestoreItem();
     void slotSynchronizeCollection();
 
-    bool testAndSetOnlineResources(const Akonadi::Collection &collection);
-
     void slotSynchronizeCollectionRecursive();
     void slotCollectionProperties() const;
     void slotCopyItems();
@@ -192,14 +190,6 @@ public:
 #ifndef QT_NO_CLIPBOARD
     QList<QUrl> clipboardUrls;
 #endif
-
-private:
-    /**
-     * Asks the user to set @p instance online if it is offline, with @p question.
-     * Returns false if the user refused.
-     */
-    bool testAndSetOnlineHelper(Akonadi::AgentInstance &instance, const QString &question) const;
-    bool testAndSetResourceOnline(Akonadi::AgentInstance &instance) const;
 };
 
 }
