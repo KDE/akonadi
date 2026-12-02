@@ -1017,14 +1017,26 @@ bool StandardActionManagerPrivate::testAndSetOnlineResources(const Akonadi::Coll
     }
 
     Akonadi::AgentInstance instance = Akonadi::AgentManager::self()->instance(collection.resource());
+    return testAndSetOnlineHelper(
+        instance,
+        i18n("Before syncing folder \"%1\" it is necessary to have the resource online. Do you want to make it online?", collection.displayName()));
+}
+
+bool StandardActionManagerPrivate::testAndSetResourceOnline(Akonadi::AgentInstance &instance) const
+{
+    return testAndSetOnlineHelper(instance,
+                                  i18n("Before syncing \"%1\" it is necessary to have the resource online. Do you want to make it online?", instance.name()));
+}
+
+bool StandardActionManagerPrivate::testAndSetOnlineHelper(Akonadi::AgentInstance &instance, const QString &question) const
+{
     if (!instance.isOnline()) {
-        if (KMessageBox::questionTwoActions(
-                parentWidget,
-                i18n("Before syncing folder \"%1\" it is necessary to have the resource online. Do you want to make it online?", collection.displayName()),
-                i18n("Account \"%1\" is offline", instance.name()),
-                KGuiItem(i18nc("@action:button", "Go Online"), QIcon::fromTheme(QStringLiteral("user-online"))),
-                KStandardGuiItem::cancel(),
-                QStringLiteral("askGoOnline"))
+        if (KMessageBox::questionTwoActions(parentWidget,
+                                            question,
+                                            i18n("Account \"%1\" is offline", instance.name()),
+                                            KGuiItem(i18nc("@action:button", "Go Online"), QIcon::fromTheme(QStringLiteral("user-online"))),
+                                            KStandardGuiItem::cancel(),
+                                            QStringLiteral("askGoOnline"))
             != KMessageBox::ButtonCode::PrimaryAction) {
             return false;
         }
@@ -1373,6 +1385,9 @@ void StandardActionManagerPrivate::slotSynchronizeResource() const
 {
     AgentInstance::List instances = selectedAgentInstances();
     for (AgentInstance &instance : instances) {
+        if (!testAndSetResourceOnline(instance)) {
+            break;
+        }
         instance.synchronize();
     }
 }
@@ -1381,6 +1396,9 @@ void StandardActionManagerPrivate::slotSynchronizeCollectionTree() const
 {
     AgentInstance::List instances = selectedAgentInstances();
     for (AgentInstance &instance : instances) {
+        if (!testAndSetResourceOnline(instance)) {
+            break;
+        }
         instance.synchronizeCollectionTree();
     }
 }
