@@ -678,7 +678,7 @@ msgstr "Přidat účet"
 #, kde-format
 msgctxt "@action:button"
 msgid "Save"
-msgstr ""
+msgstr "Uložit"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, TagManagementDialog)
 #: quick/qml/TagManagerPage.qml:18 widgets/tagmanagementdialog.ui:14
