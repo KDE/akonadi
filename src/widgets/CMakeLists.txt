@@ -249,7 +249,11 @@ if(BUILD_DESIGNERPLUGIN)
         COMPONENT Devel
     )
 endif()
-ecm_generate_qdoc(KPim6AkonadiWidgets akonadiwidgets.qdocconf)
+ecm_generate_qdoc(KPim6AkonadiWidgets akonadiwidgets.qdocconf
+    HEADERS
+        ${AkonadiWidgets_HEADERS}
+        akonadiwidgets_qdocmoduleheader.h
+)
 
 ecm_add_installed_library_check(KPim6AkonadiWidgets
     PACKAGE_NAME "KPim6Akonadi"

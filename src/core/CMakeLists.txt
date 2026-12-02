@@ -514,7 +514,13 @@ install(
 )
 
 install(FILES kcfg2dbus.xsl DESTINATION ${KDE_INSTALL_DATADIR_KF}/akonadi)
-ecm_generate_qdoc(KPim6AkonadiCore akonadicore.qdocconf)
+ecm_generate_qdoc(KPim6AkonadiCore akonadicore.qdocconf
+    HEADERS
+        ${AKONADICORE_FILES}
+        qtest_akonadi.h
+        itempayloadinternals_p.h
+        akonadicore_qdocmoduleheader.h
+)
 
 ecm_add_installed_library_check(KPim6AkonadiCore
     PACKAGE_NAME "KPim6Akonadi"

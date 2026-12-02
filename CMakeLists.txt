@@ -20,8 +20,8 @@ set(CMAKE_CXX_STANDARD 23)
 find_package(ECM ${KF_MIN_VERSION} CONFIG REQUIRED)
 
 set(CMAKE_MODULE_PATH
-    ${ECM_MODULE_PATH}
     ${CMAKE_CURRENT_SOURCE_DIR}/cmake/modules
+    ${ECM_MODULE_PATH}
 )
 
 include(KDEInstallDirs)
