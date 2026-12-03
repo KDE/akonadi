@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi5\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:00+0000\n"
+"POT-Creation-Date: 2026-12-03 01:02+0000\n"
 "PO-Revision-Date: 2026-12-01 13:21+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -2570,7 +2570,7 @@ msgstr "Помилка створення теки"
 msgid "We can not add \".\" at begin or end of folder name."
 msgstr "Не можна додавати «.» на початку або в кінці назви теки."
 
-#: widgets/standardactionmanager.cpp:1023
+#: widgets/standardactionmanager.cpp:1022
 #, kde-format
 msgid ""
 "Before syncing folder \"%1\" it is necessary to have the resource online. Do "
@@ -2579,23 +2579,35 @@ msgstr ""
 "Для того, щоб розпочати синхронізацію теки «%1», ресурс має бути переведено "
 "у режим роботи у мережі. Бажаєте перевести його у такий режим?"
 
-#: widgets/standardactionmanager.cpp:1024
+#: widgets/standardactionmanager.cpp:1028
+#, fuzzy, kde-format
+#| msgid ""
+#| "Before syncing folder \"%1\" it is necessary to have the resource online. "
+#| "Do you want to make it online?"
+msgid ""
+"Before syncing \"%1\" it is necessary to have the resource online. Do you "
+"want to make it online?"
+msgstr ""
+"Для того, щоб розпочати синхронізацію теки «%1», ресурс має бути переведено "
+"у режим роботи у мережі. Бажаєте перевести його у такий режим?"
+
+#: widgets/standardactionmanager.cpp:1036
 #, kde-format
 msgid "Account \"%1\" is offline"
 msgstr "Обліковий запис «%1» перебуває поза мережею"
 
-#: widgets/standardactionmanager.cpp:1025
+#: widgets/standardactionmanager.cpp:1037
 #, kde-format
 msgctxt "@action:button"
 msgid "Go Online"
 msgstr "Увійти в мережу"
 
-#: widgets/standardactionmanager.cpp:1643
+#: widgets/standardactionmanager.cpp:1661
 #, kde-format
 msgid "Move to This Folder"
 msgstr "Пересунути до цієї теки"
 
-#: widgets/standardactionmanager.cpp:1643
+#: widgets/standardactionmanager.cpp:1661
 #, kde-format
 msgid "Copy to This Folder"
 msgstr "Скопіювати в цю теку"

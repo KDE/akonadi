@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:00+0000\n"
+"POT-Creation-Date: 2026-12-03 01:02+0000\n"
 "PO-Revision-Date: 2024-09-30 18:09+0700\n"
 "Last-Translator: Wantoyèk <wantoyek@gmail.com>\n"
 "Language-Team: https://t.me/Localizations_KDE_Indonesia\n"
@@ -2520,7 +2520,7 @@ msgstr "Galat Membuat Folder Baru"
 msgid "We can not add \".\" at begin or end of folder name."
 msgstr "Kita tidak bisa menambahkan \".\" di awalan atau akhiran nama folder."
 
-#: widgets/standardactionmanager.cpp:1023
+#: widgets/standardactionmanager.cpp:1022
 #, kde-format
 msgid ""
 "Before syncing folder \"%1\" it is necessary to have the resource online. Do "
@@ -2529,23 +2529,35 @@ msgstr ""
 "Sebelum menyinkronkan folder \"%1\" itu perlu memiliki sumberdaya onlen. "
 "Apakah kamu ingin membuatnya onlen? "
 
-#: widgets/standardactionmanager.cpp:1024
+#: widgets/standardactionmanager.cpp:1028
+#, fuzzy, kde-format
+#| msgid ""
+#| "Before syncing folder \"%1\" it is necessary to have the resource online. "
+#| "Do you want to make it online?"
+msgid ""
+"Before syncing \"%1\" it is necessary to have the resource online. Do you "
+"want to make it online?"
+msgstr ""
+"Sebelum menyinkronkan folder \"%1\" itu perlu memiliki sumberdaya onlen. "
+"Apakah kamu ingin membuatnya onlen? "
+
+#: widgets/standardactionmanager.cpp:1036
 #, kde-format
 msgid "Account \"%1\" is offline"
 msgstr "Akun \"%1\" sedang oflen"
 
-#: widgets/standardactionmanager.cpp:1025
+#: widgets/standardactionmanager.cpp:1037
 #, kde-format
 msgctxt "@action:button"
 msgid "Go Online"
 msgstr "Menuju Onlen"
 
-#: widgets/standardactionmanager.cpp:1643
+#: widgets/standardactionmanager.cpp:1661
 #, kde-format
 msgid "Move to This Folder"
 msgstr "Pindah ke Folder Ini"
 
-#: widgets/standardactionmanager.cpp:1643
+#: widgets/standardactionmanager.cpp:1661
 #, kde-format
 msgid "Copy to This Folder"
 msgstr "Salin ke Folder Ini"

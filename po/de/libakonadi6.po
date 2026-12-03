@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi6\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:00+0000\n"
+"POT-Creation-Date: 2026-12-03 01:02+0000\n"
 "PO-Revision-Date: 2026-08-14 19:05+0200\n"
 "Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
@@ -2535,7 +2535,7 @@ msgstr ""
 "Das „.“-Zeichen kann nicht am Anfang oder Ende des Ordnernamens hinzugefügt "
 "werden."
 
-#: widgets/standardactionmanager.cpp:1023
+#: widgets/standardactionmanager.cpp:1022
 #, kde-format
 msgid ""
 "Before syncing folder \"%1\" it is necessary to have the resource online. Do "
@@ -2544,23 +2544,35 @@ msgstr ""
 "Um den Ordner „%1“ abgleichen zu können, muss die Ressource online sein. "
 "Möchten Sie sie jetzt online schalten?"
 
-#: widgets/standardactionmanager.cpp:1024
+#: widgets/standardactionmanager.cpp:1028
+#, fuzzy, kde-format
+#| msgid ""
+#| "Before syncing folder \"%1\" it is necessary to have the resource online. "
+#| "Do you want to make it online?"
+msgid ""
+"Before syncing \"%1\" it is necessary to have the resource online. Do you "
+"want to make it online?"
+msgstr ""
+"Um den Ordner „%1“ abgleichen zu können, muss die Ressource online sein. "
+"Möchten Sie sie jetzt online schalten?"
+
+#: widgets/standardactionmanager.cpp:1036
 #, kde-format
 msgid "Account \"%1\" is offline"
 msgstr "Zugang „%1“ ist offline"
 
-#: widgets/standardactionmanager.cpp:1025
+#: widgets/standardactionmanager.cpp:1037
 #, kde-format
 msgctxt "@action:button"
 msgid "Go Online"
 msgstr "Online gehen"
 
-#: widgets/standardactionmanager.cpp:1643
+#: widgets/standardactionmanager.cpp:1661
 #, kde-format
 msgid "Move to This Folder"
 msgstr "In diesen Ordner verschieben"
 
-#: widgets/standardactionmanager.cpp:1643
+#: widgets/standardactionmanager.cpp:1661
 #, kde-format
 msgid "Copy to This Folder"
 msgstr "In diesen Ordner kopieren"
