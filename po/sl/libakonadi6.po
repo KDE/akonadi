@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:02+0000\n"
-"PO-Revision-Date: 2026-10-27 16:19+0100\n"
+"PO-Revision-Date: 2026-12-03 07:28+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -685,7 +685,7 @@ msgstr "Dodaj račun"
 #, kde-format
 msgctxt "@action:button"
 msgid "Save"
-msgstr ""
+msgstr "Shrani"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, TagManagementDialog)
 #: quick/qml/TagManagerPage.qml:18 widgets/tagmanagementdialog.ui:14
@@ -2560,15 +2560,13 @@ msgstr ""
 "Pred usklajevanjem mape »%1« mora biti vir povezan. Ali ga želite povezati?"
 
 #: widgets/standardactionmanager.cpp:1028
-#, fuzzy, kde-format
-#| msgid ""
-#| "Before syncing folder \"%1\" it is necessary to have the resource online. "
-#| "Do you want to make it online?"
+#, kde-format
 msgid ""
 "Before syncing \"%1\" it is necessary to have the resource online. Do you "
 "want to make it online?"
 msgstr ""
-"Pred usklajevanjem mape »%1« mora biti vir povezan. Ali ga želite povezati?"
+"Pred usklajevanjem mape \"%1\" mora biti vir povezan na splet. Ali ga želite "
+"povezati?"
 
 #: widgets/standardactionmanager.cpp:1036
 #, kde-format

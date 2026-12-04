@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:02+0000\n"
-"PO-Revision-Date: 2026-12-01 08:28+0100\n"
+"PO-Revision-Date: 2026-12-03 12:25+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -2530,16 +2530,13 @@ msgstr ""
 "posar en línia?"
 
 #: widgets/standardactionmanager.cpp:1028
-#, fuzzy, kde-format
-#| msgid ""
-#| "Before syncing folder \"%1\" it is necessary to have the resource online. "
-#| "Do you want to make it online?"
+#, kde-format
 msgid ""
 "Before syncing \"%1\" it is necessary to have the resource online. Do you "
 "want to make it online?"
 msgstr ""
-"Abans de sincronitzar la carpeta «%1» cal tenir el recurs en línia. El voleu "
-"posar en línia?"
+"Abans de sincronitzar «%1» cal tenir el recurs en línia. El voleu posar en "
+"línia?"
 
 #: widgets/standardactionmanager.cpp:1036
 #, kde-format

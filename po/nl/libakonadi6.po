@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:02+0000\n"
-"PO-Revision-Date: 2026-12-01 12:09+0100\n"
+"PO-Revision-Date: 2026-12-03 16:19+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -2531,16 +2531,13 @@ msgstr ""
 "online te hebben. Wilt u het online brengen?"
 
 #: widgets/standardactionmanager.cpp:1028
-#, fuzzy, kde-format
-#| msgid ""
-#| "Before syncing folder \"%1\" it is necessary to have the resource online. "
-#| "Do you want to make it online?"
+#, kde-format
 msgid ""
 "Before syncing \"%1\" it is necessary to have the resource online. Do you "
 "want to make it online?"
 msgstr ""
-"Alvorens map \"%1\" te kunnen synchroniseren is het nodig om de hulpbron "
-"online te hebben. Wilt u het online brengen?"
+"Alvorens \"%1\" te kunnen synchroniseren is het nodig om de hulpbron online "
+"te hebben. Wilt u het online brengen?"
 
 #: widgets/standardactionmanager.cpp:1036
 #, kde-format

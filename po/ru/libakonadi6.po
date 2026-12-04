@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:02+0000\n"
-"PO-Revision-Date: 2026-12-01 07:48+0200\n"
+"PO-Revision-Date: 2026-12-03 07:53+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Basealt Translation Team\n"
 "Language: ru\n"
@@ -2563,15 +2563,12 @@ msgstr ""
 "Подключить его?"
 
 #: widgets/standardactionmanager.cpp:1028
-#, fuzzy, kde-format
-#| msgid ""
-#| "Before syncing folder \"%1\" it is necessary to have the resource online. "
-#| "Do you want to make it online?"
+#, kde-format
 msgid ""
 "Before syncing \"%1\" it is necessary to have the resource online. Do you "
 "want to make it online?"
 msgstr ""
-"Для синхронизации папки «%1» источник данных должен быть подключён к сети. "
+"Для синхронизации «%1» источник данных должен быть подключён к сети. "
 "Подключить его?"
 
 #: widgets/standardactionmanager.cpp:1036

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:02+0000\n"
-"PO-Revision-Date: 2026-12-01 06:48+0100\n"
+"PO-Revision-Date: 2026-12-03 08:07+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgia <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -2490,16 +2490,13 @@ msgstr ""
 "ონლაინ იყოს?"
 
 #: widgets/standardactionmanager.cpp:1028
-#, fuzzy, kde-format
-#| msgid ""
-#| "Before syncing folder \"%1\" it is necessary to have the resource online. "
-#| "Do you want to make it online?"
+#, kde-format
 msgid ""
 "Before syncing \"%1\" it is necessary to have the resource online. Do you "
 "want to make it online?"
 msgstr ""
-"საქაღალდის \"%1\" სინქრონიზაციამდე აუცილებელია რესურსი ონლაინ იყოს. გსურთ ის "
-"ონლაინ იყოს?"
+"საქაღალდის \"%1\" სინქრონიზაციამდე აუცილებელია რესურსი ხაზზე იყოს. გნებავთ, "
+"ის ხაზზე გამოიყვანოთ?"
 
 #: widgets/standardactionmanager.cpp:1036
 #, kde-format

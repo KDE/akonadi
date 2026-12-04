@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: libakonadi5\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:02+0000\n"
-"PO-Revision-Date: 2026-12-01 08:52-0300\n"
+"PO-Revision-Date: 2026-12-03 09:29-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -2527,16 +2527,13 @@ msgstr ""
 "Deseja conectar-se?"
 
 #: widgets/standardactionmanager.cpp:1028
-#, fuzzy, kde-format
-#| msgid ""
-#| "Before syncing folder \"%1\" it is necessary to have the resource online. "
-#| "Do you want to make it online?"
+#, kde-format
 msgid ""
 "Before syncing \"%1\" it is necessary to have the resource online. Do you "
 "want to make it online?"
 msgstr ""
-"Antes de sincronizar a pasta \"%1\" é necessário estar conectado ao recurso. "
-"Deseja conectar-se?"
+"Antes de sincronizar \"%1\" é necessário estar conectado ao recurso. Deseja "
+"conectar-se?"
 
 #: widgets/standardactionmanager.cpp:1036
 #, kde-format

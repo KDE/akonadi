@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:02+0000\n"
-"PO-Revision-Date: 2026-12-01 17:07+0300\n"
+"PO-Revision-Date: 2026-12-03 16:33+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -2496,16 +2496,13 @@ msgstr ""
 "gereklidir. Çevrim içi yapmak istiyor musunuz?"
 
 #: widgets/standardactionmanager.cpp:1028
-#, fuzzy, kde-format
-#| msgid ""
-#| "Before syncing folder \"%1\" it is necessary to have the resource online. "
-#| "Do you want to make it online?"
+#, kde-format
 msgid ""
 "Before syncing \"%1\" it is necessary to have the resource online. Do you "
 "want to make it online?"
 msgstr ""
-"“%1” klasörünü eşzamanlamadan önce özkaynakların çevrim içi olması "
-"gereklidir. Çevrim içi yapmak istiyor musunuz?"
+"“%1” ögesini eşzamanlamadan önce özkaynakların çevrim içi olması gereklidir. "
+"Çevrim içi yapmak istiyor musunuz?"
 
 #: widgets/standardactionmanager.cpp:1036
 #, kde-format
