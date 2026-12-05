@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:02+0000\n"
+"POT-Creation-Date: 2026-12-05 01:05+0000\n"
 "PO-Revision-Date: 2007-07-27 15:55+0300\n"
 "Last-Translator: Darafei Praliaskouski <komzpa@licei2.com>\n"
 "Language-Team: Belarusian <i18n@mova.org>\n"
@@ -2474,39 +2474,13 @@ msgstr "Новая тэчка"
 msgid "We can not add \".\" at begin or end of folder name."
 msgstr ""
 
-#: widgets/standardactionmanager.cpp:1022
-#, kde-format
-msgid ""
-"Before syncing folder \"%1\" it is necessary to have the resource online. Do "
-"you want to make it online?"
-msgstr ""
-
-#: widgets/standardactionmanager.cpp:1028
-#, kde-format
-msgid ""
-"Before syncing \"%1\" it is necessary to have the resource online. Do you "
-"want to make it online?"
-msgstr ""
-
-#: widgets/standardactionmanager.cpp:1036
-#, kde-format
-msgid "Account \"%1\" is offline"
-msgstr ""
-
-#: widgets/standardactionmanager.cpp:1037
-#, fuzzy, kde-format
-#| msgid "Offline"
-msgctxt "@action:button"
-msgid "Go Online"
-msgstr "Па-за сецівам"
-
-#: widgets/standardactionmanager.cpp:1661
+#: widgets/standardactionmanager.cpp:1636
 #, fuzzy, kde-format
 #| msgid "New Folder"
 msgid "Move to This Folder"
 msgstr "Новая тэчка"
 
-#: widgets/standardactionmanager.cpp:1661
+#: widgets/standardactionmanager.cpp:1636
 #, fuzzy, kde-format
 #| msgid "New Folder"
 msgid "Copy to This Folder"
@@ -2749,6 +2723,12 @@ msgstr ""
 #, kde-format
 msgid "Unable to find collection %1"
 msgstr ""
+
+#, fuzzy
+#~| msgid "Offline"
+#~ msgctxt "@action:button"
+#~ msgid "Go Online"
+#~ msgstr "Па-за сецівам"
 
 #, fuzzy
 #~| msgid "Delete Folder"

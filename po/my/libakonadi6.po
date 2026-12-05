@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:02+0000\n"
+"POT-Creation-Date: 2026-12-05 01:05+0000\n"
 "PO-Revision-Date: 2021-09-27 23:52+0630\n"
 "Last-Translator: ဇေယျာလွင် <lw1nzayar@yandex.com>\n"
 "Language-Team: Burmese <kde-i18n-doc@kde.org>\n"
@@ -2372,37 +2372,12 @@ msgstr "ဖိုလ်ဒါအသစ်တည်ဆောက်မှုအမ
 msgid "We can not add \".\" at begin or end of folder name."
 msgstr ""
 
-#: widgets/standardactionmanager.cpp:1022
-#, kde-format
-msgid ""
-"Before syncing folder \"%1\" it is necessary to have the resource online. Do "
-"you want to make it online?"
-msgstr ""
-
-#: widgets/standardactionmanager.cpp:1028
-#, kde-format
-msgid ""
-"Before syncing \"%1\" it is necessary to have the resource online. Do you "
-"want to make it online?"
-msgstr ""
-
-#: widgets/standardactionmanager.cpp:1036
-#, kde-format
-msgid "Account \"%1\" is offline"
-msgstr "အကောင့် \"%1\" သည် အော့ဖ်လိုင်းဖြစ်နေပါသည်"
-
-#: widgets/standardactionmanager.cpp:1037
-#, kde-format
-msgctxt "@action:button"
-msgid "Go Online"
-msgstr "အွန်လိုင်းတက်ရန်"
-
-#: widgets/standardactionmanager.cpp:1661
+#: widgets/standardactionmanager.cpp:1636
 #, kde-format
 msgid "Move to This Folder"
 msgstr "ဤဖိုလ်ဒါသို့ ရွေ့ပြောင်းမည်"
 
-#: widgets/standardactionmanager.cpp:1661
+#: widgets/standardactionmanager.cpp:1636
 #, kde-format
 msgid "Copy to This Folder"
 msgstr "ဤဖိုလ်ဒါသို့ကူးယူမည်"
@@ -2649,6 +2624,13 @@ msgstr "ဒေတာဖိုင်လ်ကို အဓိပ္ပါယ်�
 #, kde-format
 msgid "Unable to find collection %1"
 msgstr "စုစည်းမှု %1 ကိုမရှာနိုင်ခဲ့ပါ"
+
+#~ msgid "Account \"%1\" is offline"
+#~ msgstr "အကောင့် \"%1\" သည် အော့ဖ်လိုင်းဖြစ်နေပါသည်"
+
+#~ msgctxt "@action:button"
+#~ msgid "Go Online"
+#~ msgstr "အွန်လိုင်းတက်ရန်"
 
 #~ msgid "Unnamed plugin"
 #~ msgstr "အမည်မဲ့ပလပ်ဂင်"

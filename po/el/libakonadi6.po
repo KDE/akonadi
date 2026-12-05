@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:02+0000\n"
+"POT-Creation-Date: 2026-12-05 01:05+0000\n"
 "PO-Revision-Date: 2024-09-19 14:56+0300\n"
 "Last-Translator: Antonis Geralis <capoiosct@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -2540,44 +2540,12 @@ msgid "We can not add \".\" at begin or end of folder name."
 msgstr ""
 "Αδυναμία προσθήκης \"/\" στην αρχή ή στο τέλος του ονόματος του φακέλου."
 
-#: widgets/standardactionmanager.cpp:1022
-#, kde-format
-msgid ""
-"Before syncing folder \"%1\" it is necessary to have the resource online. Do "
-"you want to make it online?"
-msgstr ""
-"Πριν το συγχρονισμό του φακέλου «%1» είναι απαραίτητο να είναι ο πόρος "
-"επιγραμμικός. Θέλετε να τον κάνετε επιγραμμικό;"
-
-#: widgets/standardactionmanager.cpp:1028
-#, fuzzy, kde-format
-#| msgid ""
-#| "Before syncing folder \"%1\" it is necessary to have the resource online. "
-#| "Do you want to make it online?"
-msgid ""
-"Before syncing \"%1\" it is necessary to have the resource online. Do you "
-"want to make it online?"
-msgstr ""
-"Πριν το συγχρονισμό του φακέλου «%1» είναι απαραίτητο να είναι ο πόρος "
-"επιγραμμικός. Θέλετε να τον κάνετε επιγραμμικό;"
-
-#: widgets/standardactionmanager.cpp:1036
-#, kde-format
-msgid "Account \"%1\" is offline"
-msgstr "Ο λογαριασμός «%1» είναι εκτός σύνδεσης"
-
-#: widgets/standardactionmanager.cpp:1037
-#, kde-format
-msgctxt "@action:button"
-msgid "Go Online"
-msgstr "Μετάβαση στο διαδίκτυο"
-
-#: widgets/standardactionmanager.cpp:1661
+#: widgets/standardactionmanager.cpp:1636
 #, kde-format
 msgid "Move to This Folder"
 msgstr "Μετακίνηση σε αυτόν το φάκελο"
 
-#: widgets/standardactionmanager.cpp:1661
+#: widgets/standardactionmanager.cpp:1636
 #, kde-format
 msgid "Copy to This Folder"
 msgstr "Αντιγραφή σε αυτόν το φάκελο"
@@ -2819,6 +2787,31 @@ msgstr "Αδυναμία ανάλυσης αρχείου δεδομένων: %1"
 #, kde-format
 msgid "Unable to find collection %1"
 msgstr "Αδυναμία εύρεσης συλλογής %1"
+
+#~ msgid ""
+#~ "Before syncing folder \"%1\" it is necessary to have the resource online. "
+#~ "Do you want to make it online?"
+#~ msgstr ""
+#~ "Πριν το συγχρονισμό του φακέλου «%1» είναι απαραίτητο να είναι ο πόρος "
+#~ "επιγραμμικός. Θέλετε να τον κάνετε επιγραμμικό;"
+
+#, fuzzy
+#~| msgid ""
+#~| "Before syncing folder \"%1\" it is necessary to have the resource "
+#~| "online. Do you want to make it online?"
+#~ msgid ""
+#~ "Before syncing \"%1\" it is necessary to have the resource online. Do you "
+#~ "want to make it online?"
+#~ msgstr ""
+#~ "Πριν το συγχρονισμό του φακέλου «%1» είναι απαραίτητο να είναι ο πόρος "
+#~ "επιγραμμικός. Θέλετε να τον κάνετε επιγραμμικό;"
+
+#~ msgid "Account \"%1\" is offline"
+#~ msgstr "Ο λογαριασμός «%1» είναι εκτός σύνδεσης"
+
+#~ msgctxt "@action:button"
+#~ msgid "Go Online"
+#~ msgstr "Μετάβαση στο διαδίκτυο"
 
 #, fuzzy
 #~| msgctxt "@info"

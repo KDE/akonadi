@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:02+0000\n"
+"POT-Creation-Date: 2026-12-05 01:05+0000\n"
 "PO-Revision-Date: 2026-12-01 10:39+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
@@ -2542,44 +2542,12 @@ msgstr ""
 "Non è possibile aggiungere «.» all'inizio o alla fine del nome della "
 "cartella."
 
-#: widgets/standardactionmanager.cpp:1022
-#, kde-format
-msgid ""
-"Before syncing folder \"%1\" it is necessary to have the resource online. Do "
-"you want to make it online?"
-msgstr ""
-"Prima di sincronizzare la cartella «%1» è necessario che la risorsa sia in "
-"linea. Vuoi renderla in linea?"
-
-#: widgets/standardactionmanager.cpp:1028
-#, fuzzy, kde-format
-#| msgid ""
-#| "Before syncing folder \"%1\" it is necessary to have the resource online. "
-#| "Do you want to make it online?"
-msgid ""
-"Before syncing \"%1\" it is necessary to have the resource online. Do you "
-"want to make it online?"
-msgstr ""
-"Prima di sincronizzare la cartella «%1» è necessario che la risorsa sia in "
-"linea. Vuoi renderla in linea?"
-
-#: widgets/standardactionmanager.cpp:1036
-#, kde-format
-msgid "Account \"%1\" is offline"
-msgstr "L'account «%1» non è in linea"
-
-#: widgets/standardactionmanager.cpp:1037
-#, kde-format
-msgctxt "@action:button"
-msgid "Go Online"
-msgstr "Vai \"in linea\""
-
-#: widgets/standardactionmanager.cpp:1661
+#: widgets/standardactionmanager.cpp:1636
 #, kde-format
 msgid "Move to This Folder"
 msgstr "Sposta in questa cartella"
 
-#: widgets/standardactionmanager.cpp:1661
+#: widgets/standardactionmanager.cpp:1636
 #, kde-format
 msgid "Copy to This Folder"
 msgstr "Copia in questa cartella"
@@ -2826,6 +2794,31 @@ msgstr "Impossibile analizzare il file di dati: %1"
 #, kde-format
 msgid "Unable to find collection %1"
 msgstr "Impossibile trovare la collezione %1"
+
+#~ msgid ""
+#~ "Before syncing folder \"%1\" it is necessary to have the resource online. "
+#~ "Do you want to make it online?"
+#~ msgstr ""
+#~ "Prima di sincronizzare la cartella «%1» è necessario che la risorsa sia "
+#~ "in linea. Vuoi renderla in linea?"
+
+#, fuzzy
+#~| msgid ""
+#~| "Before syncing folder \"%1\" it is necessary to have the resource "
+#~| "online. Do you want to make it online?"
+#~ msgid ""
+#~ "Before syncing \"%1\" it is necessary to have the resource online. Do you "
+#~ "want to make it online?"
+#~ msgstr ""
+#~ "Prima di sincronizzare la cartella «%1» è necessario che la risorsa sia "
+#~ "in linea. Vuoi renderla in linea?"
+
+#~ msgid "Account \"%1\" is offline"
+#~ msgstr "L'account «%1» non è in linea"
+
+#~ msgctxt "@action:button"
+#~ msgid "Go Online"
+#~ msgstr "Vai \"in linea\""
 
 #~ msgctxt "@info"
 #~ msgid "Delete Tag  <resource>%1</resource>"

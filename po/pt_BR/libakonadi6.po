@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi5\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:02+0000\n"
+"POT-Creation-Date: 2026-12-05 01:05+0000\n"
 "PO-Revision-Date: 2026-12-03 09:29-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
@@ -2517,41 +2517,12 @@ msgstr ""
 "Não é possível adicionar o caractere \".\" no início ou no final do nome da "
 "pasta."
 
-#: widgets/standardactionmanager.cpp:1022
-#, kde-format
-msgid ""
-"Before syncing folder \"%1\" it is necessary to have the resource online. Do "
-"you want to make it online?"
-msgstr ""
-"Antes de sincronizar a pasta \"%1\" é necessário estar conectado ao recurso. "
-"Deseja conectar-se?"
-
-#: widgets/standardactionmanager.cpp:1028
-#, kde-format
-msgid ""
-"Before syncing \"%1\" it is necessary to have the resource online. Do you "
-"want to make it online?"
-msgstr ""
-"Antes de sincronizar \"%1\" é necessário estar conectado ao recurso. Deseja "
-"conectar-se?"
-
-#: widgets/standardactionmanager.cpp:1036
-#, kde-format
-msgid "Account \"%1\" is offline"
-msgstr "A conta \"%1\" está desconectada"
-
-#: widgets/standardactionmanager.cpp:1037
-#, kde-format
-msgctxt "@action:button"
-msgid "Go Online"
-msgstr "Conectar"
-
-#: widgets/standardactionmanager.cpp:1661
+#: widgets/standardactionmanager.cpp:1636
 #, kde-format
 msgid "Move to This Folder"
 msgstr "Mover para esta pasta"
 
-#: widgets/standardactionmanager.cpp:1661
+#: widgets/standardactionmanager.cpp:1636
 #, kde-format
 msgid "Copy to This Folder"
 msgstr "Copiar para esta pasta"
@@ -2796,6 +2767,27 @@ msgstr "Não foi possível analisar o arquivo de dados: %1"
 #, kde-format
 msgid "Unable to find collection %1"
 msgstr "Não foi possível encontrar a coleção %1"
+
+#~ msgid ""
+#~ "Before syncing folder \"%1\" it is necessary to have the resource online. "
+#~ "Do you want to make it online?"
+#~ msgstr ""
+#~ "Antes de sincronizar a pasta \"%1\" é necessário estar conectado ao "
+#~ "recurso. Deseja conectar-se?"
+
+#~ msgid ""
+#~ "Before syncing \"%1\" it is necessary to have the resource online. Do you "
+#~ "want to make it online?"
+#~ msgstr ""
+#~ "Antes de sincronizar \"%1\" é necessário estar conectado ao recurso. "
+#~ "Deseja conectar-se?"
+
+#~ msgid "Account \"%1\" is offline"
+#~ msgstr "A conta \"%1\" está desconectada"
+
+#~ msgctxt "@action:button"
+#~ msgid "Go Online"
+#~ msgstr "Conectar"
 
 #~ msgctxt "@info"
 #~ msgid "Delete Tag  <resource>%1</resource>"
