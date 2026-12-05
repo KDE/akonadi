@@ -18,6 +18,7 @@
 
 #include <KConfig>
 #include <KConfigGroup>
+#include <kconfig_version.h>
 
 #include <QCoreApplication>
 #include <QDBusInterface>
@@ -108,7 +109,11 @@ void Firstrun::setupNext()
                 // remember we set this one up already
                 KConfigGroup cfg(mConfig, QStringLiteral("ProcessedDefaults"));
                 cfg.writeEntry(agentCfg.readEntry("Id", QString()), agent.identifier());
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+                cfg.syncNow();
+#else
                 cfg.sync();
+#endif
                 setupNext();
                 return;
             }
@@ -182,7 +187,11 @@ void Firstrun::instanceCreated(KJob *job)
     // remember we set this one up already
     KConfigGroup cfg(mConfig, QStringLiteral("ProcessedDefaults"));
     cfg.writeEntry(agentCfg.readEntry("Id", QString()), instance.identifier());
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    cfg.syncNow();
+#else
     cfg.sync();
+#endif
 
     setupNext();
 }

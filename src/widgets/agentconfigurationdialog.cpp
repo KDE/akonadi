@@ -18,6 +18,7 @@
 #include <KLocalizedString>
 #include <KSharedConfig>
 #include <KWindowConfig>
+#include <kconfig_version.h>
 
 namespace Akonadi
 {
@@ -75,7 +76,11 @@ AgentConfigurationDialog::~AgentConfigurationDialog()
     auto config = KSharedConfig::openStateConfig();
     KConfigGroup group = config->group(d->instance.identifier() + u"_config");
     KWindowConfig::saveWindowSize(windowHandle(), group);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    config->syncNow();
+#else
     config->sync();
+#endif
 }
 
 void AgentConfigurationDialog::accept()

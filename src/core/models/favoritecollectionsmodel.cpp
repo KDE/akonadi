@@ -15,6 +15,7 @@
 #include <KJob>
 #include <KLocalizedString>
 #include <QUrl>
+#include <kconfig_version.h>
 
 #include "collectionmodifyjob.h"
 #include "entitytreemodel.h"
@@ -239,7 +240,11 @@ public:
 
         configGroup.writeEntry("FavoriteCollectionIds", collectionIds);
         configGroup.writeEntry("FavoriteCollectionLabels", labels);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+        configGroup.config()->syncNow();
+#else
         configGroup.config()->sync();
+#endif
     }
 
     FavoriteCollectionsModel *const q;

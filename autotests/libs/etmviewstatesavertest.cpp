@@ -9,6 +9,7 @@
 
 #include <KConfig>
 #include <KConfigGroup>
+#include <kconfig_version.h>
 
 #include <QItemSelectionModel>
 #include <QStandardItemModel>
@@ -314,7 +315,11 @@ private Q_SLOTS:
             KConfig config(path);
             KConfigGroup group = config.group(QStringLiteral("GlobalCollectionSelection"));
             group.writeEntry("Selection", keys);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+            config.syncNow();
+#else
             config.sync();
+#endif
         }
 
         KConfig reread(path);

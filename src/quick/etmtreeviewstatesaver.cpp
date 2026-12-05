@@ -11,6 +11,7 @@
 
 #include <KConfigGroup>
 #include <KSharedConfig>
+#include <kconfig_version.h>
 
 using namespace Qt::StringLiterals;
 ETMTreeViewStateSaver::ETMTreeViewStateSaver(QObject *parent)
@@ -38,7 +39,11 @@ void ETMTreeViewStateSaver::setCurrentIndex(const int currentIndex, bool signal)
         auto config = KSharedConfig::openStateConfig();
         auto group = config->group(m_configGroup);
         group.writeEntry(u"CurrentItem"_s, indexToConfigString(m_model->index(m_currentIndex, 0)));
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+        config->syncNow();
+#else
         config->sync();
+#endif
     }
 }
 
@@ -214,7 +219,11 @@ void ETMTreeViewStateSaver::saveState()
     expansionItems.unite(QSet<QString>(newItems.begin(), newItems.end()));
     group.writeEntry(u"ExpandedItems"_s, expansionItems.values());
     group.writeEntry(u"CurrentItem"_s, indexToConfigString(m_model->index(m_currentIndex, 0)));
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    config->syncNow();
+#else
     config->sync();
+#endif
 }
 
 void ETMTreeViewStateSaver::restoreState()

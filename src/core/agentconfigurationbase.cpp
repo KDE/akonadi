@@ -8,6 +8,7 @@
 #include "agentinstance.h"
 #include "agentmanager.h"
 #include "akonadicore_debug.h"
+#include <kconfig_version.h>
 
 #include <QVariant>
 
@@ -63,7 +64,11 @@ void AgentConfigurationBase::load()
 
 bool AgentConfigurationBase::save() const
 {
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    d->config->syncNow();
+#else
     d->config->sync();
+#endif
     d->config->reparseConfiguration();
     return true;
 }

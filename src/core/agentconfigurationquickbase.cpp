@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 
 #include "agentconfigurationquickbase.h"
+#include <kconfig_version.h>
 
 using namespace Akonadi;
 
@@ -26,7 +27,11 @@ void AgentConfigurationQuickBase::load()
 
 bool AgentConfigurationQuickBase::save()
 {
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    m_config->syncNow();
+#else
     m_config->sync();
+#endif
     m_config->reparseConfiguration();
     return true;
 }

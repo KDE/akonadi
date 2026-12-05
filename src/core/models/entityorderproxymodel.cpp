@@ -12,6 +12,7 @@
 
 #include <KConfigGroup>
 #include <QUrl>
+#include <kconfig_version.h>
 
 #include "entitytreemodel.h"
 #include "item.h"
@@ -292,7 +293,11 @@ void EntityOrderProxyModel::saveOrder()
 {
     Q_D(EntityOrderProxyModel);
     d->saveOrder(QModelIndex());
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    d->m_orderConfig.syncNow();
+#else
     d->m_orderConfig.sync();
+#endif
 }
 
 void EntityOrderProxyModel::clearOrder(const QModelIndex &parent)

@@ -9,6 +9,7 @@
 #include <KConfigGroup>
 #include <KLocalizedString>
 #include <KSharedConfig>
+#include <kconfig_version.h>
 
 #include <QAction>
 #include <QMenu>
@@ -28,7 +29,11 @@ static void writeConfig(const QStringList &list)
     KSharedConfig::Ptr akonadiConfig = KSharedConfig::openConfig(QStringLiteral("akonadikderc"));
     KConfigGroup group(akonadiConfig, QStringLiteral("Recent Collections"));
     group.writeEntry("Collections", list);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    group.syncNow();
+#else
     group.sync();
+#endif
 }
 
 RecentCollectionAction::RecentCollectionAction(Akonadi::StandardActionManager::Type type,

@@ -32,6 +32,7 @@
 #include <QLineEdit>
 #include <QMessageBox>
 #include <QPushButton>
+#include <kconfig_version.h>
 
 using namespace Akonadi;
 
@@ -155,7 +156,11 @@ public:
         KConfig config(QStringLiteral("akonadi_contactrc"));
         KConfigGroup group(&config, QStringLiteral("CollectionDialog"));
         group.writeEntry("Size", mParent->size());
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+        group.syncNow();
+#else
         group.sync();
+#endif
     }
 
     CollectionDialog *const mParent;
