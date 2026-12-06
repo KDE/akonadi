@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 01:05+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2026-11-21 23:26+0100\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -512,7 +512,7 @@ msgctxt "@info"
 msgid "Could not link entity: <message>%1</message>"
 msgstr "엔티티를 링크할 수 없음: <message>%1</message>"
 
-#: core/models/favoritecollectionsmodel.cpp:386
+#: core/models/favoritecollectionsmodel.cpp:391
 #, kde-format
 msgid "Favorite Folders"
 msgstr "즐겨찾는 폴더"
@@ -735,7 +735,7 @@ msgid ""
 msgstr ""
 "같은 사용자 세션에서 여러 Akonadi 인스턴스를 시작할 때 사용할 네임스페이스"
 
-#: widgets/agentconfigurationdialog.cpp:45
+#: widgets/agentconfigurationdialog.cpp:46
 #, kde-format
 msgctxt "@title:window, %1 = agent name"
 msgid "%1 Configuration"
@@ -881,48 +881,48 @@ msgstr ""
 "되지 않았을 가능성이 높으므로 이 모음집을 비우면 <b>데이터가 손실될 수 있습니"
 "다</b>. 계속 진행하시겠습니까?"
 
-#: widgets/collectiondialog.cpp:57
+#: widgets/collectiondialog.cpp:58
 #, kde-format
 msgctxt "@info Displayed grayed-out inside the textbox, verb to search"
 msgid "Search"
 msgstr "찾기"
 
-#: widgets/collectiondialog.cpp:65
+#: widgets/collectiondialog.cpp:66
 #, kde-format
 msgctxt "@option:check"
 msgid "Use folder by default"
 msgstr "기본으로 사용할 폴더"
 
-#: widgets/collectiondialog.cpp:225
+#: widgets/collectiondialog.cpp:230
 #, kde-format
 msgctxt "@action:button"
 msgid "&New Subfolder..."
 msgstr "새 하위 폴더(&N)..."
 
-#: widgets/collectiondialog.cpp:227
+#: widgets/collectiondialog.cpp:232
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Create a new subfolder under the currently selected folder"
 msgstr "현재 선택된 폴더 아래에 새 하위 폴더 만들기"
 
-#: widgets/collectiondialog.cpp:265 widgets/standardactionmanager.cpp:404
+#: widgets/collectiondialog.cpp:270 widgets/standardactionmanager.cpp:404
 #, kde-format
 msgctxt "@title:window"
 msgid "New Folder"
 msgstr "새 폴더"
 
-#: widgets/collectiondialog.cpp:265
+#: widgets/collectiondialog.cpp:270
 #, kde-format
 msgctxt "@label:textbox, name of a thing"
 msgid "Name"
 msgstr "이름"
 
-#: widgets/collectiondialog.cpp:286 widgets/standardactionmanager.cpp:406
+#: widgets/collectiondialog.cpp:291 widgets/standardactionmanager.cpp:406
 #, kde-format
 msgid "Could not create folder: %1"
 msgstr "폴더를 만들 수 없음: %1"
 
-#: widgets/collectiondialog.cpp:286 widgets/standardactionmanager.cpp:407
+#: widgets/collectiondialog.cpp:291 widgets/standardactionmanager.cpp:407
 #, kde-format
 msgctxt "@title:window"
 msgid "Folder Creation Failed"
@@ -1345,7 +1345,7 @@ msgstr "삭제(&E)"
 msgid "Restart"
 msgstr "다시 시작"
 
-#: widgets/recentcollectionaction.cpp:43
+#: widgets/recentcollectionaction.cpp:48
 #, kde-format
 msgid "Recent Folder"
 msgstr "최근 폴더"

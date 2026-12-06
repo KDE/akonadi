@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 01:05+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2026-10-28 23:01+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
@@ -519,7 +519,7 @@ msgctxt "@info"
 msgid "Could not link entity: <message>%1</message>"
 msgstr "Nelze propojit entitu: <message>%1</message>"
 
-#: core/models/favoritecollectionsmodel.cpp:386
+#: core/models/favoritecollectionsmodel.cpp:391
 #, kde-format
 msgid "Favorite Folders"
 msgstr "Oblíbené složky"
@@ -743,7 +743,7 @@ msgid ""
 msgstr ""
 "Jmenný prostor pro spuštění více instancí Akonadi ve stejné relaci uživatele"
 
-#: widgets/agentconfigurationdialog.cpp:45
+#: widgets/agentconfigurationdialog.cpp:46
 #, kde-format
 msgctxt "@title:window, %1 = agent name"
 msgid "%1 Configuration"
@@ -891,48 +891,48 @@ msgstr ""
 "pravděpodobně nebyly nikdy nahrány na cílový server, takže vymazání této "
 "kolekce znamená, že <b>data budou ztracena</b>. Opravdu chcete pokračovat?"
 
-#: widgets/collectiondialog.cpp:57
+#: widgets/collectiondialog.cpp:58
 #, kde-format
 msgctxt "@info Displayed grayed-out inside the textbox, verb to search"
 msgid "Search"
 msgstr "Hledat"
 
-#: widgets/collectiondialog.cpp:65
+#: widgets/collectiondialog.cpp:66
 #, kde-format
 msgctxt "@option:check"
 msgid "Use folder by default"
 msgstr "Použít složku jako výchozí"
 
-#: widgets/collectiondialog.cpp:225
+#: widgets/collectiondialog.cpp:230
 #, kde-format
 msgctxt "@action:button"
 msgid "&New Subfolder..."
 msgstr "&Nová podřízená složka..."
 
-#: widgets/collectiondialog.cpp:227
+#: widgets/collectiondialog.cpp:232
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Create a new subfolder under the currently selected folder"
 msgstr "Vytvořit podsložku ve vybrané složce"
 
-#: widgets/collectiondialog.cpp:265 widgets/standardactionmanager.cpp:404
+#: widgets/collectiondialog.cpp:270 widgets/standardactionmanager.cpp:404
 #, kde-format
 msgctxt "@title:window"
 msgid "New Folder"
 msgstr "Nová složka"
 
-#: widgets/collectiondialog.cpp:265
+#: widgets/collectiondialog.cpp:270
 #, kde-format
 msgctxt "@label:textbox, name of a thing"
 msgid "Name"
 msgstr "Název"
 
-#: widgets/collectiondialog.cpp:286 widgets/standardactionmanager.cpp:406
+#: widgets/collectiondialog.cpp:291 widgets/standardactionmanager.cpp:406
 #, kde-format
 msgid "Could not create folder: %1"
 msgstr "Nelze vytvořit složku: %1"
 
-#: widgets/collectiondialog.cpp:286 widgets/standardactionmanager.cpp:407
+#: widgets/collectiondialog.cpp:291 widgets/standardactionmanager.cpp:407
 #, kde-format
 msgctxt "@title:window"
 msgid "Folder Creation Failed"
@@ -1361,7 +1361,7 @@ msgstr "O&dstranit"
 msgid "Restart"
 msgstr "Restartovat"
 
-#: widgets/recentcollectionaction.cpp:43
+#: widgets/recentcollectionaction.cpp:48
 #, kde-format
 msgid "Recent Folder"
 msgstr "Nedávná složka"

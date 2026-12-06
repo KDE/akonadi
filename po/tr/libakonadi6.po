@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 01:05+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2026-12-03 16:33+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -521,7 +521,7 @@ msgctxt "@info"
 msgid "Could not link entity: <message>%1</message>"
 msgstr "Varlık bağlanamadı: <message>%1</message>"
 
-#: core/models/favoritecollectionsmodel.cpp:386
+#: core/models/favoritecollectionsmodel.cpp:391
 #, kde-format
 msgid "Favorite Folders"
 msgstr "Yer İmi Klasörleri"
@@ -745,7 +745,7 @@ msgid ""
 msgstr ""
 "Aynı kullanıcı oturumunda birden çok Akonadi örneğini başlatmak için ad alanı"
 
-#: widgets/agentconfigurationdialog.cpp:45
+#: widgets/agentconfigurationdialog.cpp:46
 #, kde-format
 msgctxt "@title:window, %1 = agent name"
 msgid "%1 Configuration"
@@ -894,48 +894,48 @@ msgstr ""
 "temizlemek <b>bu verinin kaybolacağı</b> anlamına gelir. Sürdürmek "
 "istediğinizden emin misiniz?"
 
-#: widgets/collectiondialog.cpp:57
+#: widgets/collectiondialog.cpp:58
 #, kde-format
 msgctxt "@info Displayed grayed-out inside the textbox, verb to search"
 msgid "Search"
 msgstr "Ara"
 
-#: widgets/collectiondialog.cpp:65
+#: widgets/collectiondialog.cpp:66
 #, kde-format
 msgctxt "@option:check"
 msgid "Use folder by default"
 msgstr "Varsayılan olarak klasör kullan"
 
-#: widgets/collectiondialog.cpp:225
+#: widgets/collectiondialog.cpp:230
 #, kde-format
 msgctxt "@action:button"
 msgid "&New Subfolder..."
 msgstr "&Yeni Alt Klasör…"
 
-#: widgets/collectiondialog.cpp:227
+#: widgets/collectiondialog.cpp:232
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Create a new subfolder under the currently selected folder"
 msgstr "Seçili klasörün altına yeni bir alt klasör oluştur"
 
-#: widgets/collectiondialog.cpp:265 widgets/standardactionmanager.cpp:404
+#: widgets/collectiondialog.cpp:270 widgets/standardactionmanager.cpp:404
 #, kde-format
 msgctxt "@title:window"
 msgid "New Folder"
 msgstr "Yeni Klasör"
 
-#: widgets/collectiondialog.cpp:265
+#: widgets/collectiondialog.cpp:270
 #, kde-format
 msgctxt "@label:textbox, name of a thing"
 msgid "Name"
 msgstr "Ad"
 
-#: widgets/collectiondialog.cpp:286 widgets/standardactionmanager.cpp:406
+#: widgets/collectiondialog.cpp:291 widgets/standardactionmanager.cpp:406
 #, kde-format
 msgid "Could not create folder: %1"
 msgstr "Klasör oluşturulamadı: %1"
 
-#: widgets/collectiondialog.cpp:286 widgets/standardactionmanager.cpp:407
+#: widgets/collectiondialog.cpp:291 widgets/standardactionmanager.cpp:407
 #, kde-format
 msgctxt "@title:window"
 msgid "Folder Creation Failed"
@@ -1361,7 +1361,7 @@ msgstr "K&aldır"
 msgid "Restart"
 msgstr "Yeniden Başlat"
 
-#: widgets/recentcollectionaction.cpp:43
+#: widgets/recentcollectionaction.cpp:48
 #, kde-format
 msgid "Recent Folder"
 msgstr "Son Kullanılan Klasör"

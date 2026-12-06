@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 01:05+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2026-02-01 16:25+0000\n"
 "Last-Translator: César A. P. Cláudio <cesarapclaudio@gmail.com>\n"
 "Language-Team: pt\n"
@@ -522,7 +522,7 @@ msgctxt "@info"
 msgid "Could not link entity: <message>%1</message>"
 msgstr "Não foi possível vincular a entidade: <message>%1</message>"
 
-#: core/models/favoritecollectionsmodel.cpp:386
+#: core/models/favoritecollectionsmodel.cpp:391
 #, kde-format
 msgid "Favorite Folders"
 msgstr "Pasta de favoritos"
@@ -751,7 +751,7 @@ msgstr ""
 "Espaço de nomes para iniciar múltiplas instâncias na mesma sessão do "
 "utilizador"
 
-#: widgets/agentconfigurationdialog.cpp:45
+#: widgets/agentconfigurationdialog.cpp:46
 #, kde-format
 msgctxt "@title:window, %1 = agent name"
 msgid "%1 Configuration"
@@ -902,48 +902,48 @@ msgstr ""
 "significa que <b>vai perder esses dados</b>.  Tem a certeza de que pretende "
 "prosseguir?"
 
-#: widgets/collectiondialog.cpp:57
+#: widgets/collectiondialog.cpp:58
 #, kde-format
 msgctxt "@info Displayed grayed-out inside the textbox, verb to search"
 msgid "Search"
 msgstr "Procurar"
 
-#: widgets/collectiondialog.cpp:65
+#: widgets/collectiondialog.cpp:66
 #, kde-format
 msgctxt "@option:check"
 msgid "Use folder by default"
 msgstr "Usar a pasta como predefinição"
 
-#: widgets/collectiondialog.cpp:225
+#: widgets/collectiondialog.cpp:230
 #, kde-format
 msgctxt "@action:button"
 msgid "&New Subfolder..."
 msgstr "&Nova subpasta..."
 
-#: widgets/collectiondialog.cpp:227
+#: widgets/collectiondialog.cpp:232
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Create a new subfolder under the currently selected folder"
 msgstr "Criar uma nova subpasta dentro da pasta selecionada atualmente"
 
-#: widgets/collectiondialog.cpp:265 widgets/standardactionmanager.cpp:404
+#: widgets/collectiondialog.cpp:270 widgets/standardactionmanager.cpp:404
 #, kde-format
 msgctxt "@title:window"
 msgid "New Folder"
 msgstr "Nova pasta"
 
-#: widgets/collectiondialog.cpp:265
+#: widgets/collectiondialog.cpp:270
 #, kde-format
 msgctxt "@label:textbox, name of a thing"
 msgid "Name"
 msgstr "Nome"
 
-#: widgets/collectiondialog.cpp:286 widgets/standardactionmanager.cpp:406
+#: widgets/collectiondialog.cpp:291 widgets/standardactionmanager.cpp:406
 #, kde-format
 msgid "Could not create folder: %1"
 msgstr "Não foi possível criar a pasta: %1"
 
-#: widgets/collectiondialog.cpp:286 widgets/standardactionmanager.cpp:407
+#: widgets/collectiondialog.cpp:291 widgets/standardactionmanager.cpp:407
 #, kde-format
 msgctxt "@title:window"
 msgid "Folder Creation Failed"
@@ -1375,7 +1375,7 @@ msgstr "&Remover"
 msgid "Restart"
 msgstr "Reiniciar"
 
-#: widgets/recentcollectionaction.cpp:43
+#: widgets/recentcollectionaction.cpp:48
 #, kde-format
 msgid "Recent Folder"
 msgstr "Pasta recente"

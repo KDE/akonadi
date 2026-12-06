@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 01:05+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2026-12-03 12:25+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -526,7 +526,7 @@ msgctxt "@info"
 msgid "Could not link entity: <message>%1</message>"
 msgstr "No s'ha pogut enllaçar l'entitat: <message>%1</message>"
 
-#: core/models/favoritecollectionsmodel.cpp:386
+#: core/models/favoritecollectionsmodel.cpp:391
 #, kde-format
 msgid "Favorite Folders"
 msgstr "Carpetes preferides"
@@ -754,7 +754,7 @@ msgstr ""
 "Espai de nom per a iniciar diverses instàncies de l'Akonadi en la mateixa "
 "sessió d'usuari"
 
-#: widgets/agentconfigurationdialog.cpp:45
+#: widgets/agentconfigurationdialog.cpp:46
 #, kde-format
 msgctxt "@title:window, %1 = agent name"
 msgid "%1 Configuration"
@@ -904,48 +904,48 @@ msgstr ""
 "aquesta col·lació vol dir que aquestes <b>dades es perdran</b>. Segur que "
 "voleu continuar?"
 
-#: widgets/collectiondialog.cpp:57
+#: widgets/collectiondialog.cpp:58
 #, kde-format
 msgctxt "@info Displayed grayed-out inside the textbox, verb to search"
 msgid "Search"
 msgstr "Cerca"
 
-#: widgets/collectiondialog.cpp:65
+#: widgets/collectiondialog.cpp:66
 #, kde-format
 msgctxt "@option:check"
 msgid "Use folder by default"
 msgstr "Usa la carpeta predeterminada"
 
-#: widgets/collectiondialog.cpp:225
+#: widgets/collectiondialog.cpp:230
 #, kde-format
 msgctxt "@action:button"
 msgid "&New Subfolder..."
 msgstr "Subcarpeta &nova..."
 
-#: widgets/collectiondialog.cpp:227
+#: widgets/collectiondialog.cpp:232
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Create a new subfolder under the currently selected folder"
 msgstr "Crea una subcarpeta nova sota la carpeta seleccionada"
 
-#: widgets/collectiondialog.cpp:265 widgets/standardactionmanager.cpp:404
+#: widgets/collectiondialog.cpp:270 widgets/standardactionmanager.cpp:404
 #, kde-format
 msgctxt "@title:window"
 msgid "New Folder"
 msgstr "Carpeta nova"
 
-#: widgets/collectiondialog.cpp:265
+#: widgets/collectiondialog.cpp:270
 #, kde-format
 msgctxt "@label:textbox, name of a thing"
 msgid "Name"
 msgstr "Nom"
 
-#: widgets/collectiondialog.cpp:286 widgets/standardactionmanager.cpp:406
+#: widgets/collectiondialog.cpp:291 widgets/standardactionmanager.cpp:406
 #, kde-format
 msgid "Could not create folder: %1"
 msgstr "No s'ha pogut crear la carpeta: %1"
 
-#: widgets/collectiondialog.cpp:286 widgets/standardactionmanager.cpp:407
+#: widgets/collectiondialog.cpp:291 widgets/standardactionmanager.cpp:407
 #, kde-format
 msgctxt "@title:window"
 msgid "Folder Creation Failed"
@@ -1376,7 +1376,7 @@ msgstr "&Elimina"
 msgid "Restart"
 msgstr "Reinicia"
 
-#: widgets/recentcollectionaction.cpp:43
+#: widgets/recentcollectionaction.cpp:48
 #, kde-format
 msgid "Recent Folder"
 msgstr "Carpeta recent"

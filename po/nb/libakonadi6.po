@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 01:05+0000\n"
+"POT-Creation-Date: 2026-12-06 01:07+0000\n"
 "PO-Revision-Date: 2014-09-23 21:56+0200\n"
 "Last-Translator: Bjørn Steensrud <bjornst@skogkatt.homelinux.org>\n"
 "Language-Team: Norwegian Bokmål <l10n-no@nuug.no>\n"
@@ -511,7 +511,7 @@ msgctxt "@info"
 msgid "Could not link entity: <message>%1</message>"
 msgstr ""
 
-#: core/models/favoritecollectionsmodel.cpp:386
+#: core/models/favoritecollectionsmodel.cpp:391
 #, kde-format
 msgid "Favorite Folders"
 msgstr "Favorittmapper"
@@ -732,7 +732,7 @@ msgid ""
 "Namespace for starting multiple Akonadi instances in the same user session"
 msgstr ""
 
-#: widgets/agentconfigurationdialog.cpp:45
+#: widgets/agentconfigurationdialog.cpp:46
 #, kde-format
 msgctxt "@title:window, %1 = agent name"
 msgid "%1 Configuration"
@@ -876,48 +876,48 @@ msgid ""
 "means that those <b>data will be lost</b>. Are you sure you want to proceed?"
 msgstr ""
 
-#: widgets/collectiondialog.cpp:57
+#: widgets/collectiondialog.cpp:58
 #, kde-format
 msgctxt "@info Displayed grayed-out inside the textbox, verb to search"
 msgid "Search"
 msgstr "Søk"
 
-#: widgets/collectiondialog.cpp:65
+#: widgets/collectiondialog.cpp:66
 #, fuzzy, kde-format
 msgctxt "@option:check"
 msgid "Use folder by default"
 msgstr "Bruk mappe som standard"
 
-#: widgets/collectiondialog.cpp:225
+#: widgets/collectiondialog.cpp:230
 #, fuzzy, kde-format
 msgctxt "@action:button"
 msgid "&New Subfolder..."
 msgstr "&Ny undermappe …"
 
-#: widgets/collectiondialog.cpp:227
+#: widgets/collectiondialog.cpp:232
 #, fuzzy, kde-format
 msgctxt "@info:tooltip"
 msgid "Create a new subfolder under the currently selected folder"
 msgstr "Lag ny undermappe under den valgte mappa"
 
-#: widgets/collectiondialog.cpp:265 widgets/standardactionmanager.cpp:404
+#: widgets/collectiondialog.cpp:270 widgets/standardactionmanager.cpp:404
 #, kde-format
 msgctxt "@title:window"
 msgid "New Folder"
 msgstr "Ny mappe"
 
-#: widgets/collectiondialog.cpp:265
+#: widgets/collectiondialog.cpp:270
 #, kde-format
 msgctxt "@label:textbox, name of a thing"
 msgid "Name"
 msgstr "Navn"
 
-#: widgets/collectiondialog.cpp:286 widgets/standardactionmanager.cpp:406
+#: widgets/collectiondialog.cpp:291 widgets/standardactionmanager.cpp:406
 #, kde-format
 msgid "Could not create folder: %1"
 msgstr "Klarte ikke opprette mappe: %1"
 
-#: widgets/collectiondialog.cpp:286 widgets/standardactionmanager.cpp:407
+#: widgets/collectiondialog.cpp:291 widgets/standardactionmanager.cpp:407
 #, kde-format
 msgctxt "@title:window"
 msgid "Folder Creation Failed"
@@ -1335,7 +1335,7 @@ msgstr "Fj&ern"
 msgid "Restart"
 msgstr ""
 
-#: widgets/recentcollectionaction.cpp:43
+#: widgets/recentcollectionaction.cpp:48
 #, kde-format
 msgid "Recent Folder"
 msgstr "Nylig brukt mappe"
@@ -2709,28 +2709,3 @@ msgstr "Klarer ikke tolke datafil: %1"
 #, kde-format
 msgid "Unable to find collection %1"
 msgstr "Klarer ikke finne samling %1"
-
-#~ msgid ""
-#~ "Before syncing folder \"%1\" it is necessary to have the resource online. "
-#~ "Do you want to make it online?"
-#~ msgstr ""
-#~ "Før mappa «%1» kan synkroniseres må ressursen være tilkoblet. Vil du "
-#~ "koble den til nå?"
-
-#, fuzzy
-#~| msgid ""
-#~| "Before syncing folder \"%1\" it is necessary to have the resource "
-#~| "online. Do you want to make it online?"
-#~ msgid ""
-#~ "Before syncing \"%1\" it is necessary to have the resource online. Do you "
-#~ "want to make it online?"
-#~ msgstr ""
-#~ "Før mappa «%1» kan synkroniseres må ressursen være tilkoblet. Vil du "
-#~ "koble den til nå?"
-
-#~ msgid "Account \"%1\" is offline"
-#~ msgstr "Konto «%1» er frakoblet"
-
-#~ msgctxt "@action:button"
-#~ msgid "Go Online"
-#~ msgstr "Koble til"
