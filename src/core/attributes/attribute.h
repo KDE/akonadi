@@ -135,6 +135,8 @@ class AKONADICORE_EXPORT Attribute // clazy:exclude=copyable-polymorphic
 {
 public:
     /*!
+     * \typealias Akonadi::Attribute::List
+     *
      * Describes a list of attributes.
      */
     using List = QList<Attribute *>;

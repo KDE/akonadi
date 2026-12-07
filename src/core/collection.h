@@ -81,11 +81,15 @@ class AKONADICORE_EXPORT Collection
 
 public:
     /*!
+     * \typealias Akonadi::Collection::Id
+     *
      * Describes the unique id type.
      */
     using Id = qint64;
 
     /*!
+     * \typealias Akonadi::Collection::List
+     *
      * Describes a list of collections.
      */
     using List = QList<Collection>;

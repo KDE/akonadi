@@ -23,17 +23,31 @@ class AKONADICORE_EXPORT AgentConfigurationQuickBase : public QObject
     Q_OBJECT
     Q_PROPERTY(QString identifier READ identifier CONSTANT)
 public:
+    /*!
+     */
     AgentConfigurationQuickBase(const KSharedConfigPtr &config, const QString &identifier, QObject *parent = nullptr);
+    /*!
+     */
     ~AgentConfigurationQuickBase() override;
 
+    /*!
+     */
     [[nodiscard]] QString identifier() const;
+    /*!
+     */
     Q_INVOKABLE virtual void load();
+    /*!
+     */
     Q_INVOKABLE virtual bool save();
 
 Q_SIGNALS:
+    /*!
+     */
     void enableOkButton(bool enabled);
 
 protected:
+    /*!
+     */
     [[nodiscard]] KSharedConfigPtr config() const;
 
 private:
@@ -60,15 +74,28 @@ class AKONADICORE_EXPORT AgentConfigurationQuickFactory : public QObject
     Q_OBJECT
 public:
     using QObject::QObject;
+    /*!
+     */
     ~AgentConfigurationQuickFactory() override = default;
 
+    /*!
+     * \class Akonadi::AgentConfigurationQuickFactory::Page
+     * \inmodule AkonadiCore
+     * \inheaderfile Akonadi/AgentConfigurationQuickBase
+     */
     struct Page {
+        /*!
+         */
         QString module;
+        /*!
+         */
         QString component;
     };
 
     /*! Returns the page's QML module URI and component name. */
     [[nodiscard]] virtual Page page() const = 0;
+    /*!
+     */
     [[nodiscard]] virtual AgentConfigurationQuickBase *create(const KSharedConfigPtr &config, const QString &identifier, QObject *parent) const = 0;
 };
 }

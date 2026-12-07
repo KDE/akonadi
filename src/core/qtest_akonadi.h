@@ -23,6 +23,17 @@
 #include <QTimer>
 
 /*!
+ * \headerfile <qtest_akonadi.h>
+ * \inmodule AkonadiCore
+ * \title Akonadi test helpers
+ *
+ * \brief Macros to write unit tests running inside the Akonadi Testrunner.
+ */
+
+/*!
+ * \macro QTEST_AKONADIMAIN(TestObject)
+ * \relates <qtest_akonadi.h>
+ *
  * \brief Akonadi Replacement for QTEST_MAIN from QTestLib
  *
  * This macro should be used for classes that run inside the Akonadi Testrunner.
@@ -35,8 +46,8 @@
  *
  * \param TestObject The class you use for testing.
  *
- * \see QTestLib
- * \see QTEST_KDEMAIN
+ * \sa QTestLib
+ * \sa QTEST_KDEMAIN
  */
 #define QTEST_AKONADIMAIN(TestObject)                                                                                                                          \
     int main(int argc, char *argv[])                                                                                                                           \
@@ -61,6 +72,9 @@
     }
 
 /*!
+ * \macro QTEST_AKONADI_CORE_MAIN(TestObject)
+ * \relates <qtest_akonadi.h>
+ *
  * \brief Akonadi Replacement for QTEST_MAIN from QTestLib
  *
  * Same as QTEST_AKONADIMAIN but guiless.
@@ -203,6 +217,9 @@ std::unique_ptr<Akonadi::Monitor> getTestMonitor()
 } // namespace
 
 /*!
+ * \macro AKVERIFYEXEC(job)
+ * \relates <qtest_akonadi.h>
+ *
  * Runs an Akonadi::Job synchronously and aborts if the job failed.
  * Similar to QVERIFY( job->exec() ) but includes the job error message
  * in the output in case of a failure.

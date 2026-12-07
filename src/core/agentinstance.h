@@ -62,6 +62,8 @@ class AKONADICORE_EXPORT AgentInstance
 
 public:
     /*!
+     * \typealias Akonadi::AgentInstance::List
+     *
      * Describes a list of agent instances.
      */
     using List = QList<AgentInstance>;

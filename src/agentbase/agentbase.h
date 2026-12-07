@@ -78,7 +78,7 @@ class AKONADIAGENTBASE_EXPORT AgentBase : public QObject, protected QDBusContext
 
 public:
     /*!
-     * \class Akonadi::AgentBase::AKONADIAGENTBASE_DEPRECATED
+     * \class Akonadi::AgentBase::Observer
      * \inmodule AkonadiAgentBase
      * \inheaderfile Akonadi/AgentBase
      * \brief The interface for reacting on monitored or replayed changes.
@@ -867,6 +867,9 @@ private:
 
 #ifndef AKONADI_AGENT_CORE_MAIN
 /*!
+ * \macro AKONADI_AGENT_CORE_MAIN(agentClass)
+ * \relates Akonadi::AgentBase
+ *
  * Convenience Macro for the most common main() function for Akonadi agents.
  */
 #define AKONADI_AGENT_CORE_MAIN(agentClass)                                                                                                                    \

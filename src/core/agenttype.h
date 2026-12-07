@@ -51,6 +51,8 @@ class AKONADICORE_EXPORT AgentType
 
 public:
     /*!
+     * \typealias Akonadi::AgentType::List
+     *
      * Describes a list of agent types.
      */
     using List = QList<AgentType>;

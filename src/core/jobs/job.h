@@ -88,6 +88,8 @@ class AKONADICORE_EXPORT Job : public KCompositeJob
 
 public:
     /*!
+     * \typealias Akonadi::Job::List
+     *
      * Describes a list of jobs.
      */
     using List = QList<Job *>;

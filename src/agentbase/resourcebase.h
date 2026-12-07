@@ -135,11 +135,6 @@ class ResourceBasePrivate;
  * \inmodule AkonadiAgentBase
  */
 // FIXME_API: API dox need to be updated for Observer approach (kevin)
-/*!
- * \class Akonadi::ResourceBase
- * \inmodule AkonadiAgentBase
- * \inheaderfile Akonadi/ResourceBase
- */
 class AKONADIAGENTBASE_EXPORT ResourceBase : public AgentBase
 {
     Q_OBJECT
@@ -837,6 +832,9 @@ private:
 
 #ifndef AKONADI_RESOURCE_CORE_MAIN
 /*!
+ * \macro AKONADI_RESOURCE_CORE_MAIN(resourceClass)
+ * \relates Akonadi::ResourceBase
+ *
  * Convenience Macro for the most common main() function for Akonadi resources.
  */
 #define AKONADI_RESOURCE_CORE_MAIN(resourceClass)                                                                                                              \

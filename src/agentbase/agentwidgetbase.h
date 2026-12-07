@@ -83,6 +83,9 @@ private:
 
 #ifndef AKONADI_AGENT_MAIN
 /*!
+ * \macro AKONADI_AGENT_MAIN(agentClass)
+ * \relates Akonadi::AgentWidgetBase
+ *
  * Convenience Macro for the most common main() function for Akonadi agents.
  */
 #define AKONADI_AGENT_MAIN(agentClass)                                                                                                                         \

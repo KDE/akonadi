@@ -48,38 +48,20 @@ class AKONADIAGENTBASE_EXPORT PreprocessorBase : public AgentBase
 public:
     /*!
      * Describes the possible return values of the processItem() method.
+     *
+     * \value ProcessingCompleted Processing completed successfully for this item. The Akonadi server will push in a new item when it's available.
+     * \value ProcessingDelayed Processing was delayed to a later stage. This must be returned when implementing asynchronous preprocessing. If this value is
+     * returned, finishProcessing() has to be called when processing is done.
+     * \value ProcessingFailed Processing for this item failed (and the failure is unrecoverable). The Akonadi server will push in a new item when it's
+     * available, after possibly logging the failure.
+     * \value ProcessingRefused Processing for this item was refused. This is very similar to ProcessingFailed above but additionally remarks that the item that
+     * the Akonadi server pushed in wasn't meant for this Preprocessor. The Akonadi server will push in a new item when it's available, after possibly logging
+     * the failure and maybe taking some additional action.
      */
     enum ProcessingResult {
-        /*!
-         * Processing completed successfully for this item.
-         * The Akonadi server will push in a new item when it's available.
-         */
         ProcessingCompleted,
-
-        /*!
-         * Processing was delayed to a later stage.
-         * This must be returned when implementing asynchronous preprocessing.
-         *
-         * If this value is returned, finishProcessing() has to be called
-         * when processing is done.
-         */
         ProcessingDelayed,
-
-        /*!
-         * Processing for this item failed (and the failure is unrecoverable).
-         * The Akonadi server will push in a new item when it's available,
-         * after possibly logging the failure.
-         */
         ProcessingFailed,
-
-        /*!
-         * Processing for this item was refused. This is very
-         * similar to ProcessingFailed above but additionally remarks
-         * that the item that the Akonadi server pushed in wasn't
-         * meant for this Preprocessor.
-         * The Akonadi server will push in a new item when it's available,
-         * after possibly logging the failure and maybe taking some additional action.
-         */
         ProcessingRefused
     };
 
@@ -167,6 +149,9 @@ private:
 
 #ifndef AKONADI_PREPROCESSOR_MAIN
 /*!
+ * \macro AKONADI_PREPROCESSOR_MAIN(preProcessorClass)
+ * \relates Akonadi::PreprocessorBase
+ *
  * Convenience Macro for the most common main() function for Akonadi preprocessors.
  */
 #define AKONADI_PREPROCESSOR_MAIN(preProcessorClass)                                                                                                           \

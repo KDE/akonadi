@@ -35,11 +35,6 @@ struct SuperClassTrait {
     using Type = Super;
 };
 
-/*!
- * \class Akonadi::SuperClassTrait
- * \inmodule AkonadiCore
- * \inheaderfile Akonadi/Supertrait
- */
 template<typename Class>
 struct SuperClassTrait<Class, typename Internal::check_type<typename Class::SuperClass>::type> {
     using Type = typename Class::SuperClass;

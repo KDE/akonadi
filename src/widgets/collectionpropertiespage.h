@@ -184,10 +184,8 @@ private:
 };
 
 /*!
- * \class Akonadi::factoryName
- * \inmodule AkonadiWidgets
- * \inheaderfile Akonadi/CollectionPropertiesPage
- * @def AKONADI_COLLECTION_PROPERTIES_PAGE_FACTORY
+ * \macro AKONADI_COLLECTION_PROPERTIES_PAGE_FACTORY(factoryName, className)
+ * \relates Akonadi::CollectionPropertiesPage
  *
  * The AKONADI_COLLECTION_PROPERTIES_PAGE_FACTORY macro can be used to
  * create a factory for a custom collection properties page.

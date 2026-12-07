@@ -83,6 +83,9 @@ private:
 
 #ifndef AKONADI_RESOURCE_MAIN
 /*!
+ * \macro AKONADI_RESOURCE_MAIN(resourceClass)
+ * \relates Akonadi::ResourceWidgetBase
+ *
  * Convenience Macro for the most common main() function for Akonadi resources.
  */
 #define AKONADI_RESOURCE_MAIN(resourceClass)                                                                                                                   \

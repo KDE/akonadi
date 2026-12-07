@@ -101,21 +101,29 @@ class AKONADICORE_EXPORT Item
 {
 public:
     /*!
+     * \typealias Akonadi::Item::Id
+     *
      * Describes the unique id type.
      */
     using Id = qint64;
 
     /*!
+     * \typealias Akonadi::Item::List
+     *
      * Describes a list of items.
      */
     using List = QList<Item>;
 
     /*!
+     * \typealias Akonadi::Item::Flag
+     *
      * Describes a flag name.
      */
     using Flag = QByteArray;
 
     /*!
+     * \typealias Akonadi::Item::Flags
+     *
      * Describes a set of flag names.
      */
     using Flags = QSet<QByteArray>;

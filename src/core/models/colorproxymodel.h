@@ -13,7 +13,7 @@
  *
  * Despite the name, this handles the presentation of collections including display text and icons, not just colors.
  *
- * \class Akonadi::ColorProxyModel
+ * \class ColorProxyModel
  * \inheaderfile Akonadi/ColorProxyModel
  * \inmodule AkonadiCore
  */
