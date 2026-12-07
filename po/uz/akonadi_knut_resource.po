@@ -1,0 +1,96 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the akonadi package.
+#
+# SPDX-FileCopyrightText: 2026 Mirzobek Idiyev <idiyevmh@gmail.com>
+msgid ""
+msgstr ""
+"Project-Id-Version: akonadi_knut_resource\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2025-11-17 11:52+0000\n"
+"PO-Revision-Date: 2026-12-06 16:19+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: accountwidget.cpp:38
+#, kde-format
+msgid "Select Data File"
+msgstr "Maʼlumotlar faylini tanlaş"
+
+#: accountwidget.cpp:40
+#, kde-format
+msgctxt "Filedialog filter for Akonadi data file"
+msgid "Akonadi Knut Data File"
+msgstr "Akonadi Knut maʼlumotlar fayli"
+
+#: accountwidget.cpp:50
+#, kde-format
+msgctxt "@label"
+msgid "Data Files:"
+msgstr "Maʼlumotlar fayllari:"
+
+#: accountwidget.cpp:52
+#, kde-format
+msgctxt "@option:check"
+msgid "File watching enabled"
+msgstr "Faylni kuzatiş yoqilgan"
+
+#: knutresource.cpp:60
+#, kde-format
+msgid "No data file selected."
+msgstr "Maʼlumotlar fayli tanlanmagan."
+
+#: knutresource.cpp:77
+#, kde-format
+msgid "File '%1' loaded successfully."
+msgstr "«%1» fayli muvaffaqiyatli yuklandi."
+
+#: knutresource.cpp:122 knutresource.cpp:142 knutresource.cpp:295
+#, kde-format
+msgid "No item found for remoteid %1"
+msgstr "remoteid %1 uçun element topilmadi"
+
+#: knutresource.cpp:160
+#, kde-format
+msgid "Parent collection not found in DOM tree."
+msgstr "DOM daraxtida ota töplam topilmadi."
+
+#: knutresource.cpp:168
+#, kde-format
+msgid "Unable to write collection."
+msgstr "Töplamni yozib bölmadi."
+
+#: knutresource.cpp:180
+#, kde-format
+msgid "Modified collection not found in DOM tree."
+msgstr "DOM daraxtida özgartirilgan töplam topilmadi."
+
+#: knutresource.cpp:210
+#, kde-format
+msgid "Deleted collection not found in DOM tree."
+msgstr "DOM daraxtida öçirilgan töplam topilmadi."
+
+#: knutresource.cpp:224 knutresource.cpp:282 knutresource.cpp:289
+#, kde-format
+msgid "Parent collection '%1' not found in DOM tree."
+msgstr "DOM daraxtida «%1» ota töplami topilmadi."
+
+#: knutresource.cpp:232 knutresource.cpp:302
+#, kde-format
+msgid "Unable to write item."
+msgstr "Elementni yozib bölmadi."
+
+#: knutresource.cpp:246
+#, kde-format
+msgid "Modified item not found in DOM tree."
+msgstr "DOM daraxtida özgartirilgan element topilmadi."
+
+#: knutresource.cpp:261
+#, kde-format
+msgid "Deleted item not found in DOM tree."
+msgstr "DOM daraxtida öçirilgan element topilmadi."

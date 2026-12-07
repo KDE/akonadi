@@ -1,0 +1,312 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+# SPDX-FileCopyrightText: 2026 Mirzobek Idiyev <idiyevmh@gmail.com>
+msgid ""
+msgstr ""
+"Project-Id-Version: akonadi-db-migrator\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-10-21 00:51+0000\n"
+"PO-Revision-Date: 2026-11-21 20:08+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 26.08.3\n"
+
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "Mirzobek Idiyev"
+
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "idiyevmh@gmail.com"
+
+#: dbmigrator.cpp:447
+#, kde-format
+msgctxt "@info:status"
+msgid "Stopping Akonadi service..."
+msgstr "Akonadi xizmati töxtatilmoqda..."
+
+#: dbmigrator.cpp:450
+#, kde-format
+msgctxt "@info:status"
+msgid "Error: timeout while waiting for Akonadi to stop."
+msgstr "Xatolik: Akonadi töxtaşini kutiş vaqti tugadi."
+
+#: dbmigrator.cpp:457
+#, kde-format
+msgctxt "@info:status"
+msgid "Error: couldn't acquire DBus lock for Akonadi."
+msgstr "Xatolik: Akonadi uçun DBus qulfini olib bölmadi."
+
+#: dbmigrator.cpp:466
+#, kde-format
+msgctxt "@info:status"
+msgid "Starting Akonadi service..."
+msgstr "Akonadi xizmati işga tuşirilmoqda..."
+
+#: dbmigrator.cpp:479
+#, kde-format
+msgctxt "@info:status"
+msgid "Database fsck completed"
+msgstr "Maʼlumotlar bazasi fsck tekşiruvi yakunlandi"
+
+#: dbmigrator.cpp:493
+#, kde-format
+msgctxt "@info:status"
+msgid ""
+"Invalid database engine \"%1\" - valid values are \"sqlite\", \"mysql\" and "
+"\"postgres\"."
+msgstr ""
+"Yaroqsiz maʼlumotlar bazasi dvigateli \"%1\" - yaroqli qiymatlar \"sqlite\", "
+"\"mysql\" va \"postgres\"."
+
+#: dbmigrator.cpp:515
+#, kde-format
+msgctxt "@info:shell"
+msgid "Error: failed to configure source database server."
+msgstr "Xatolik: manba maʼlumotlar bazasi serverini sozlab bölmadi."
+
+#: dbmigrator.cpp:520
+#, kde-format
+msgctxt "@info:shell"
+msgid "Source and destination database engines are the same."
+msgstr "Manba va maqsad maʼlumotlar bazasi dvigatellari bir xil."
+
+#: dbmigrator.cpp:527
+#, kde-format
+msgctxt "@info:shell"
+msgid "Error: failed to obtain path to source database data file or directory."
+msgstr ""
+"Xatolik: manba maʼlumotlar bazasi maʼlumotlar fayli yoki jildiga yölni olib "
+"bölmadi."
+
+#: dbmigrator.cpp:534
+#, kde-format
+msgctxt "@info:shell"
+msgid "Error: failed to configure the new database server."
+msgstr "Xatolik: yangi maʼlumotlar bazasi serverini sozlab bölmadi."
+
+#: dbmigrator.cpp:540
+#, kde-format
+msgctxt "@info:shell"
+msgid "Error: failed to open existing database to migrate data from."
+msgstr ""
+"Xatolik: maʼlumotlarni köçiriş uçun mavjud maʼlumotlar bazasini oçib bölmadi."
+
+#: dbmigrator.cpp:545
+#, kde-format
+msgctxt "@info:shell"
+msgid "Error: failed to open new database to migrate data to."
+msgstr ""
+"Xatolik: maʼlumotlarni köçiriş uçun yangi maʼlumotlar bazasini oçib bölmadi."
+
+#: dbmigrator.cpp:550
+#, kde-format
+msgctxt "@info:status"
+msgid "Running fsck on the source database"
+msgstr "Manba maʼlumotlar bazasida fsck bajarilmoqda"
+
+#: dbmigrator.cpp:569
+#, kde-format
+msgctxt "@info:status %2 is error message"
+msgid "Error: failed to remove temporary database directory %1: %2"
+msgstr ""
+"Xatolik: %1 vaqtinçalik maʼlumotlar bazasi jildini olib taşlab bölmadi: %2"
+
+#: dbmigrator.cpp:576
+#, kde-format
+msgctxt "@info:shell"
+msgid "Backing up original database..."
+msgstr "Asl maʼlumotlar bazasining zaxira nusxasi olinmoqda..."
+
+#: dbmigrator.cpp:584
+#, kde-format
+msgctxt "@info:status"
+msgid "Restoring database from backup %1 to %2"
+msgstr "Maʼlumotlar bazasi %1 zaxira nusxasidan %2 ga tiklanmoqda"
+
+#: dbmigrator.cpp:586
+#, kde-format
+msgctxt "@info:status %1 is error message"
+msgid "Error: failed to restore database from backup: %1"
+msgstr "Xatolik: maʼlumotlar bazasini zaxira nusxadan tiklab bölmadi: %1"
+
+#: dbmigrator.cpp:618 dbmigrator.cpp:629
+#, kde-format
+msgctxt "@info:shell"
+msgid "Error has occurred while migrating table %1"
+msgstr "%1 jadvalini köçirişda xatolik yuz berdi"
+
+#: dbmigrator.cpp:648
+#, kde-format
+msgctxt "@label"
+msgid ""
+"Backup directory already exists. Do you want to overwrite the previous "
+"backup?"
+msgstr ""
+"Zaxira nusxa jildi allaqaçon mavjud. Oldingi zaxira nusxaning ustidan "
+"yozişni xohlaysizmi?"
+
+#: dbmigrator.cpp:653
+#, kde-format
+msgctxt "@info:shell"
+msgid "Cannot proceed without backup. Migration interrupted."
+msgstr "Zaxira nusxasisiz davom etib bölmaydi. Köçiriş töxtatildi."
+
+#: dbmigrator.cpp:658
+#, kde-format
+msgctxt "@info:shell"
+msgid "Failed to remove previous backup directory."
+msgstr "Oldingi zaxira nusxa jildini olib taşlab bölmadi."
+
+#: dbmigrator.cpp:671
+#, kde-format
+msgctxt "@info:shell"
+msgid "Failed to move database to backup location: %1"
+msgstr "Maʼlumotlar bazasini zaxira nusxa joyiga köçirib bölmadi: %1"
+
+#: dbmigrator.cpp:685
+#, kde-format
+msgctxt "@label"
+msgid "Backup file %1 already exists. Overwrite?"
+msgstr "%1 zaxira nusxa fayli allaqaçon mavjud. Ustidan yozilsinmi?"
+
+#: dbmigrator.cpp:687
+#, kde-format
+msgctxt "@info:status"
+msgid "Cannot proceed without backup. Migration interrupted."
+msgstr "Zaxira nusxasisiz davom etib bölmaydi. Köçiriş töxtatildi."
+
+#: dbmigrator.cpp:693
+#, kde-format
+msgctxt "@info:status"
+msgid "Error: Failed to remove existing backup file %1: %2"
+msgstr "Xatolik: Mavjud %1 zaxira nusxa faylini olib taşlab bölmadi: %2"
+
+#: dbmigrator.cpp:700
+#, kde-format
+msgctxt "@info:status"
+msgid "Failed to back up Akonadi Server configuration: %1"
+msgstr "Akonadi serveri sozlamalarining zaxira nusxasini olib bölmadi: %1"
+
+#: dbmigrator.cpp:717
+#, kde-format
+msgctxt "@info:status %1 is error message"
+msgid "Error: failed to move migrated database to the primary location: %1"
+msgstr ""
+"Xatolik: köçirilgan maʼlumotlar bazasini asosiy joyiga ötkazib bölmadi: %1"
+
+#: dbmigrator.cpp:736
+#, kde-format
+msgctxt "@info:status %1 is error message"
+msgid "Error: failed to remove original akonadiserverrc: %1"
+msgstr "Xatolik: asl akonadiserverrc ni olib taşlab bölmadi: %1"
+
+#: dbmigrator.cpp:742
+#, kde-format
+msgctxt "@info:status %1 is error message"
+msgid "Error: failed to move new akonadiserverrc to the primary location: %1"
+msgstr "Xatolik: yangi akonadiserverrc ni asosiy joyiga ötkazib bölmadi: %1"
+
+#: dbmigrator.cpp:833
+#, kde-format
+msgctxt "@info:status"
+msgid "Error: failed to update autoincrement value for table %1"
+msgstr "Xatolik: %1 jadvali uçun avto-ösiş qiymatini yangilab bölmadi"
+
+#: dbmigrator.cpp:838
+#, kde-format
+msgctxt "@info:status"
+msgid "Optimizing table %1..."
+msgstr "%1 jadvali optimallaştirilmoqda..."
+
+#: dbmigrator.cpp:841
+#, kde-format
+msgctxt "@info:status"
+msgid "Error: failed to optimize table %1"
+msgstr "Xatolik: %1 jadvalini optimallaştirib bölmadi"
+
+#: main.cpp:31
+#, kde-format
+msgctxt ""
+"Options for user to input to command line prompt, parenthesis indicate which "
+"letter to type, capitalized option is default"
+msgid " [(y)es/(N)o] "
+msgstr " [(y) ha/(N) yöq] "
+
+#: main.cpp:36 main.cpp:55
+#, kde-format
+msgctxt "Letter for option \"(y)es\" prompted from command line"
+msgid "y"
+msgstr "y"
+
+#: main.cpp:49
+#, kde-format
+msgctxt ""
+"Options for user to input to command line prompt, parenthesis indicate which "
+"letter to type, capitalized option is default"
+msgid " [(y)es/(N)o/(s)kip] "
+msgstr " [(y) ha/(N) yöq/(s) ötkaziş] "
+
+#: main.cpp:56
+#, kde-format
+msgctxt "Letter for option \"(s)kip\" prompted from command line"
+msgid "s"
+msgstr "s"
+
+#: main.cpp:75 main.cpp:77
+#, kde-format
+msgid "Akonadi DB Migrator"
+msgstr "Akonadi MB köçiruvçisi"
+
+#: main.cpp:79
+#, kde-format
+msgid "(c) 2024 g10 Code GmbH"
+msgstr "(c) 2024 g10 Code GmbH"
+
+#: main.cpp:85
+#, kde-format
+msgid ""
+"The new DB engine to use. Possible values are  \"sqlite\", \"mysql\" and "
+"\"postgres\""
+msgstr ""
+"Foydalaniş uçun yangi MB dvigateli. Mumkin bölgan qiymatlar: \"sqlite\", "
+"\"mysql\" va \"postgres\""
+
+#: main.cpp:92
+#, kde-format
+msgctxt "@info:shell"
+msgid "Invalid target engine: %1."
+msgstr "Yaroqsiz maqsad dvigateli: %1."
+
+#: main.cpp:106
+#, kde-format
+msgctxt "@info:status"
+msgid "Migration completed successfully."
+msgstr "Köçiriş muvaffaqiyatli yakunlandi."
+
+#: main.cpp:108
+#, kde-format
+msgctxt "@info:status"
+msgid "Migration failed."
+msgstr "Köçiriş amalga oşmadi."
+
+#: main.cpp:113
+#, kde-format
+msgctxt "@info:progress"
+msgid "Migrating table %1 (%2/%3)..."
+msgstr "%1 jadvali köçirilmoqda (%2/%3)..."
+
+#: main.cpp:127
+#, kde-format
+msgctxt "@info:progress"
+msgid "%1%..."
+msgstr "%1%..."
