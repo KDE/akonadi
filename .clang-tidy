@@ -9,9 +9,11 @@
 
 Checks: -*,
         bugprone-*,
+        -bugprone-assignment-in-if-condition,
         -bugprone-easily-swappable-parameters,
         -bugprone-implicit-widening-of-multiplication-result,
         -bugprone-narrowing-conversions,
+        -bugprone-signed-bitwise,
         -bugprone-suspicious-include,
         clang-analyzer-*,
         -clang-analyzer-apiModeling.*,
@@ -43,11 +45,17 @@ Checks: -*,
         -readability-make-member-function-const,
         -readability-math-missing-parentheses,
         -readability-named-parameter,
+        -readability-redundant-nested-if,
         -readability-qualified-auto,
         -readability-redundant-access-specifiers,
         -readability-redundant-casting,
+        -readability-redundant-lambda-parameter-list,
+        -readability-redundant-nested-if,
         -readability-simplify-boolean-expr,
         -readability-static-accessed-through-instance,
+        -readability-trailing-comma,
+        -readability-trivial-switch,
+        -readability-use-concise-preprocessor-directives,
         -readability-use-std-min-max,
         -readability-use-anyofallof,
 #WarningsAsErrors: bugprone-*,
@@ -58,11 +66,11 @@ Checks: -*,
 #                  readability-*,
 HeaderFilterRegex: '/akonadi/src/'
 CheckOptions:
-    - key:  bugprone-assert-side-effects.AssertMacros
+    - key: bugprone-assert-side-effects.AssertMacros
       value: 'Q_ASSERT;QVERIFY;QCOMPARE;AKVERIFY'
-    - key:  CheckFunctionCalls
+    - key: CheckFunctionCalls
       value: true
-    - key:  StringCompareLikeFunctions
+    - key: StringCompareLikeFunctions
       value: 'QString::compare;QString::localeAwareCompare'
     - key: WarnOnSizeOfIntegerExpression
       value: 1
@@ -74,3 +82,5 @@ CheckOptions:
       value: 'std::vector;QList'
     - key: misc-override-with-different-visibility.DisallowedVisibilityChange
       value: widening
+    - key: bugprone-reserved-identifier.AllowedIdentifiers
+      value: 'Akonadi__FreeBusyProviderAdaptor'
