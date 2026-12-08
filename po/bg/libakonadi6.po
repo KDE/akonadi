@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-06 01:07+0000\n"
-"PO-Revision-Date: 2026-10-28 16:44+0200\n"
+"PO-Revision-Date: 2026-12-06 12:56+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -677,7 +677,7 @@ msgstr "Добавяне на акаунт"
 #, kde-format
 msgctxt "@action:button"
 msgid "Save"
-msgstr ""
+msgstr "Запазване"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, TagManagementDialog)
 #: quick/qml/TagManagerPage.qml:18 widgets/tagmanagementdialog.ui:14
@@ -2755,28 +2755,3 @@ msgstr "Не може да се анализира файл с данни: %1"
 #, kde-format
 msgid "Unable to find collection %1"
 msgstr "Не може да се намери колекция %1"
-
-#~ msgid ""
-#~ "Before syncing folder \"%1\" it is necessary to have the resource online. "
-#~ "Do you want to make it online?"
-#~ msgstr ""
-#~ "Преди да синхронизирате папка „%1“, е необходимо ресурсът да е онлайн. "
-#~ "Искате ли да го направите онлайн?"
-
-#, fuzzy
-#~| msgid ""
-#~| "Before syncing folder \"%1\" it is necessary to have the resource "
-#~| "online. Do you want to make it online?"
-#~ msgid ""
-#~ "Before syncing \"%1\" it is necessary to have the resource online. Do you "
-#~ "want to make it online?"
-#~ msgstr ""
-#~ "Преди да синхронизирате папка „%1“, е необходимо ресурсът да е онлайн. "
-#~ "Искате ли да го направите онлайн?"
-
-#~ msgid "Account \"%1\" is offline"
-#~ msgstr "Профил „%1“ е офлайн"
-
-#~ msgctxt "@action:button"
-#~ msgid "Go Online"
-#~ msgstr "Отиване онлайн"
