@@ -310,7 +310,7 @@ void ResourceScheduler::scheduleNext()
 
 void ResourceScheduler::executeNext()
 {
-    if (mCurrentTask.type != Invalid || isEmpty()) {
+    if (mCurrentTask.type != Invalid || isEmpty() || !mOnline) {
         return;
     }
 
