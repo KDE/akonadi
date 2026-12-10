@@ -175,7 +175,6 @@ target_link_libraries(
         KF6::WidgetsAddons
     PRIVATE
         KF6::I18n
-        KF6::IconThemes
         KF6::IconWidgets
         KF6::XmlGui
         KF6::ColorScheme

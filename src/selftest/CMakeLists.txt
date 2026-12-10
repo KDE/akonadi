@@ -6,7 +6,6 @@ target_link_libraries(
         KPim6::AkonadiWidgets
         KPim6::AkonadiPrivate
         KF6::I18n
-        Qt::Sql
         Qt::Widgets
 )
 

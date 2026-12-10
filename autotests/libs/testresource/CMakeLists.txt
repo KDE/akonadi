@@ -109,5 +109,4 @@ target_link_libraries(
         KF6::I18n
         KPim6::AkonadiCore
         Qt::Qml
-        Qt::Quick
 )

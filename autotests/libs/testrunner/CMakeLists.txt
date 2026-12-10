@@ -21,7 +21,6 @@ target_link_libraries(
     KPim6::AkonadiCore
     KF6::I18n
     KF6::ConfigCore
-    Qt::Xml
     Qt::DBus
 )
 
