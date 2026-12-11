@@ -13,6 +13,24 @@ FormCard.FormCardPage {
 
     required property AgentConfigurationSession configuration
 
+    /*!
+        \qmlproperty var AgentConfigurationPage::saveHandler
+
+        The function called when the user clicks Save. The default handler
+        calls \c configuration.save(). Override this function to ask for
+        confirmation before calling \c configuration.save().
+    */
+    property var saveHandler: () => root.configuration.save()
+
+    /*!
+        \qmlproperty bool AgentConfigurationPage::saving
+
+        Set this property to \c true while an asynchronous save is in progress.
+        This disables the Save and Cancel buttons until the operation finishes.
+        The default is \c false.
+    */
+    property bool saving: false
+
     KI18nContext {
         id: _tr
         translationDomain: "libakonadi6"
@@ -20,13 +38,14 @@ FormCard.FormCardPage {
 
     footer: Controls.ToolBar {
         contentItem: Controls.DialogButtonBox {
+            enabled: !root.saving
             standardButtons: Controls.DialogButtonBox.Cancel
             onRejected: root.closeDialog()
 
             Controls.Button {
                 text: _tr.i18nc("@action:button", "Save")
                 enabled: root.configuration.canSave
-                onClicked: root.configuration.save()
+                onClicked: root.saveHandler()
             }
         }
     }
