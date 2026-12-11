@@ -12,8 +12,8 @@ else()
 endif()
 
 # ECM setup
-set(KF_MIN_VERSION "6.30.0")
-set(QT_REQUIRED_VERSION "6.9.0")
+set(KF_MIN_VERSION "6.31.0")
+set(QT_REQUIRED_VERSION "6.10.0")
 
 set(CMAKE_CXX_STANDARD 23)
 

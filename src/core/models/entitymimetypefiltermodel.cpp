@@ -51,57 +51,33 @@ EntityMimeTypeFilterModel::~EntityMimeTypeFilterModel() = default;
 void EntityMimeTypeFilterModel::addMimeTypeInclusionFilters(const QStringList &typeList)
 {
     Q_D(EntityMimeTypeFilterModel);
-#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
     beginFilterChange();
-#endif
     d->includedMimeTypes << typeList;
-#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
     endFilterChange(QSortFilterProxyModel::Direction::Rows);
-#else
-    invalidateFilter();
-#endif
 }
 
 void EntityMimeTypeFilterModel::addMimeTypeExclusionFilters(const QStringList &typeList)
 {
     Q_D(EntityMimeTypeFilterModel);
-#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
     beginFilterChange();
-#endif
     d->excludedMimeTypes << typeList;
-#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
     endFilterChange(QSortFilterProxyModel::Direction::Rows);
-#else
-    invalidateFilter();
-#endif
 }
 
 void EntityMimeTypeFilterModel::addMimeTypeInclusionFilter(const QString &type)
 {
     Q_D(EntityMimeTypeFilterModel);
-#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
     beginFilterChange();
-#endif
     d->includedMimeTypes << type;
-#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
     endFilterChange(QSortFilterProxyModel::Direction::Rows);
-#else
-    invalidateFilter();
-#endif
 }
 
 void EntityMimeTypeFilterModel::addMimeTypeExclusionFilter(const QString &type)
 {
     Q_D(EntityMimeTypeFilterModel);
-#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
     beginFilterChange();
-#endif
     d->excludedMimeTypes << type;
-#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
     endFilterChange(QSortFilterProxyModel::Direction::Rows);
-#else
-    invalidateFilter();
-#endif
 }
 
 bool EntityMimeTypeFilterModel::filterAcceptsColumn(int sourceColumn, const QModelIndex &sourceParent) const
@@ -152,31 +128,19 @@ QStringList EntityMimeTypeFilterModel::mimeTypeExclusionFilters() const
 void EntityMimeTypeFilterModel::clearFilters()
 {
     Q_D(EntityMimeTypeFilterModel);
-#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
     beginFilterChange();
-#endif
     d->includedMimeTypes.clear();
     d->excludedMimeTypes.clear();
-#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
     endFilterChange(QSortFilterProxyModel::Direction::Rows);
-#else
-    invalidateFilter();
-#endif
 }
 
 void EntityMimeTypeFilterModel::setHeaderGroup(EntityTreeModel::HeaderGroup headerGroup)
 {
     Q_D(EntityMimeTypeFilterModel);
     if (d->m_headerGroup != headerGroup) {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
         beginFilterChange();
-#endif
         d->m_headerGroup = headerGroup; // this changes the column count
-#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
         endFilterChange(QSortFilterProxyModel::Direction::Rows);
-#else
-        invalidateFilter(); // and filterAcceptsColumn depends on the column count
-#endif
     }
 }
 
