@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 01:07+0000\n"
+"POT-Creation-Date: 2026-12-12 01:04+0000\n"
 "PO-Revision-Date: 2024-04-22 15:58\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -660,7 +660,7 @@ msgctxt "@action:button"
 msgid "Add Account"
 msgstr "添加账户"
 
-#: quick/qml/AgentConfigurationPage.qml:27
+#: quick/qml/AgentConfigurationPage.qml:46
 #, kde-format
 msgctxt "@action:button"
 msgid "Save"

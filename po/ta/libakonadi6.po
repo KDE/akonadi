@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 01:07+0000\n"
+"POT-Creation-Date: 2026-12-12 01:04+0000\n"
 "PO-Revision-Date: 2026-05-10 14:24+0530\n"
 "Last-Translator: Kishore G <kishore96@gmail.com>\n"
 "Language-Team: Tamil <kde-l10n-ta@kde.org>\n"
@@ -641,7 +641,7 @@ msgctxt "@action:button"
 msgid "Add Account"
 msgstr "கணக்கைச் சேர்"
 
-#: quick/qml/AgentConfigurationPage.qml:27
+#: quick/qml/AgentConfigurationPage.qml:46
 #, kde-format
 msgctxt "@action:button"
 msgid "Save"
