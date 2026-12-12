@@ -26,10 +26,11 @@
 #include "pluginloader_p.h"
 
 #include <vector>
+using namespace Qt::Literals::StringLiterals;
 
 static const char LEGACY_NAME[] = "legacy";
 static const char DEFAULT_NAME[] = "default";
-static const char _APPLICATION_OCTETSTREAM[] = "application/octet-stream";
+static constexpr auto _APPLICATION_OCTETSTREAM = "application/octet-stream"_L1;
 
 namespace Akonadi
 {
@@ -237,7 +238,7 @@ public:
                                          << "name" << name << "doesn't look like mimetype@classtype";
             }
         }
-        const QString APPLICATION_OCTETSTREAM = QLatin1StringView(_APPLICATION_OCTETSTREAM);
+        const QString APPLICATION_OCTETSTREAM = _APPLICATION_OCTETSTREAM;
         QMap<QString, MimeTypeEntry>::iterator it = map.find(APPLICATION_OCTETSTREAM);
         if (it == map.end()) {
             it = map.insert(APPLICATION_OCTETSTREAM, MimeTypeEntry(APPLICATION_OCTETSTREAM));

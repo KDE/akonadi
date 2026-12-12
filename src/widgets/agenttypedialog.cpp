@@ -18,11 +18,12 @@
 
 #include <QDialogButtonBox>
 #include <QPushButton>
+using namespace Qt::Literals::StringLiterals;
 
 using namespace Akonadi;
 namespace
 {
-const char myAgentTypeDialogGroupName[] = "AgentTypeDialog";
+constexpr auto myAgentTypeDialogGroupName = "AgentTypeDialog"_L1;
 }
 class Akonadi::AgentTypeDialogPrivate
 {
@@ -41,13 +42,13 @@ public:
 
 void AgentTypeDialogPrivate::writeConfig() const
 {
-    KConfigGroup group(KSharedConfig::openStateConfig(), QLatin1StringView(myAgentTypeDialogGroupName));
+    KConfigGroup group(KSharedConfig::openStateConfig(), myAgentTypeDialogGroupName);
     group.writeEntry("Size", q->size());
 }
 
 void AgentTypeDialogPrivate::readConfig()
 {
-    KConfigGroup group(KSharedConfig::openStateConfig(), QLatin1StringView(myAgentTypeDialogGroupName));
+    KConfigGroup group(KSharedConfig::openStateConfig(), myAgentTypeDialogGroupName);
     const QSize sizeDialog = group.readEntry("Size", QSize(460, 320));
     if (sizeDialog.isValid()) {
         q->resize(sizeDialog);

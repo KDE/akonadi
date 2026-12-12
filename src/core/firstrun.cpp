@@ -27,8 +27,9 @@
 #include <QMetaMethod>
 #include <QMetaObject>
 #include <QVariant>
+using namespace Qt::Literals::StringLiterals;
 
-static const char FIRSTRUN_DBUSLOCK[] = "org.kde.Akonadi.Firstrun.lock";
+static constexpr auto FIRSTRUN_DBUSLOCK = "org.kde.Akonadi.Firstrun.lock"_L1;
 
 using namespace Akonadi;
 
@@ -42,7 +43,7 @@ Firstrun::Firstrun(QObject *parent)
         deleteLater();
         return;
     }
-    if (QDBusConnection::sessionBus().registerService(QLatin1StringView(FIRSTRUN_DBUSLOCK))) {
+    if (QDBusConnection::sessionBus().registerService(FIRSTRUN_DBUSLOCK)) {
         findPendingDefaults();
         qCDebug(AKONADICORE_LOG) << "D-Bus lock acquired, pending defaults:" << mPendingDefaults;
         setupNext();
@@ -55,7 +56,7 @@ Firstrun::Firstrun(QObject *parent)
 Firstrun::~Firstrun()
 {
     if (qApp) {
-        QDBusConnection::sessionBus().unregisterService(QLatin1StringView(FIRSTRUN_DBUSLOCK));
+        QDBusConnection::sessionBus().unregisterService(FIRSTRUN_DBUSLOCK);
     }
     delete mConfig;
     qCDebug(AKONADICORE_LOG) << "done";

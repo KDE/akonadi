@@ -8,6 +8,7 @@
 
 #include <KConfigGroup>
 #include <KSharedConfig>
+using namespace Qt::Literals::StringLiterals;
 
 using namespace Akonadi;
 
@@ -24,7 +25,7 @@ QString getConfigName()
     }
 }
 
-constexpr char group_PayloadCompression[] = "PayloadCompression";
+constexpr auto group_PayloadCompression = "PayloadCompression"_L1;
 
 // Payload compression
 constexpr char key_PC_Enabled[] = "enabled";
@@ -36,7 +37,7 @@ Config::Config()
     auto config = KSharedConfig::openConfig(getConfigName());
 
     {
-        const auto group = config->group(QLatin1StringView(group_PayloadCompression));
+        const auto group = config->group(group_PayloadCompression);
         payloadCompression.enabled = group.readEntry(key_PC_Enabled, payloadCompression.enabled);
     }
 }

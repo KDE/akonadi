@@ -15,11 +15,12 @@
 
 #include <KConfigGroup>
 #include <KSharedConfig>
+using namespace Qt::Literals::StringLiterals;
 
 using namespace Akonadi;
 namespace
 {
-const char myTagManagementDialogGroupName[] = "TagManagementDialog";
+constexpr auto myTagManagementDialogGroupName = "TagManagementDialog"_L1;
 }
 class Akonadi::TagManagementDialogPrivate
 {
@@ -38,13 +39,13 @@ public:
 
 void TagManagementDialogPrivate::writeConfig() const
 {
-    KConfigGroup group(KSharedConfig::openStateConfig(), QLatin1StringView(myTagManagementDialogGroupName));
+    KConfigGroup group(KSharedConfig::openStateConfig(), myTagManagementDialogGroupName);
     group.writeEntry("Size", q->size());
 }
 
 void TagManagementDialogPrivate::readConfig() const
 {
-    KConfigGroup group(KSharedConfig::openStateConfig(), QLatin1StringView(myTagManagementDialogGroupName));
+    KConfigGroup group(KSharedConfig::openStateConfig(), myTagManagementDialogGroupName);
     const QSize sizeDialog = group.readEntry("Size", QSize(500, 400));
     if (sizeDialog.isValid()) {
         q->resize(sizeDialog);

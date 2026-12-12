@@ -16,11 +16,12 @@
 #include <KSharedConfig>
 
 #include <QPushButton>
+using namespace Qt::Literals::StringLiterals;
 
 using namespace Akonadi;
 namespace
 {
-const char myTagSelectionDialogGroupName[] = "TagSelectionDialog";
+constexpr auto myTagSelectionDialogGroupName = "TagSelectionDialog"_L1;
 }
 class Akonadi::TagSelectionDialogPrivate
 {
@@ -41,13 +42,13 @@ public:
 
 void TagSelectionDialogPrivate::writeConfig() const
 {
-    KConfigGroup group(KSharedConfig::openStateConfig(), QLatin1StringView(myTagSelectionDialogGroupName));
+    KConfigGroup group(KSharedConfig::openStateConfig(), myTagSelectionDialogGroupName);
     group.writeEntry("Size", q->size());
 }
 
 void TagSelectionDialogPrivate::readConfig() const
 {
-    KConfigGroup group(KSharedConfig::openStateConfig(), QLatin1StringView(myTagSelectionDialogGroupName));
+    KConfigGroup group(KSharedConfig::openStateConfig(), myTagSelectionDialogGroupName);
     const QSize sizeDialog = group.readEntry("Size", QSize(500, 400));
     if (sizeDialog.isValid()) {
         q->resize(sizeDialog);

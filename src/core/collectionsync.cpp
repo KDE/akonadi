@@ -22,12 +22,13 @@
 
 #include <algorithm>
 #include <functional>
+using namespace Qt::Literals::StringLiterals;
 
 using namespace Akonadi;
 
 static const char CONTENTMIMETYPES[] = "CONTENTMIMETYPES";
 
-static const char ROOTPARENTRID[] = "AKONADI_ROOT_COLLECTION";
+static constexpr auto ROOTPARENTRID = "AKONADI_ROOT_COLLECTION"_L1;
 
 class RemoteId
 {
@@ -48,7 +49,7 @@ public:
 
     inline bool isAbsolute() const
     {
-        return ridChain.last() == QString::fromLatin1(ROOTPARENTRID);
+        return ridChain.last() == ROOTPARENTRID;
     }
 
     inline bool isEmpty() const
@@ -63,7 +64,7 @@ public:
     static RemoteId rootRid;
 };
 
-RemoteId RemoteId::rootRid = RemoteId(QStringList() << QString::fromLatin1(ROOTPARENTRID));
+RemoteId RemoteId::rootRid = RemoteId(QStringList() << ROOTPARENTRID);
 
 Q_DECLARE_METATYPE(RemoteId)
 
@@ -146,7 +147,7 @@ public:
             rid.ridChain.append(prid);
             parent = parent.parentCollection();
             if (parent == akonadiRootCollection) {
-                rid.ridChain.append(QString::fromLatin1(ROOTPARENTRID));
+                rid.ridChain.append(ROOTPARENTRID);
                 break;
             }
         }
