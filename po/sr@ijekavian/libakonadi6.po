@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi5\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 01:04+0000\n"
+"POT-Creation-Date: 2026-12-13 01:15+0000\n"
 "PO-Revision-Date: 2017-12-17 18:01+0100\n"
 "Last-Translator: Chusslove Illich <caslav.ilic@gmx.net>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -248,7 +248,7 @@ msgstr "Тражи"
 msgid "No such collection."
 msgstr "Нема такве збирке."
 
-#: core/collectionsync.cpp:503 core/collectionsync.cpp:648
+#: core/collectionsync.cpp:504 core/collectionsync.cpp:649
 #, kde-format
 msgid "Found unresolved orphan collections"
 msgstr "Нађене су неразријешене збирке сирочићи."
@@ -801,14 +801,14 @@ msgctxt "Status percent value"
 msgid "(%1%)"
 msgstr ""
 
-#: widgets/agenttypedialog.cpp:66
+#: widgets/agenttypedialog.cpp:67
 #, fuzzy, kde-format
 #| msgid "&Configure Agent Instance"
 msgctxt "@title:window"
 msgid "Configure Account"
 msgstr "&Подеси примјерак агента"
 
-#: widgets/agenttypedialog.cpp:74
+#: widgets/agenttypedialog.cpp:75
 #, fuzzy, kde-format
 #| msgctxt "@info Displayed grayed-out inside the textbox, verb to search"
 #| msgid "Search"
@@ -2660,13 +2660,13 @@ msgstr "Премјести у ову фасциклу"
 msgid "Copy to This Folder"
 msgstr "Копирај у ову фасциклу"
 
-#: widgets/subscriptiondialog.cpp:94
+#: widgets/subscriptiondialog.cpp:95
 #, fuzzy, kde-format
 #| msgid "Failed to create relation."
 msgid "Failed to update subscription: %1"
 msgstr "Не могу да направим релацију."
 
-#: widgets/subscriptiondialog.cpp:94
+#: widgets/subscriptiondialog.cpp:95
 #, fuzzy, kde-format
 #| msgid "Local Subscriptions"
 msgctxt "@title:window"

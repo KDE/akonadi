@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 01:04+0000\n"
+"POT-Creation-Date: 2026-12-13 01:15+0000\n"
 "PO-Revision-Date: 2026-11-21 23:26+0100\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -250,7 +250,7 @@ msgstr "검색"
 msgid "No such collection."
 msgstr "모음집이 없습니다."
 
-#: core/collectionsync.cpp:503 core/collectionsync.cpp:648
+#: core/collectionsync.cpp:504 core/collectionsync.cpp:649
 #, kde-format
 msgid "Found unresolved orphan collections"
 msgstr "부모를 찾을 수 없는 고아 모음집 찾음"
@@ -767,13 +767,13 @@ msgctxt "Status percent value"
 msgid "(%1%)"
 msgstr "(%1%)"
 
-#: widgets/agenttypedialog.cpp:66
+#: widgets/agenttypedialog.cpp:67
 #, kde-format
 msgctxt "@title:window"
 msgid "Configure Account"
 msgstr "계정 설정"
 
-#: widgets/agenttypedialog.cpp:74
+#: widgets/agenttypedialog.cpp:75
 #, kde-format
 msgctxt "@item:textbox"
 msgid "Search types"
@@ -2437,12 +2437,12 @@ msgstr "이 폴더로 이동"
 msgid "Copy to This Folder"
 msgstr "이 폴더로 복사"
 
-#: widgets/subscriptiondialog.cpp:94
+#: widgets/subscriptiondialog.cpp:95
 #, kde-format
 msgid "Failed to update subscription: %1"
 msgstr "구독을 업데이트할 수 없음: %1"
 
-#: widgets/subscriptiondialog.cpp:94
+#: widgets/subscriptiondialog.cpp:95
 #, kde-format
 msgctxt "@title:window"
 msgid "Subscription Error"

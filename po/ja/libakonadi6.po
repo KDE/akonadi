@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 01:04+0000\n"
+"POT-Creation-Date: 2026-12-13 01:15+0000\n"
 "PO-Revision-Date: 2021-05-15 17:47-0700\n"
 "Last-Translator: Fumiaki Okushi <fumiaki.okushi@gmail.com>\n"
 "Language-Team: Japanese <kde-jp@kde.org>\n"
@@ -250,7 +250,7 @@ msgstr "検索"
 msgid "No such collection."
 msgstr "そのようなコレクションはありません。"
 
-#: core/collectionsync.cpp:503 core/collectionsync.cpp:648
+#: core/collectionsync.cpp:504 core/collectionsync.cpp:649
 #, kde-format
 msgid "Found unresolved orphan collections"
 msgstr ""
@@ -777,14 +777,14 @@ msgctxt "Status percent value"
 msgid "(%1%)"
 msgstr ""
 
-#: widgets/agenttypedialog.cpp:66
+#: widgets/agenttypedialog.cpp:67
 #, fuzzy, kde-format
 #| msgid "&Configure Agent Instance"
 msgctxt "@title:window"
 msgid "Configure Account"
 msgstr "エージェントのインスタンスを設定(&C)"
 
-#: widgets/agenttypedialog.cpp:74
+#: widgets/agenttypedialog.cpp:75
 #, fuzzy, kde-format
 #| msgctxt "@info Displayed grayed-out inside the textbox, verb to search"
 #| msgid "Search"
@@ -2511,12 +2511,12 @@ msgstr "このフォルダに移動"
 msgid "Copy to This Folder"
 msgstr "このフォルダにコピー"
 
-#: widgets/subscriptiondialog.cpp:94
+#: widgets/subscriptiondialog.cpp:95
 #, kde-format
 msgid "Failed to update subscription: %1"
 msgstr "購読を更新できません: %1"
 
-#: widgets/subscriptiondialog.cpp:94
+#: widgets/subscriptiondialog.cpp:95
 #, fuzzy, kde-format
 #| msgctxt "@title"
 #| msgid "Subscription Error"

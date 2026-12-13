@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi5\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 01:04+0000\n"
+"POT-Creation-Date: 2026-12-13 01:15+0000\n"
 "PO-Revision-Date: 2023-10-02 18:38+0200\n"
 "Last-Translator: Ferdinand Galko <galko.ferdinand@gmail.com>\n"
 "Language-Team: Slovak <opensuse-translation@opensuse.org>\n"
@@ -247,7 +247,7 @@ msgstr "Hľadať"
 msgid "No such collection."
 msgstr "Žiadna kolekcia."
 
-#: core/collectionsync.cpp:503 core/collectionsync.cpp:648
+#: core/collectionsync.cpp:504 core/collectionsync.cpp:649
 #, kde-format
 msgid "Found unresolved orphan collections"
 msgstr "Nájdené nevyriešené opustené kolekcie"
@@ -669,7 +669,7 @@ msgstr "Pridať účet"
 #, kde-format
 msgctxt "@action:button"
 msgid "Save"
-msgstr ""
+msgstr "Uložiť"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, TagManagementDialog)
 #: quick/qml/TagManagerPage.qml:18 widgets/tagmanagementdialog.ui:14
@@ -767,13 +767,13 @@ msgctxt "Status percent value"
 msgid "(%1%)"
 msgstr "(%1%)"
 
-#: widgets/agenttypedialog.cpp:66
+#: widgets/agenttypedialog.cpp:67
 #, kde-format
 msgctxt "@title:window"
 msgid "Configure Account"
 msgstr "Nastaviť účet"
 
-#: widgets/agenttypedialog.cpp:74
+#: widgets/agenttypedialog.cpp:75
 #, kde-format
 msgctxt "@item:textbox"
 msgid "Search types"
@@ -2515,12 +2515,12 @@ msgstr "Presunúť do tohto priečinka"
 msgid "Copy to This Folder"
 msgstr "Kopírovať do tohto priečinka"
 
-#: widgets/subscriptiondialog.cpp:94
+#: widgets/subscriptiondialog.cpp:95
 #, kde-format
 msgid "Failed to update subscription: %1"
 msgstr "Zlyhala aktualizácia prihlásenia: %1"
 
-#: widgets/subscriptiondialog.cpp:94
+#: widgets/subscriptiondialog.cpp:95
 #, kde-format
 msgctxt "@title:window"
 msgid "Subscription Error"

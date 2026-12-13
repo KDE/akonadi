@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 01:04+0000\n"
+"POT-Creation-Date: 2026-12-13 01:15+0000\n"
 "PO-Revision-Date: 2025-03-22 22:36+0100\n"
 "Last-Translator: Oliver Kellogg <olivermkellogg@gmail.com>\n"
 "Language-Team: esperanto <kde-i18n-eo@kde.org>\n"
@@ -258,7 +258,7 @@ msgstr "Serĉi"
 msgid "No such collection."
 msgstr "Neniu tia kolekto."
 
-#: core/collectionsync.cpp:503 core/collectionsync.cpp:648
+#: core/collectionsync.cpp:504 core/collectionsync.cpp:649
 #, kde-format
 msgid "Found unresolved orphan collections"
 msgstr "Trovis nesolvitajn orfajn kolektojn"
@@ -790,13 +790,13 @@ msgctxt "Status percent value"
 msgid "(%1%)"
 msgstr "(%1%)"
 
-#: widgets/agenttypedialog.cpp:66
+#: widgets/agenttypedialog.cpp:67
 #, kde-format
 msgctxt "@title:window"
 msgid "Configure Account"
 msgstr "Agordi Konton"
 
-#: widgets/agenttypedialog.cpp:74
+#: widgets/agenttypedialog.cpp:75
 #, kde-format
 msgctxt "@item:textbox"
 msgid "Search types"
@@ -2517,12 +2517,12 @@ msgstr "Movu al Ĉi tiu Dosierujo"
 msgid "Copy to This Folder"
 msgstr "Kopii al tiu leterujo"
 
-#: widgets/subscriptiondialog.cpp:94
+#: widgets/subscriptiondialog.cpp:95
 #, kde-format
 msgid "Failed to update subscription: %1"
 msgstr "Malsukcesis ĝisdatigi abonon: %1"
 
-#: widgets/subscriptiondialog.cpp:94
+#: widgets/subscriptiondialog.cpp:95
 #, kde-format
 msgctxt "@title:window"
 msgid "Subscription Error"

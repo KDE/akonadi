@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi6\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 01:04+0000\n"
+"POT-Creation-Date: 2026-12-13 01:15+0000\n"
 "PO-Revision-Date: 2026-12-04 00:27+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
@@ -266,7 +266,7 @@ msgstr "Buscar"
 msgid "No such collection."
 msgstr "No existe esa colección."
 
-#: core/collectionsync.cpp:503 core/collectionsync.cpp:648
+#: core/collectionsync.cpp:504 core/collectionsync.cpp:649
 #, kde-format
 msgid "Found unresolved orphan collections"
 msgstr "Se han encontrado colecciones huérfanas sin resolver"
@@ -793,13 +793,13 @@ msgctxt "Status percent value"
 msgid "(%1%)"
 msgstr "(%1 %)"
 
-#: widgets/agenttypedialog.cpp:66
+#: widgets/agenttypedialog.cpp:67
 #, kde-format
 msgctxt "@title:window"
 msgid "Configure Account"
 msgstr "Configurar cuenta"
 
-#: widgets/agenttypedialog.cpp:74
+#: widgets/agenttypedialog.cpp:75
 #, kde-format
 msgctxt "@item:textbox"
 msgid "Search types"
@@ -2535,12 +2535,12 @@ msgstr "Mover a esta carpeta"
 msgid "Copy to This Folder"
 msgstr "Copiar en esta carpeta"
 
-#: widgets/subscriptiondialog.cpp:94
+#: widgets/subscriptiondialog.cpp:95
 #, kde-format
 msgid "Failed to update subscription: %1"
 msgstr "No se ha podido actualizar la suscripción: %1"
 
-#: widgets/subscriptiondialog.cpp:94
+#: widgets/subscriptiondialog.cpp:95
 #, kde-format
 msgctxt "@title:window"
 msgid "Subscription Error"
