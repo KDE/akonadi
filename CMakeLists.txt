@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.29)
+cmake_minimum_required(VERSION 3.30)
 
 set(PIM_VERSION "6.9.41")
 project(Akonadi VERSION ${PIM_VERSION})
