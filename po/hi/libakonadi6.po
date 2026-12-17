@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:15+0000\n"
+"POT-Creation-Date: 2026-12-17 01:01+0000\n"
 "PO-Revision-Date: 2024-12-15 18:58+0530\n"
 "Last-Translator: Kali <EMAIL@ADDRESS>\n"
 "Language-Team: Hindi <fedora-trans-hi@redhat.com>\n"
@@ -1176,7 +1176,7 @@ msgstr ""
 "संस्करण का चयन करें, फिर इसे पुनः खोलें और जो छूट गया है उसे जोड़ने के लिए इसे पुनः संशोधित "
 "करें।"
 
-#: widgets/conflictresolvedialog.cpp:268
+#: widgets/conflictresolvedialog.cpp:269
 #, kde-format
 msgid "Data"
 msgstr "डेटा"
@@ -1309,7 +1309,7 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QPushButton, selfTestButton)
-#: widgets/erroroverlay.ui:259
+#: widgets/erroroverlay.ui:262
 #, kde-format
 msgid "Details..."
 msgstr "विवरण..."

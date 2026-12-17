@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:15+0000\n"
+"POT-Creation-Date: 2026-12-17 01:01+0000\n"
 "PO-Revision-Date: 2024-04-22 15:58\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -1140,7 +1140,7 @@ msgstr ""
 "并这些更改。<br>单击<a href=\"opentexteditor\">“打开文本编辑器”</a>以保留文本"
 "副本，然后选择哪个版本是最正确的，之后重新打开并再次修改它以添加缺少的内容。"
 
-#: widgets/conflictresolvedialog.cpp:268
+#: widgets/conflictresolvedialog.cpp:269
 #, kde-format
 msgid "Data"
 msgstr "数据"
@@ -1274,7 +1274,7 @@ msgstr ""
 "operational\">FAQ</a> for troubleshooting tips.</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QPushButton, selfTestButton)
-#: widgets/erroroverlay.ui:259
+#: widgets/erroroverlay.ui:262
 #, kde-format
 msgid "Details..."
 msgstr "详情..."

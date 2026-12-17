@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:15+0000\n"
+"POT-Creation-Date: 2026-12-17 01:01+0000\n"
 "PO-Revision-Date: 2024-09-19 14:56+0300\n"
 "Last-Translator: Antonis Geralis <capoiosct@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -1203,7 +1203,7 @@ msgstr ""
 "και έπειτα την ανοίγετε και την τροποποιείτε ξανά για να προσθέσετε ό,τι "
 "λείπει."
 
-#: widgets/conflictresolvedialog.cpp:268
+#: widgets/conflictresolvedialog.cpp:269
 #, kde-format
 msgid "Data"
 msgstr "Δεδομένα"
@@ -1341,7 +1341,7 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QPushButton, selfTestButton)
-#: widgets/erroroverlay.ui:259
+#: widgets/erroroverlay.ui:262
 #, kde-format
 msgid "Details..."
 msgstr "Λεπτομέρειες..."

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:15+0000\n"
+"POT-Creation-Date: 2026-12-17 01:01+0000\n"
 "PO-Revision-Date: 2026-11-21 23:26+0100\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -1150,7 +1150,7 @@ msgstr ""
 "지한 다음, 더 정확한 내용이 들어 있는 버전을 선택하고, 다시 열어서 빠진 내용"
 "을 수정하십시오."
 
-#: widgets/conflictresolvedialog.cpp:268
+#: widgets/conflictresolvedialog.cpp:269
 #, kde-format
 msgid "Data"
 msgstr "데이터"
@@ -1287,7 +1287,7 @@ msgstr ""
 "오.</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QPushButton, selfTestButton)
-#: widgets/erroroverlay.ui:259
+#: widgets/erroroverlay.ui:262
 #, kde-format
 msgid "Details..."
 msgstr "자세히..."

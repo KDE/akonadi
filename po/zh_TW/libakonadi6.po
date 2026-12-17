@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:15+0000\n"
+"POT-Creation-Date: 2026-12-17 01:01+0000\n"
 "PO-Revision-Date: 2026-12-02 17:10+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -1144,7 +1144,7 @@ msgstr ""
 "輯器」</a>來保留文本的複本，然後選取最接近正確的版本，然後再重新開啟它並把缺"
 "失的部分加回去。"
 
-#: widgets/conflictresolvedialog.cpp:268
+#: widgets/conflictresolvedialog.cpp:269
 #, kde-format
 msgid "Data"
 msgstr "資料"
@@ -1278,7 +1278,7 @@ msgstr ""
 "body></html>"
 
 #. i18n: ectx: property (text), widget (QPushButton, selfTestButton)
-#: widgets/erroroverlay.ui:259
+#: widgets/erroroverlay.ui:262
 #, kde-format
 msgid "Details..."
 msgstr "詳情..."
