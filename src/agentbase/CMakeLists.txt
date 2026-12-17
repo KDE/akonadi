@@ -214,7 +214,7 @@ target_link_libraries(
         Qt::Widgets # for QApplication
         KPim6AkonadiAgentBase
     PRIVATE
-        KPim6::AkonadiWidgets
+        KF6::ConfigWidgets
         KF6::IconThemes
 )
 
