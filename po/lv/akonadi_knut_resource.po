@@ -7,13 +7,14 @@
 # Viesturs Zariņš <viesturs.zarins@mii.lu.lv>, 2009.
 # Einars Sprugis <einars8@gmail.com>, 2012.
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasūns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: akonadi_knut_resource\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2025-11-17 11:52+0000\n"
-"PO-Revision-Date: 2025-06-27 12:21+0300\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -59,7 +60,7 @@ msgstr "Datne „%1“ ir veiksmīgi ielādēta."
 #: knutresource.cpp:122 knutresource.cpp:142 knutresource.cpp:295
 #, kde-format
 msgid "No item found for remoteid %1"
-msgstr "Nav atrasti „remoteid“ %1 vienumi"
+msgstr "Nav atrasts vienums ar „remoteid“ %1"
 
 #: knutresource.cpp:160
 #, kde-format
@@ -89,17 +90,17 @@ msgstr "Vecākkolekcija „%1“ DOM kokā netika atrasta."
 #: knutresource.cpp:232 knutresource.cpp:302
 #, kde-format
 msgid "Unable to write item."
-msgstr "Neizdevās ierakstīt vienību."
+msgstr "Neizdevās ierakstīt vienumu."
 
 #: knutresource.cpp:246
 #, kde-format
 msgid "Modified item not found in DOM tree."
-msgstr "Izmainītā vienība DOM kokā nav atrasta."
+msgstr "Izmainītais vienums DOM kokā nav atrasts."
 
 #: knutresource.cpp:261
 #, kde-format
 msgid "Deleted item not found in DOM tree."
-msgstr "Dzēstā vienība DOM kokā nav atrasta."
+msgstr "Dzēstais vienums DOM kokā nav atrasts."
 
 #~ msgid "Path to the Knut data file."
 #~ msgstr "Knut datu faila ceļš."

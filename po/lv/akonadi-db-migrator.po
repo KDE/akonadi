@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the akonadi package.
 #
 # SPDX-FileCopyrightText: 2024 Toms Trasūns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-10-21 00:51+0000\n"
-"PO-Revision-Date: 2024-08-16 11:53+0300\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -32,7 +33,7 @@ msgstr "toms.trasuns@posteo.net"
 #, kde-format
 msgctxt "@info:status"
 msgid "Stopping Akonadi service..."
-msgstr "Aptur „Akonadi“ servisu…"
+msgstr "Aptur „Akonadi“ pakalpojumu…"
 
 #: dbmigrator.cpp:450
 #, kde-format
@@ -44,13 +45,13 @@ msgstr "Kļūda: iestājās noildze, gaidot „Akonadi“ apturēšanu."
 #, kde-format
 msgctxt "@info:status"
 msgid "Error: couldn't acquire DBus lock for Akonadi."
-msgstr "Kļūda: neizdevās iegūt „DBus“ slēgu priekš „Akonadi“."
+msgstr "Kļūda: neizdevās iegūt „Akonadi“ D-Bus slēgu."
 
 #: dbmigrator.cpp:466
 #, kde-format
 msgctxt "@info:status"
 msgid "Starting Akonadi service..."
-msgstr "Palaiž „Akonadi“ servisu..."
+msgstr "Palaiž „Akonadi“ pakalpojumu..."
 
 #: dbmigrator.cpp:479
 #, kde-format
@@ -65,7 +66,7 @@ msgid ""
 "Invalid database engine \"%1\" - valid values are \"sqlite\", \"mysql\" and "
 "\"postgres\"."
 msgstr ""
-"Nederīgs datubāzes dzinis „%1“ — derīgās vērtības ir „sqlite“, „mysql“ un "
+"Nederīgs datubāzes dzinējs „%1“ — derīgās vērtības ir „sqlite“, „mysql“ un "
 "„postgres“."
 
 #: dbmigrator.cpp:515
@@ -84,8 +85,7 @@ msgstr "Avota un galamērķa datubāzes dzinēji ir vienādi."
 #, kde-format
 msgctxt "@info:shell"
 msgid "Error: failed to obtain path to source database data file or directory."
-msgstr ""
-"Kļūda: neizdevās iegūt ceļu līdz avota datubāzes datnei vai direktorijam."
+msgstr "Kļūda: neizdevās iegūt ceļu līdz avota datubāzes datnei vai mapei."
 
 #: dbmigrator.cpp:534
 #, kde-format
@@ -97,8 +97,7 @@ msgstr "Kļūda: neizdevās konfigurēt jaunu datubāzes serveri."
 #, kde-format
 msgctxt "@info:shell"
 msgid "Error: failed to open existing database to migrate data from."
-msgstr ""
-"Kļūda: neizdevās atvērt eksistējošo datubāzi, lai no tās migrētu datus."
+msgstr "Kļūda: neizdevās atvērt esošo datubāzi, lai no tās migrētu datus."
 
 #: dbmigrator.cpp:545
 #, kde-format
@@ -116,7 +115,7 @@ msgstr "Palaiž „fsck“ avota datubāzei"
 #, kde-format
 msgctxt "@info:status %2 is error message"
 msgid "Error: failed to remove temporary database directory %1: %2"
-msgstr "Kļūda: neizdevās noņemt pagaidu datubāzes direktoriju „%1“: %2"
+msgstr "Kļūda: neizdevās noņemt pagaidu datubāzes mapi „%1“: %2"
 
 #: dbmigrator.cpp:576
 #, kde-format
@@ -140,7 +139,7 @@ msgstr "Kļūda: neizdevās atjaunot datubāzi no dublējumkopijas: %1"
 #, kde-format
 msgctxt "@info:shell"
 msgid "Error has occurred while migrating table %1"
-msgstr "Notikusi kļūda, migrējot tabulu „%1“."
+msgstr "Notikusi kļūda, migrējot tabulu „%1“"
 
 #: dbmigrator.cpp:648
 #, kde-format
@@ -149,44 +148,44 @@ msgid ""
 "Backup directory already exists. Do you want to overwrite the previous "
 "backup?"
 msgstr ""
-"Dublējuma direktorijs jau eksistē. Vai vēlaties pārrakstīt iepriekšējo "
+"Dublējuma mape jau pastāv. Vai vēlaties pārrakstīt iepriekšējo "
 "dublējumkopiju?"
 
 #: dbmigrator.cpp:653
 #, kde-format
 msgctxt "@info:shell"
 msgid "Cannot proceed without backup. Migration interrupted."
-msgstr "Neizdodas veikt dublējumu. Migrācija ir pārtraukta."
+msgstr "Bez dublējuma nevar turpināt. Migrācija ir pārtraukta."
 
 #: dbmigrator.cpp:658
 #, kde-format
 msgctxt "@info:shell"
 msgid "Failed to remove previous backup directory."
-msgstr "Neizdevās noņemt iepriekšējā dublējuma direktoriju."
+msgstr "Neizdevās noņemt iepriekšējā dublējuma mapi."
 
 #: dbmigrator.cpp:671
 #, kde-format
 msgctxt "@info:shell"
 msgid "Failed to move database to backup location: %1"
-msgstr "Neizdevās pārvietot datubāzi, lai dublētu vietu: %1"
+msgstr "Neizdevās pārvietot datubāzi uz dublējuma vietu: %1"
 
 #: dbmigrator.cpp:685
 #, kde-format
 msgctxt "@label"
 msgid "Backup file %1 already exists. Overwrite?"
-msgstr "Dublējumkopijas datne „%1“ jau eksistē. Vai pārrakstīt?"
+msgstr "Dublējumkopijas datne „%1“ jau pastāv. Vai pārrakstīt?"
 
 #: dbmigrator.cpp:687
 #, kde-format
 msgctxt "@info:status"
 msgid "Cannot proceed without backup. Migration interrupted."
-msgstr "Neizdodas izveidot dublējumkopiju. Migrācija ir pārtraukta."
+msgstr "Bez dublējuma nevar turpināt. Migrācija ir pārtraukta."
 
 #: dbmigrator.cpp:693
 #, kde-format
 msgctxt "@info:status"
 msgid "Error: Failed to remove existing backup file %1: %2"
-msgstr "Kļūda: neizdevās noņemt eksistējošās dublējumkopijas datni „%1“: %2"
+msgstr "Kļūda: neizdevās noņemt esošās dublējumkopijas datni „%1“: %2"
 
 #: dbmigrator.cpp:700
 #, kde-format
@@ -210,7 +209,8 @@ msgstr "Kļūda: neizdevās noņemt oriģinālo „akonadiserverrc“: %1"
 #, kde-format
 msgctxt "@info:status %1 is error message"
 msgid "Error: failed to move new akonadiserverrc to the primary location: %1"
-msgstr "Kļūda: neizdevās pārvietot „akonadiserverrc“ uz primāro vietu: %1"
+msgstr ""
+"Kļūda: neizdevās pārvietot jauno „akonadiserverrc“ uz primāro vietu: %1"
 
 #: dbmigrator.cpp:833
 #, kde-format
@@ -293,13 +293,13 @@ msgstr "Migrēšana ir noritējusi veiksmīgi."
 #, kde-format
 msgctxt "@info:status"
 msgid "Migration failed."
-msgstr "Migrēšana neizdevās"
+msgstr "Migrēšana neizdevās."
 
 #: main.cpp:113
 #, kde-format
 msgctxt "@info:progress"
 msgid "Migrating table %1 (%2/%3)..."
-msgstr "Migrēšanas tabula %1 (%2/%3)..."
+msgstr "Migrē tabulu %1 (%2/%3)..."
 
 #: main.cpp:127
 #, kde-format

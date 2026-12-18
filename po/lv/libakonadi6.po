@@ -6,13 +6,14 @@
 # Viesturs Zariņš <viesturs.zarins@mii.lu.lv>, 2009.
 # Maris Nartiss <maris.kde@gmail.com>, 2009.
 # SPDX-FileCopyrightText: 2024-2026 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-17 01:01+0000\n"
-"PO-Revision-Date: 2026-11-22 12:45+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -35,7 +36,7 @@ msgstr "viesturs.zarins@mii.lu.lv, toms.trasuns@posteo.net"
 #: agentbase/agentbase.cpp:312 agentbase/preprocessorbase_p.cpp:26
 #, kde-format
 msgid "Unable to register object at dbus: %1"
-msgstr "Neizdodas reģistrēt objektu kā „dbus“: %1"
+msgstr "Neizdodas reģistrēt objektu „D-Bus“: %1"
 
 #: agentbase/agentbase.cpp:405
 #, kde-format
@@ -64,7 +65,7 @@ msgstr "Gatavs"
 #, kde-format
 msgctxt "@info:status"
 msgid "Offline"
-msgstr "Nesaistē"
+msgstr "Bezsaistē"
 
 #: agentbase/agentbase_p.h:57
 #, kde-format
@@ -129,7 +130,7 @@ msgstr "Neizdevās atjaunināt lokālos vienumus: %1."
 #, kde-format
 msgctxt "@info"
 msgid "Cannot fetch item in offline mode."
-msgstr "Nevar ielādēt vienību bezsaistes režīmā."
+msgstr "Nevar ielādēt vienumu bezsaistes režīmā."
 
 #: agentbase/resourcebase.cpp:932
 #, kde-format
@@ -150,7 +151,7 @@ msgstr "Neizdevās izgūt kolekciju atribūtu sinhronizācijai."
 #: agentbase/resourcebase.cpp:1064
 #, kde-format
 msgid "The requested item no longer exists"
-msgstr "Pieprasītais vienums vairs neeksistē"
+msgstr "Pieprasītais vienums vairs nepastāv"
 
 #: agentbase/resourcebase.cpp:1300
 #, kde-format
@@ -171,7 +172,7 @@ msgstr "Darbs ir atcelts."
 #: akonadicontrol/main.cpp:49 akonadicontrol/main.cpp:51
 #, kde-format
 msgid "Akonadi Control"
-msgstr "„Akonadi“ kontrole"
+msgstr "„Akonadi“ vadība"
 
 #: akonadictl/main.cpp:220
 #, kde-format
@@ -197,9 +198,9 @@ msgstr ""
 "  start          Sāk „Akonadi“ serveri ar visiem procesiem\n"
 "  stop           Tīri aptur „Akonadi“ serveri un visus tā procesus\n"
 "  restart        Pārstartē „Akonadi“ serveri un visus tā procesus\n"
-"  status         Parāda Akonadi servera statusa pārskatu\n"
-"  instances      Uzskaita visas eksistējošās „Akonadi“ instances\n"
-"  vacuum         Iztīra iekšējo krātuvi (UZMANĪBU: aizņem daudz laika un "
+"  status         Parāda „Akonadi“ servera statusa pārskatu\n"
+"  instances      Uzskaita visas esošās „Akonadi“ instances\n"
+"  vacuum         Iztīra iekšējo krātuvi (BRĪDINĀJUMS: aizņem daudz laika un "
 "vietas\n"
 "                 diskā!)\n"
 "  fsck           Pārbauda (un mēģina salabot) iekšējās krātuves konsekvenci\n"
@@ -208,7 +209,7 @@ msgstr ""
 #: akonadictl/main.cpp:239
 #, kde-format
 msgid "Wait for server shutdown to complete."
-msgstr "Gaidiet servera izslēgšanos."
+msgstr "Gaidīt, līdz servera izslēgšana ir pabeigta."
 
 #: akonadictl/main.cpp:241
 #, kde-format
@@ -218,7 +219,7 @@ msgstr "Izpildāmā komanda"
 #: configdialog/main.cpp:22
 #, kde-format
 msgid "Configuration Dialog"
-msgstr "Konfigurācija lodziņš"
+msgstr "Konfigurācijas dialoglodziņš"
 
 #: configdialog/main.cpp:24
 #, kde-format
@@ -259,7 +260,7 @@ msgstr "Nav tādas kolekcijas."
 #: core/collectionsync.cpp:504 core/collectionsync.cpp:649
 #, kde-format
 msgid "Found unresolved orphan collections"
-msgstr "Atrastas neatpazītas bāreņu kolekcijas"
+msgstr "Atrastas neatrisinātas bāreņu kolekcijas"
 
 #: core/conflicthandler.cpp:53
 #, kde-format
@@ -311,7 +312,7 @@ msgstr "Nederīga kopējamā kolekcija"
 #: core/jobs/collectioncopyjob.cpp:60
 #, kde-format
 msgid "Invalid destination collection"
-msgstr "Nederīgs kolekcijas galamērķis"
+msgstr "Nederīga galamērķa kolekcija"
 
 #: core/jobs/collectioncreatejob.cpp:51
 #, kde-format
@@ -321,7 +322,7 @@ msgstr "Nederīgs vecāks"
 #: core/jobs/collectioncreatejob.cpp:99
 #, kde-format
 msgid "Failed to parse Collection from response"
-msgstr "Neizdevās parsēt Kolekciju no atbildes"
+msgstr "Neizdevās parsēt kolekciju no atbildes"
 
 #: core/jobs/collectiondeletejob.cpp:52
 #, kde-format
@@ -342,7 +343,7 @@ msgstr "Nav norādīti pārvietojamie objekti"
 #: core/jobs/linkjobimpl_p.h:45
 #, kde-format
 msgid "No valid destination specified"
-msgstr "Nav norādīts derīgs mērķis"
+msgstr "Nav norādīts derīgs galamērķis"
 
 #: core/jobs/invalidatecachejob.cpp:58
 #, kde-format
@@ -357,7 +358,7 @@ msgstr "Nederīga vecāka kolekcija"
 #: core/jobs/job.cpp:344
 #, kde-format
 msgid "Cannot connect to the Akonadi service."
-msgstr "Neizdevās pieslēgties „Akonadi“ servisam."
+msgstr "Neizdevās pieslēgties „Akonadi“ pakalpojumam."
 
 #: core/jobs/job.cpp:347
 #, kde-format
@@ -365,7 +366,7 @@ msgid ""
 "The protocol version of the Akonadi server is incompatible. Make sure you "
 "have a compatible version installed."
 msgstr ""
-"„Akonadi“ servera protokola versija nav savietojama. Pārliecinieties vai "
+"„Akonadi“ servera protokola versija nav savietojama. Pārliecinieties, vai "
 "jums ir instalēta savietojama versija."
 
 #: core/jobs/job.cpp:350
@@ -407,7 +408,7 @@ msgstr "Nederīgs resursa identifikators „%1“"
 #: core/jobs/specialcollectionshelperjobs.cpp:351
 #, kde-format
 msgid "Failed to configure default resource via D-Bus."
-msgstr "Neizdevās konfigurēt noklusēto resursu caur „D-Bus“."
+msgstr "Neizdevās konfigurēt noklusējuma resursu caur „D-Bus“."
 
 #: core/jobs/specialcollectionshelperjobs.cpp:416
 #, kde-format
@@ -428,7 +429,7 @@ msgstr "Neizdevās izveidot birku."
 #, kde-format
 msgid "Failed to move to the trash collection; aborting the trash operation"
 msgstr ""
-"Neizdevās pārvietot uz atkritni, izmešanas atkritnē operācija tiek atcelta"
+"Neizdevās pārvietot uz atkritnes kolekciju; izmešana atkritnē tiek atcelta"
 
 #: core/jobs/trashjob.cpp:213 core/jobs/trashrestorejob.cpp:151
 #, kde-format
@@ -448,7 +449,8 @@ msgstr "Nav derīgas kolekcijas vai ir tukšs vienumu saraksts"
 #: core/jobs/trashrestorejob.cpp:86
 #, kde-format
 msgid "Could not find restore collection and restore resource is not available"
-msgstr "Neizdevās atjaunot kolekciju un atjaunotais resurss nav pieejams"
+msgstr ""
+"Neizdevās atrast atjaunošanas kolekciju, un atjaunošanas resurss nav pieejams"
 
 #: core/models/agentinstancemodel.cpp:199
 #, kde-format
@@ -460,7 +462,7 @@ msgstr "Nosaukums"
 #, kde-format
 msgctxt "@item this is the default calendar"
 msgid "%1 (Offline)"
-msgstr "%1 (nesaistē)"
+msgstr "%1 (bezsaistē)"
 
 #: core/models/colorproxymodel.cpp:87
 #, kde-format
@@ -481,7 +483,7 @@ msgid ""
 "a collection with name '%2'."
 msgstr ""
 "Mērķa kolekcija „%1“ jau satur\n"
-"kolekciju ar šādu nosaukumu „%2“."
+"kolekciju ar nosaukumu „%2“."
 
 #: core/models/entitytreemodel.cpp:671
 #, kde-format
@@ -517,7 +519,7 @@ msgstr "Neizdevās pārvietot kolekciju: <message>%1</message>"
 #, kde-format
 msgctxt "@info"
 msgid "Could not link entity: <message>%1</message>"
-msgstr "Neizdevās saitēt elementu: <message>%1</message>"
+msgstr "Neizdevās izveidot saiti uz elementu: <message>%1</message>"
 
 #: core/models/favoritecollectionsmodel.cpp:391
 #, kde-format
@@ -576,7 +578,7 @@ msgstr "Birka"
 #: core/partfetcher.cpp:49
 #, kde-format
 msgid "Unable to fetch item for index"
-msgstr "Neizdevās ielādēt ierakstu pēc indeksa"
+msgstr "Neizdevās ielādēt vienumu pēc indeksa"
 
 #: core/partfetcher.cpp:64
 #, kde-format
@@ -596,7 +598,7 @@ msgstr "Nav pieejama sesija šim indeksam"
 #: core/partfetcher.cpp:132
 #, kde-format
 msgid "No item available for this index"
-msgstr "Nav pieejams ieraksts šim indeksam"
+msgstr "Šim indeksam nav pieejams vienums"
 
 #: core/servermanager.cpp:284
 #, kde-format
@@ -633,8 +635,8 @@ msgid ""
 "Protocol version mismatch. Server version is newer (%1) than ours (%2). If "
 "you updated your system recently please restart all KDE PIM applications."
 msgstr ""
-"Protokola versiju neatbilstība. Servera versija ir jaunāka (%1) nekā (%2). "
-"Ja nesen atjauninājāt savu sistēmu, pārstartējiet KDE PIM programmas."
+"Protokola versiju neatbilstība. Servera versija ir jaunāka (%1) nekā mūsējā "
+"(%2). Ja nesen atjauninājāt savu sistēmu, pārstartējiet KDE PIM programmas."
 
 #: quick/qml/AgentConfigurationForm.qml:58
 #, kde-format
@@ -676,7 +678,7 @@ msgstr "Pievienot kontu"
 #, kde-format
 msgctxt "@action:button"
 msgid "Save"
-msgstr ""
+msgstr "Saglabāt"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, TagManagementDialog)
 #: quick/qml/TagManagerPage.qml:18 widgets/tagmanagementdialog.ui:14
@@ -727,7 +729,7 @@ msgstr "„Akonadi“ paštests"
 #: selftest/main.cpp:22
 #, kde-format
 msgid "Checks and reports state of Akonadi server"
-msgstr "Pārbauda un ziņot par „Akonadi“ servera stāvokli"
+msgstr "Pārbauda un ziņo par „Akonadi“ servera stāvokli"
 
 #: selftest/main.cpp:24
 #, kde-format
@@ -791,7 +793,7 @@ msgid "minute"
 msgid_plural "minutes"
 msgstr[0] "minūte"
 msgstr[1] "minūtes"
-msgstr[2] "minūtes"
+msgstr[2] "minūšu"
 
 #: widgets/cachepolicypage.cpp:68
 #, kde-format
@@ -802,7 +804,7 @@ msgstr "Izgūšana"
 #: widgets/cachepolicypage.ui:20
 #, kde-format
 msgid "Use options from parent folder or account"
-msgstr "Izmantot pamatmapes vai konta opcijas"
+msgstr "Izmantot vecākmapes vai konta opcijas"
 
 #. i18n: ectx: property (text), widget (QCheckBox, syncOnDemand)
 #: widgets/cachepolicypage.ui:33
@@ -834,7 +836,7 @@ msgstr "minūtes"
 #: widgets/cachepolicypage.ui:66
 #, kde-format
 msgid "Locally cached parts:"
-msgstr "Lokāli pieglabāt kešatmiņā daļas:"
+msgstr "Lokāli kešatmiņā saglabātās daļas:"
 
 #. i18n: ectx: property (title), widget (KEditListWidget, localParts)
 #: widgets/cachepolicypage.ui:87
@@ -885,8 +887,8 @@ msgid ""
 "likely never uploaded to the destination server, so clearing this collection "
 "means that those <b>data will be lost</b>. Are you sure you want to proceed?"
 msgstr ""
-"Kolekcijas „%1“ satur %2 vienumus bez attālinātā iD. Iespējams, šie vienumi "
-"nekad nav augšupielādēti galamērķa serverī, tāpēc šīs kolekcijas noņemšana "
+"Kolekcija „%1“ satur %2 vienumus bez attālinātā ID. Iespējams, šie vienumi "
+"nekad nav augšupielādēti galamērķa serverī, tāpēc šīs kolekcijas notīrīšana "
 "nozīmē, ka <b>dati būs zuduši</b>. Vai tiešām vēlaties turpināt?"
 
 #: widgets/collectiondialog.cpp:58
@@ -940,7 +942,7 @@ msgstr "Mapes izveidošana neizdevās"
 #, kde-format
 msgctxt "@title:tab general properties page"
 msgid "General"
-msgstr "Pamata"
+msgstr "Vispārīgi"
 
 #: widgets/collectiongeneralpropertiespage.cpp:55
 #, kde-format
@@ -1074,7 +1076,7 @@ msgstr "Indeksācija:"
 #: widgets/collectionmaintenancepage.ui:80
 #, kde-format
 msgid "Enable fulltext indexing"
-msgstr "Ieslēgta pilna teksta indeksācija"
+msgstr "Ieslēgt pilna teksta indeksāciju"
 
 #. i18n: ectx: property (text), widget (QLabel, indexedCountLbl)
 #: widgets/collectionmaintenancepage.ui:87
@@ -1114,7 +1116,7 @@ msgstr "Modifikācijas laiks"
 #: widgets/conflictresolvedialog.cpp:143
 #, kde-format
 msgid "Flags"
-msgstr "Karodziņi"
+msgstr "Karogi"
 
 #: widgets/conflictresolvedialog.cpp:158 widgets/conflictresolvedialog.cpp:166
 #: widgets/conflictresolvedialog.cpp:176
@@ -1157,8 +1159,8 @@ msgid ""
 "correct, then re-open it and modify it again to add what's missing."
 msgstr ""
 "<qt>Jūsu izmaiņas atrodas konfliktā ar kādas citas personas veiktām izmaiņām "
-"šajā laikā.<br>Izņemot gadījumu, ja vienu versiju var vienkārši noraidīt, "
-"veiktās izmaiņās būs manuāli jāintegrē.<br>Spiediet uz <a href="
+"šajā laikā.<br>Izņemot gadījumu, ja vienu versiju var vienkārši atmest, "
+"veiktās izmaiņas būs manuāli jāintegrē.<br>Spiediet uz <a href="
 "\"opentexteditor\">„Atvērt teksta redaktoru“</a>, lai paturētu tekstu "
 "kopiju, pēc tam atlasiet, kura versija ir pareizāka, un tad no jauna to "
 "atveriet un pievienojiet trūkstošo."
@@ -1196,7 +1198,7 @@ msgstr "&Kopēt te"
 #: widgets/dragdropmanager.cpp:223
 #, kde-format
 msgid "&Link Here"
-msgstr "&Saitēt te"
+msgstr "&Izveidot saiti šeit"
 
 #: widgets/dragdropmanager.cpp:228
 #, kde-format
@@ -1211,7 +1213,7 @@ msgid ""
 "\n"
 "%1"
 msgstr ""
-"Neizdevās savienoties ar Personu informācijas pārvaldības servisu.\n"
+"Neizdevās savienoties ar personīgās informācijas pārvaldības pakalpojumu.\n"
 "\n"
 "%1"
 
@@ -1219,23 +1221,23 @@ msgstr ""
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Personal information management service is starting..."
-msgstr "Personīgās informācijas pārvaldības serviss sāk darbību…"
+msgstr "Personīgās informācijas pārvaldības pakalpojums sāk darbību…"
 
 #: widgets/erroroverlay.cpp:230
 #, kde-format
 msgid "Personal information management service is starting..."
-msgstr "Personīgās informācijas pārvaldības serviss sāk darbību..."
+msgstr "Personīgās informācijas pārvaldības pakalpojums sāk darbību..."
 
 #: widgets/erroroverlay.cpp:234
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Personal information management service is shutting down..."
-msgstr "Personīgās informācijas pārvaldības serviss izslēdzas…"
+msgstr "Personīgās informācijas pārvaldības pakalpojums izslēdzas..."
 
 #: widgets/erroroverlay.cpp:235
 #, kde-format
 msgid "Personal information management service is shutting down..."
-msgstr "Personīgās informācijas pārvaldības serviss izslēdzas..."
+msgstr "Personīgās informācijas pārvaldības pakalpojums izslēdzas..."
 
 #: widgets/erroroverlay.cpp:239
 #, kde-format
@@ -1243,7 +1245,7 @@ msgctxt "@info:tooltip"
 msgid ""
 "Personal information management service is performing a database upgrade."
 msgstr ""
-"Personīgās informācijas pārvaldības serviss veic datubāzes atjaunināšanu."
+"Personīgās informācijas pārvaldības pakalpojums veic datubāzes atjaunināšanu."
 
 #: widgets/erroroverlay.cpp:241
 #, kde-format
@@ -1254,10 +1256,11 @@ msgid ""
 "Depending on the amount of personal information, this might take a few "
 "minutes."
 msgstr ""
-"Personu informācijas pārvaldības serviss veic datubāzes atjaunināšanu.\n"
+"Personīgās informācijas pārvaldības pakalpojums veic datubāzes "
+"atjaunināšanu.\n"
 "Tas notiek pēc programmatūras atjaunināšanas un ir nepieciešams veiktspējas "
 "optimizēšanai.\n"
-"Tas atkarībā no personu informācijas lieluma var aizņemt pāris minūtes."
+"Tas atkarībā no personīgās informācijas apjoma var aizņemt pāris minūtes."
 
 #. i18n: ectx: property (toolTip), widget (QWidget, notRunningPage)
 #. i18n: ectx: property (text), widget (QLabel, notRunningDescription)
@@ -1267,8 +1270,8 @@ msgid ""
 "A required background service is not running. This application cannot be "
 "used without it."
 msgstr ""
-"„Akonadi“ personu informācijas pārvaldības serviss nedarbojas. Šī programma "
-"bez tā nedarbojas."
+"Nedarbojas nepieciešamais fona pakalpojums. Bez tā šo programmu nevar "
+"izmantot."
 
 #. i18n: ectx: property (text), widget (QPushButton, startButton)
 #: widgets/erroroverlay.ui:116
@@ -1284,7 +1287,7 @@ msgid ""
 "A required background service is not operational.\n"
 "Click on \"Details...\" to obtain detailed information on this problem."
 msgstr ""
-"„Akonadi“ fona serviss nedarbojas.\n"
+"Nedarbojas nepieciešamais fona pakalpojums.\n"
 "Lai iegūtu papildu informāciju, spiediet uz „Informācija…“."
 
 #. i18n: ectx: property (text), widget (QLabel, brokenDescription)
@@ -1296,8 +1299,8 @@ msgid ""
 "Akonadi#If_Akonadi_Reports_Broken_or_Non-operational\">FAQ</a> for "
 "troubleshooting tips.</p></body></html>"
 msgstr ""
-"<html><head/><body><p>Svarīgs fona serviss nedarbojas.</p><p>Lai uzzinātu, "
-"kā rīkoties, skatiet <a href=\"https://userbase.kde.org/"
+"<html><head/><body><p>Svarīgs fona pakalpojums nedarbojas.</p><p>Lai "
+"uzzinātu, kā rīkoties, skatiet <a href=\"https://userbase.kde.org/"
 "Akonadi#If_Akonadi_Reports_Broken_or_Non-operational\">BUJ</a>.</p></body></"
 "html>"
 
@@ -1316,7 +1319,7 @@ msgstr "Vai vēlaties noņemt šo kontu — „%1“?"
 #, kde-format
 msgctxt "@title:window"
 msgid "Remove account?"
-msgstr "Noņemt kontu?"
+msgstr "Vai noņemt kontu?"
 
 #. i18n: ectx: property (text), widget (QCheckBox, accountOnCurrentActivity)
 #: widgets/manageaccountwidget.ui:19
@@ -1328,13 +1331,13 @@ msgstr "Kontu rādīt tikai pašreizējā aktivitātē"
 #: widgets/manageaccountwidget.ui:26
 #, kde-format
 msgid "Incoming accounts (add at least one):"
-msgstr "Ienākošo vēstuļu konti (pievienojiet vismaz vienu)"
+msgstr "Ienākošo vēstuļu konti (pievienojiet vismaz vienu):"
 
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, mFilterAccount)
 #: widgets/manageaccountwidget.ui:33
 #, kde-format
 msgid "Filter…"
-msgstr "Filtrēt..."
+msgstr "Filtrēt…"
 
 #. i18n: ectx: property (text), widget (QPushButton, mAddAccountButton)
 #: widgets/manageaccountwidget.ui:47
@@ -1391,7 +1394,7 @@ msgstr "Saglabāt pārskatu..."
 #: widgets/selftestdialog.cpp:74
 #, kde-format
 msgid "Copy Report to Clipboard"
-msgstr "Kopēt pārskatu uz starpliktuvi"
+msgstr "Kopēt pārskatu starpliktuvē"
 
 #: widgets/selftestdialog.cpp:190
 #, kde-format
@@ -1418,7 +1421,7 @@ msgstr ""
 #: widgets/selftestdialog.cpp:199
 #, kde-format
 msgid "Database driver found."
-msgstr "Nav atrasts datubāzes draiveris."
+msgstr "Datubāzes draiveris ir atrasts."
 
 #: widgets/selftestdialog.cpp:201
 #, kde-format
@@ -1445,10 +1448,10 @@ msgid ""
 "executable. The server executable is typically called 'mysqld'; its location "
 "varies depending on the distribution."
 msgstr ""
-"Šobrīd Akonari ir konfigurēts, lai izmantotu „MySQL“ serveri „%1“.\n"
+"Šobrīd „Akonadi“ ir konfigurēts, lai izmantotu „MySQL“ serveri „%1“.\n"
 "Pārliecinieties, ka sistēmā ir instalēts „MySQL“ serveris, ir iestatīts "
 "korekts ceļš un ka servera izpilddatnei ir nepieciešamās lasīšanas un "
-"izpildes atļaujas . Servera izpilddatni parasti sauc „mysqld“, tās atrašanās "
+"izpildes atļaujas. Servera izpilddatni parasti sauc „mysqld“, tās atrašanās "
 "vieta ir atkarīga no jūsu distribūcijas."
 
 #: widgets/selftestdialog.cpp:225
@@ -1564,7 +1567,7 @@ msgstr "„MySQL“ servera konfigurācija nav pārbaudīta."
 #: widgets/selftestdialog.cpp:310
 #, kde-format
 msgid "MySQL server default configuration found."
-msgstr "Atrasta noklusētā „MySQL“ servera konfigurācija."
+msgstr "Atrasta „MySQL“ servera noklusējuma konfigurācija."
 
 #: widgets/selftestdialog.cpp:311
 #, kde-format
@@ -1572,13 +1575,13 @@ msgid ""
 "The default configuration for the MySQL server was found and is readable at "
 "%1."
 msgstr ""
-"Tika atrasta noklusētā „MySQL“ servera konfigurācija un tā ir lasāma vietā "
-"„%1“."
+"Tika atrasta „MySQL“ servera noklusējuma konfigurācija, un tā ir lasāma "
+"vietā „%1“."
 
 #: widgets/selftestdialog.cpp:315
 #, kde-format
 msgid "MySQL server default configuration not found."
-msgstr "Nav atrasta „MySQL“ servera noklusētā konfigurācija."
+msgstr "Nav atrasta „MySQL“ servera noklusējuma konfigurācija."
 
 #: widgets/selftestdialog.cpp:316
 #, kde-format
@@ -1587,9 +1590,9 @@ msgid ""
 "readable. Check your Akonadi installation is complete and you have all "
 "required access rights."
 msgstr ""
-"Netika atrasta noklusētā „MySQL“ servera konfigurācija vai to nevarēja "
-"nolasīt. Pārbaudiet vai „Akonadi“ instalācija ir pabeigta un vai jums ir "
-"nepieciešamās piekļuves atļaujas."
+"Netika atrasta „MySQL“ servera noklusējuma konfigurācija vai to nevarēja "
+"nolasīt. Pārbaudiet, vai „Akonadi“ instalācija ir pabeigta un vai jums ir "
+"nepieciešamās piekļuves tiesības."
 
 #: widgets/selftestdialog.cpp:324
 #, kde-format
@@ -1674,8 +1677,8 @@ msgid ""
 "The program 'akonadictl' needs to be accessible in $PATH. Make sure you have "
 "the Akonadi server installed."
 msgstr ""
-"Programmai ir nepieciešams „akonadictl“ atrast ceļā $PATH. Pārliecinieties "
-"ka ir instalēts „Akonadi“ serveris."
+"Programmai „akonadictl“ jābūt pieejamai ceļā $PATH. Pārliecinieties, ka ir "
+"instalēts „Akonadi“ serveris."
 
 #: widgets/selftestdialog.cpp:397
 #, kde-format
@@ -1713,7 +1716,7 @@ msgstr ""
 "palaist.\n"
 "Rezultāts:\n"
 "%2\n"
-"Pārliecinieties ka „Akonadi“ serveris ir korekti instalēts."
+"Pārliecinieties, ka „Akonadi“ serveris ir korekti instalēts."
 
 #: widgets/selftestdialog.cpp:417
 #, kde-format
@@ -1798,7 +1801,7 @@ msgid ""
 "and KDE PIM applications."
 msgstr ""
 "Servera protokola versija ir %1, bet klientam ir nepieciešama vismaz versija "
-"%2. Ja nesen atjauninājāt KDE PIM, pārstartējit gan „Akonadi“, gan KDE PIM "
+"%2. Ja nesen atjauninājāt KDE PIM, pārstartējiet gan „Akonadi“, gan KDE PIM "
 "programmas."
 
 #: widgets/selftestdialog.cpp:455
@@ -1868,7 +1871,8 @@ msgid ""
 "The Akonadi server reported errors during its current startup. The log can "
 "be found in %1."
 msgstr ""
-"„Akonadi“ serveris palaižoties neziņoja par kļūdām. Žurnāls ir atrodams „%1“."
+"„Akonadi“ serveris šīs palaišanas laikā ziņoja par kļūdām. Žurnāls ir "
+"atrodams „%1“."
 
 #: widgets/selftestdialog.cpp:513
 #, kde-format
@@ -1892,7 +1896,7 @@ msgid ""
 "The Akonadi server reported errors during its previous startup. The log can "
 "be found in %1."
 msgstr ""
-"Iepriekšējās palaišanās laikā „Akonadi“ serveris ziņoja par kļūdām. Žurnāls "
+"Iepriekšējās palaišanas laikā „Akonadi“ serveris ziņoja par kļūdām. Žurnāls "
 "ir atrodams „%1“."
 
 #: widgets/selftestdialog.cpp:530
@@ -1918,8 +1922,8 @@ msgid ""
 "The Akonadi control process reported errors during its current startup. The "
 "log can be found in %1."
 msgstr ""
-"„Akonadi“ kontroles process šīs palaišanās laikā neziņoja par kļūdām. "
-"Žurnāls ir atrodams „%1“."
+"„Akonadi“ kontroles process šīs palaišanas laikā ziņoja par kļūdām. Žurnāls "
+"ir atrodams „%1“."
 
 #: widgets/selftestdialog.cpp:544
 #, kde-format
@@ -1978,7 +1982,7 @@ msgid ""
 "recommended setup for a secure system."
 msgstr ""
 "„Akonadi“ nav palaists ar saknes lietotāja/administratora privilēģijām, kas "
-"ir ieteicamā uzvedība, lai nodrošinātu sistēmas drošību."
+"ir ieteicamā konfigurācija, lai nodrošinātu sistēmas drošību."
 
 #: widgets/selftestdialog.cpp:644
 #, kde-format
@@ -2071,7 +2075,7 @@ msgstr "Pārvaldīt lokālos &pierakstus..."
 
 #: widgets/standardactionmanager.cpp:115
 msgid "Manage Local Subscriptions"
-msgstr "Pārvaldīt lokālos pierakstus..."
+msgstr "Pārvaldīt lokālos pierakstus"
 
 #: widgets/standardactionmanager.cpp:122
 msgid "Add to Favorite Folders"
@@ -2153,7 +2157,7 @@ msgstr "Sinhronizēt resursu"
 
 #: widgets/standardactionmanager.cpp:212
 msgid "Work Offline"
-msgstr "Darboties nesaistē"
+msgstr "Darboties bezsaistē"
 
 #: widgets/standardactionmanager.cpp:238
 msgid "&Synchronize Folder Recursively"
@@ -2313,7 +2317,7 @@ msgstr[2] "Kopēt %1 vienumu"
 #, kde-format
 msgid "Cut Item"
 msgid_plural "Cut %1 Items"
-msgstr[0] "Izgriezt %1 vienumus"
+msgstr[0] "Izgriezt %1 vienumu"
 msgstr[1] "Izgriezt %1 vienumus"
 msgstr[2] "Izgriezt %1 vienumu"
 
@@ -2379,17 +2383,17 @@ msgid "Do you really want to delete this folder and all its sub-folders?"
 msgid_plural ""
 "Do you really want to delete %1 folders and all their sub-folders?"
 msgstr[0] "Vai tiešām vēlaties dzēst %1 mapi un visas tās apakšmapes?"
-msgstr[1] "Vai tiešām vēlaties dzēst %1 mapes un visas tās apakšmapes?"
-msgstr[2] "Vai tiešām vēlaties dzēst %1 mapju un visas tās apakšmapes?"
+msgstr[1] "Vai tiešām vēlaties dzēst %1 mapes un visas to apakšmapes?"
+msgstr[2] "Vai tiešām vēlaties dzēst %1 mapju un visas to apakšmapes?"
 
 #: widgets/standardactionmanager.cpp:415
 #, kde-format
 msgctxt "@title:window"
 msgid "Delete Folder?"
 msgid_plural "Delete Folders?"
-msgstr[0] "Dzēst mapi?"
-msgstr[1] "Dzēst mapes?"
-msgstr[2] "Dzēst mapju?"
+msgstr[0] "Vai dzēst mapi?"
+msgstr[1] "Vai dzēst mapes?"
+msgstr[2] "Vai dzēst mapes?"
 
 #: widgets/standardactionmanager.cpp:416
 #, kde-format
@@ -2414,16 +2418,16 @@ msgid "Do you really want to delete the selected item?"
 msgid_plural "Do you really want to delete %1 items?"
 msgstr[0] "Vai tiešām vēlaties dzēst %1 atlasīto vienumu?"
 msgstr[1] "Vai tiešām vēlaties dzēst %1 atlasītos vienumus?"
-msgstr[2] "Vai tiešām vēlaties dzēst %1 atlasītos vienumu?"
+msgstr[2] "Vai tiešām vēlaties dzēst %1 atlasīto vienumu?"
 
 #: widgets/standardactionmanager.cpp:424
 #, kde-format
 msgctxt "@title:window"
 msgid "Delete Item?"
 msgid_plural "Delete Items?"
-msgstr[0] "Dzēst vienumu?"
-msgstr[1] "Dzēst vienumus?"
-msgstr[2] "Dzēst vienumu?"
+msgstr[0] "Vai dzēst vienumu?"
+msgstr[1] "Vai dzēst vienumus?"
+msgstr[2] "Vai dzēst vienumus?"
 
 #: widgets/standardactionmanager.cpp:425
 #, kde-format
@@ -2478,9 +2482,9 @@ msgstr[2] "Vai tiešām vēlaties dzēst %1 resursu?"
 msgctxt "@title:window"
 msgid "Delete Resource?"
 msgid_plural "Delete Resources?"
-msgstr[0] "Dzēst resursu?"
-msgstr[1] "Dzēst resursus?"
-msgstr[2] "Dzēst resursu?"
+msgstr[0] "Vai dzēst resursu?"
+msgstr[1] "Vai dzēst resursus?"
+msgstr[2] "Vai dzēst resursus?"
 
 #: widgets/standardactionmanager.cpp:442
 #, kde-format
@@ -2648,7 +2652,7 @@ msgid ""
 "adjacent line editor.  The new tag is automatically selected."
 msgstr ""
 "Spiediet šo pogu, lai izveidotu jaunu birku ar nosaukumu, kas ir norādīts "
-"blakus esošajā rindu redaktorā. Jaunā birka tiks automātiski atlasīta."
+"blakus esošajā ievades laukā. Jaunā birka tiks automātiski atlasīta."
 
 #. i18n: ectx: property (text), widget (QPushButton, newTagButton)
 #: widgets/tageditwidget.ui:74
@@ -2718,7 +2722,7 @@ msgstr "Neizdevās atvērt datni „%1“."
 #: xml/xmldocument.cpp:134
 #, kde-format
 msgid "File %1 does not exist."
-msgstr "Datne „%1“ neeksistē."
+msgstr "Datne „%1“ nepastāv."
 
 #: xml/xmldocument.cpp:142
 #, kde-format
