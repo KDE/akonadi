@@ -28,6 +28,18 @@
 
 using namespace std::chrono_literals;
 
+namespace
+{
+#ifdef Q_OS_MACOS
+// Where QStandardPaths looks below CFFIXED_USER_HOME (see createTempEnvironment())
+const auto testRunnerConfigDir = QStringLiteral("Library/Preferences");
+const auto testRunnerDataDir = QStringLiteral("Library/Application Support");
+#else
+const auto testRunnerConfigDir = QStringLiteral("config");
+const auto testRunnerDataDir = QStringLiteral("data");
+#endif
+}
+
 bool SetupTest::startAkonadiDaemon()
 {
     Q_ASSERT(Akonadi::ServerManager::hasInstanceIdentifier());
@@ -196,8 +208,6 @@ void SetupTest::createTempEnvironment()
     writeAkonadiserverrc(basePath() + QStringLiteral("/akonadi/config/instance/%1/akonadiserverrc").arg(instanceId()));
 #else
     const QDir tmpDir(basePath());
-    const QString testRunnerDataDir = QStringLiteral("data");
-    const QString testRunnerConfigDir = QStringLiteral("config");
     const QString testRunnerTmpDir = QStringLiteral("tmp");
 
     tmpDir.mkpath(testRunnerConfigDir);
@@ -211,6 +221,14 @@ void SetupTest::createTempEnvironment()
     }
     copyXdgDirectory(config->xdgDataHome(), basePath() + testRunnerDataDir);
 
+#ifdef Q_OS_MACOS
+    // QStandardPaths on macOS ignores XDG_* and HOME; it asks Foundation for the
+    // user's Library directories, which honours CFFIXED_USER_HOME. Point it at
+    // the temp environment so the server, the agents and the test itself all
+    // resolve config and data there instead of in the real ~/Library.
+    setEnvironmentVariable("CFFIXED_USER_HOME", basePath());
+#endif
+    // Still set on macOS: test rc files expand $XDG_DATA_HOME via KConfig's [$e].
     setEnvironmentVariable("XDG_DATA_HOME", basePath() + testRunnerDataDir);
     setEnvironmentVariable("XDG_CONFIG_HOME", basePath() + testRunnerConfigDir);
     setEnvironmentVariable("TMPDIR", basePath() + testRunnerTmpDir);
@@ -247,6 +265,17 @@ void SetupTest::writeAkonadiserverrc(const QString &path)
     settings.beginGroup(QStringLiteral("Search"));
     settings.setValue(QStringLiteral("Manager"), QStringLiteral("Dummy"));
     settings.endGroup();
+#ifdef Q_OS_MACOS
+    // RuntimeLocation is "Library/Application Support" below basePath() on macOS,
+    // which pushes the socket paths past the 104 byte sun_path limit. Use a short,
+    // owner-only directory instead.
+    const QString socketDir = basePath() + QStringLiteral("sockets");
+    QDir().mkpath(socketDir);
+    QFile::setPermissions(socketDir, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
+    settings.beginGroup(QStringLiteral("Connection"));
+    settings.setValue(QStringLiteral("SocketDirectory"), socketDir);
+    settings.endGroup();
+#endif
     settings.beginGroup(QStringLiteral("Debug"));
     settings.setValue(QStringLiteral("Tracer"), QStringLiteral("null"));
     settings.endGroup();
@@ -293,7 +322,7 @@ SetupTest::SetupTest()
     }
 
     // No kres-migrator please
-    KConfig migratorConfig(basePath() + QStringLiteral("config/kres-migratorrc"));
+    KConfig migratorConfig(basePath() + testRunnerConfigDir + QStringLiteral("/kres-migratorrc"));
     KConfigGroup migrationCfg(&migratorConfig, QStringLiteral("Migration"));
     migrationCfg.writeEntry("Enabled", false);
 
