@@ -66,6 +66,14 @@ target_link_libraries(
 )
 
 add_library(KPim6AkonadiXml ${akonadixml_SRCS})
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        KPim6AkonadiXml
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
 
 ecm_generate_export_header(KPim6AkonadiXml
     BASE_NAME akonadi_xml

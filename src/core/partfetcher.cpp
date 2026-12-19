@@ -12,8 +12,6 @@
 #include "session.h"
 #include <KLocalizedString>
 
-Q_DECLARE_METATYPE(QSet<QByteArray>)
-
 using namespace Akonadi;
 
 namespace Akonadi

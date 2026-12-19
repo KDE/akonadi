@@ -19,8 +19,6 @@
 using namespace Akonadi;
 using namespace Akonadi::Server;
 
-Q_DECLARE_METATYPE(Akonadi::Server::ItemRetrievalResult)
-
 class ItemRetrievalJobFactory : public AbstractItemRetrievalJobFactory
 {
     AbstractItemRetrievalJob *retrievalJob(ItemRetrievalRequest request, QObject *parent) override

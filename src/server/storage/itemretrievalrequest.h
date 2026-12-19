@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <QDebug>
 #include <QList>
+#include <QMetaType>
 #include <QString>
 
 #include <optional>
@@ -72,3 +73,5 @@ inline QDebug operator<<(QDebug dbg, ItemRetrievalRequest::Id id)
 
 } // namespace Server
 } // namespace Akonadi
+
+Q_DECLARE_METATYPE(Akonadi::Server::ItemRetrievalResult)

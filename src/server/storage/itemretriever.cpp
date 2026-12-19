@@ -28,8 +28,6 @@ using namespace Akonadi;
 using namespace Akonadi::Server;
 using namespace AkRanges;
 
-Q_DECLARE_METATYPE(ItemRetrievalResult)
-
 ItemRetriever::ItemRetriever(ItemRetrievalManager &manager, Connection *connection, const CommandContext &context)
     : mItemRetrievalManager(manager)
     , mConnection(connection)

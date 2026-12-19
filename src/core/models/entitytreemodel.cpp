@@ -29,8 +29,6 @@
 
 // clazy:excludeall=old-style-connect
 
-Q_DECLARE_METATYPE(QSet<QByteArray>)
-
 using namespace Akonadi;
 
 EntityTreeModel::EntityTreeModel(Monitor *monitor, QObject *parent)

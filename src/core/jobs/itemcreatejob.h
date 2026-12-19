@@ -128,6 +128,6 @@ private:
     Q_DECLARE_PRIVATE(ItemCreateJob)
 };
 
-Q_DECLARE_OPERATORS_FOR_FLAGS(ItemCreateJob::MergeOptions)
-
 }
+
+Q_DECLARE_OPERATORS_FOR_FLAGS(Akonadi::ItemCreateJob::MergeOptions)

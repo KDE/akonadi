@@ -14,6 +14,14 @@ set(akonaditest_SRCS
 ecm_qt_declare_logging_category(akonaditest_SRCS HEADER akonaditest_debug.h IDENTIFIER AKONADITEST_LOG CATEGORY_NAME org.kde.pim.akonaditest)
 
 add_executable(akonaditest ${akonaditest_SRCS})
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        akonaditest
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
 
 target_link_libraries(
     akonaditest

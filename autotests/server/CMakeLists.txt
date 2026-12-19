@@ -50,6 +50,14 @@ target_sources(
         dbinitializer.h
         inspectablenotificationcollector.h
 )
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        akonadi_unittest_common
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
 
 target_link_libraries(
     akonadi_unittest_common
@@ -65,8 +73,6 @@ target_link_libraries(
 macro(add_server_test _source)
     set(_test
         ${_source}
-        ../../src/server/akonadiserver_debug.cpp
-        ../../src/server/akonadiserver_search_debug.cpp
         dbtest_data/dbtest_data.qrc
     )
     get_filename_component(_name ${_source} NAME_WE)

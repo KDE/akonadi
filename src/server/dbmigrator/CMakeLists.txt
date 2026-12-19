@@ -13,6 +13,14 @@ target_sources(
         dbmigrator.cpp
         ${migrator_SRCS}
 )
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        akonadi-db-migrator
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
 
 target_link_libraries(
     akonadi-db-migrator

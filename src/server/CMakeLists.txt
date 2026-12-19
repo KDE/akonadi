@@ -236,10 +236,23 @@ qt_add_dbus_interface(libakonadiserver_SRCS ${Akonadi_SOURCE_DIR}/src/interfaces
 qt_add_dbus_interface(libakonadiserver_SRCS ${Akonadi_SOURCE_DIR}/src/interfaces/org.freedesktop.Akonadi.Agent.Search.xml agentsearchinterface)
 
 add_library(libakonadiserver STATIC ${libakonadiserver_SRCS})
-#if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
-#    set_target_properties(libakonadiserver PROPERTIES UNITY_BUILD ON)
-#    set_source_files_properties(storage/itemretrievalmanager.cpp PROPERTIES SKIP_UNITY_BUILD_INCLUSION ON)
-#endif()
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        libakonadiserver
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+    # Autotests #include these files and link this lib: duplicate symbols otherwise
+    set_source_files_properties(
+        storage/dbinitializer.cpp
+        storage/query.cpp
+        storage/querybuilder.cpp
+        PROPERTIES
+            SKIP_UNITY_BUILD_INCLUSION
+                ON
+    )
+endif()
 
 set_target_properties(
     libakonadiserver

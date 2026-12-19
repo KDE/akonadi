@@ -38,6 +38,14 @@ target_sources(
         types.cpp
         types.h
 )
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        akonadi_quick_plugin
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
 
 ecm_target_qml_sources(akonadi_quick_plugin SOURCES
     qml/AgentConfigurationForm.qml

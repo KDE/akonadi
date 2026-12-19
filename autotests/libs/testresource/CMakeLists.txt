@@ -31,6 +31,14 @@ add_executable(
     knutresource.h
     ${knut_common_SRCS}
 )
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        akonadi_knut_resource
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
 set_target_properties(
     akonadi_knut_resource
     PROPERTIES

@@ -16,6 +16,14 @@ target_sources(
         typehelper.h
         xmlparser.h
 )
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        protocolgen
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
 
 set_target_properties(
     protocolgen

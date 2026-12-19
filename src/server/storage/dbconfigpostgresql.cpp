@@ -36,7 +36,7 @@ using namespace AkRanges;
 namespace
 {
 
-const QString s_initConnection = QStringLiteral("initConnectionPsql");
+const QString s_initConnectionPsql = QStringLiteral("initConnectionPsql");
 
 } // namespace
 
@@ -552,7 +552,7 @@ bool DbConfigPostgresql::startInternalServer()
     }
 
     {
-        QSqlDatabase db = QSqlDatabase::addDatabase(QStringLiteral("QPSQL"), s_initConnection);
+        QSqlDatabase db = QSqlDatabase::addDatabase(QStringLiteral("QPSQL"), s_initConnectionPsql);
         apply(db);
 
         // use the default database that is always available
@@ -605,7 +605,7 @@ bool DbConfigPostgresql::startInternalServer()
     // Make sure pg_ctl has returned
     pgCtl.waitForFinished();
 
-    QSqlDatabase::removeDatabase(s_initConnection);
+    QSqlDatabase::removeDatabase(s_initConnectionPsql);
     return success;
 }
 

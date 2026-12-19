@@ -6,6 +6,14 @@ target_sources(
         session.cpp
         session.h
 )
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        asapcat
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
 set_target_properties(
     asapcat
     PROPERTIES
