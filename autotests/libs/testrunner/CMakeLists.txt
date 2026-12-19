@@ -23,6 +23,15 @@ if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
     )
 endif()
 
+# A command line tool: install it to bin/ rather than as an app bundle, so
+# find_program() in add_akonadi_isolated_test() finds it on macOS too
+set_target_properties(
+    akonaditest
+    PROPERTIES
+        MACOSX_BUNDLE
+            FALSE
+)
+
 target_link_libraries(
     akonaditest
     KPim6::AkonadiPrivate
