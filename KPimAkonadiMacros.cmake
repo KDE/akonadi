@@ -74,10 +74,8 @@ function(add_akonadi_isolated_test)
 
         # based on kde4_add_unit_test
         if(NOT CONFIG_COMMAND)
+            # For a MACOSX_BUNDLE target this is already the executable inside the bundle
             set(_executable $<TARGET_FILE:${_name}>)
-            if(APPLE)
-                set(_executable ${_executable}.app/Contents/MacOS/${_name})
-            endif()
         endif()
 
         function(_defineTest name backend)

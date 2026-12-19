@@ -15,6 +15,15 @@ ecm_qt_declare_logging_category(akonaditest_SRCS HEADER akonaditest_debug.h IDEN
 
 add_executable(akonaditest ${akonaditest_SRCS})
 
+# A command line tool: install it to bin/ rather than as an app bundle, so
+# find_program() in add_akonadi_isolated_test() finds it on macOS too
+set_target_properties(
+    akonaditest
+    PROPERTIES
+        MACOSX_BUNDLE
+            FALSE
+)
+
 target_link_libraries(
     akonaditest
     KPim6::AkonadiPrivate
