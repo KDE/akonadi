@@ -26,6 +26,7 @@ void ShellScript::writeEnvironmentVariables()
 #else
         const auto tmpl = QStringLiteral(
             "_old_%1=$%1\n"
+            "_old_%1_set=${%1+x}\n"
             "%1=\"%2\"\n"
             "export %1\n");
 #endif
@@ -56,9 +57,9 @@ void ShellScript::writeShutdownFunction()
         "  qdbus %1 %2 %3\n"
         "%4"
         "}\n\n");
+    // Unset what was unset before: an empty value is not the same, e.g. for CFFIXED_USER_HOME
     const auto restoreTmpl = QStringLiteral(
-        "  %1=$_old_%1\n"
-        "  export %1\n");
+        "  if [ -n \"$_old_%1_set\" ]; then %1=$_old_%1; export %1; else unset %1; fi\n");
 #endif
     QString restore;
     for (const auto &envvar : std::as_const(mEnvVars)) {
