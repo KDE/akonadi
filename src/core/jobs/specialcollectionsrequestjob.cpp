@@ -14,6 +14,7 @@
 #include "collectioncreatejob.h"
 
 #include "akonadicore_debug.h"
+#include <KLocalizedString>
 
 using namespace Akonadi;
 
@@ -173,14 +174,17 @@ void SpecialCollectionsRequestJobPrivate::resourceScanResult(KJob *job)
     }
 
     if (qobject_cast<DefaultResourceJob *>(job)) {
-        // This is the default resource.
+        // DefaultResourceJob may have replaced a stale resource ID in the settings.
+        // Check the saved ID before creating folders on the selected resource.
+        mSpecialCollections->d->mDefaultResourceId.clear();
         if (resourceId != mSpecialCollections->d->defaultResourceId()) {
             qCWarning(AKONADICORE_LOG) << "Resource id's don't match: " << resourceId << mSpecialCollections->d->defaultResourceId();
-            // winterz:20260825:whenever I hit this assert I'm getting an extra local folders resource created
-            // Q_ASSERT(false);
+            releaseLock();
+            q->setError(Job::Unknown);
+            q->setErrorText(i18n("Failed to fetch the resource collection."));
+            q->emitResult();
             return;
         }
-        // mToForget.append( mSpecialCollections->defaultResourceId() );
         createRequestedFolders(resjob, mDefaultFolders);
     } else {
         // This is not the default resource.
