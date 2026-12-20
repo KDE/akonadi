@@ -28,6 +28,12 @@ using namespace Akonadi;
 class Akonadi::ManageAccountWidgetPrivate
 {
 public:
+    [[nodiscard]] bool canRemove(const AgentInstance &instance) const
+    {
+        const auto selection = ui.mAccountList->view()->selectionModel();
+        return instance.isValid() && instance.identifier() != mSpecialCollectionIdentifier && selection->isSelected(selection->currentIndex());
+    }
+
     QString mSpecialCollectionIdentifier;
 
     QStringList mMimeTypeFilter;
@@ -49,7 +55,10 @@ ManageAccountWidget::ManageAccountWidget(QWidget *parent)
     connect(d->ui.mRemoveAccountButton, &QPushButton::clicked, this, &ManageAccountWidget::slotRemoveSelectedAccount);
     connect(d->ui.mRestartAccountButton, &QPushButton::clicked, this, &ManageAccountWidget::slotRestartSelectedAccount);
 
-    connect(d->ui.mAccountList, &Akonadi::AgentInstanceWidget::clicked, this, &ManageAccountWidget::slotAccountSelected);
+    connect(d->ui.mAccountList, &Akonadi::AgentInstanceWidget::currentChanged, this, &ManageAccountWidget::slotAccountSelected);
+    connect(view()->selectionModel(), &QItemSelectionModel::selectionChanged, this, [this]() {
+        slotAccountSelected(d->ui.mAccountList->currentAgentInstance());
+    });
     connect(d->ui.mAccountList, &Akonadi::AgentInstanceWidget::doubleClicked, this, &ManageAccountWidget::slotModifySelectedAccount);
 
     d->ui.mAccountList->view()->setSelectionMode(QAbstractItemView::SingleSelection);
@@ -128,6 +137,7 @@ QAbstractItemView *ManageAccountWidget::view() const
 void ManageAccountWidget::setSpecialCollectionIdentifier(const QString &identifier)
 {
     d->mSpecialCollectionIdentifier = identifier;
+    slotAccountSelected(d->ui.mAccountList->currentAgentInstance());
 }
 
 void ManageAccountWidget::slotAddAccount()
@@ -232,27 +242,31 @@ void ManageAccountWidget::slotRemoveSelectedAccount()
 {
     const Akonadi::AgentInstance instance = d->ui.mAccountList->currentAgentInstance();
 
+    if (!d->canRemove(instance)) {
+        return;
+    }
+
     const int rc = KMessageBox::questionTwoActions(this,
                                                    i18n("Do you want to remove account '%1'?", instance.name()),
                                                    i18nc("@title:window", "Remove account?"),
                                                    KStandardGuiItem::remove(),
                                                    KStandardGuiItem::cancel());
-    if (rc == KMessageBox::ButtonCode::SecondaryAction) {
+    if (rc != KMessageBox::ButtonCode::PrimaryAction) {
         return;
     }
 
-    if (instance.isValid()) {
-        Akonadi::AgentManager::self()->removeInstance(instance);
+    // The selection or protected account may have changed while the dialog was open.
+    const auto current = d->ui.mAccountList->currentAgentInstance();
+    if (d->canRemove(current) && current.identifier() == instance.identifier()) {
+        Akonadi::AgentManager::self()->removeInstance(current);
     }
-
-    slotAccountSelected(d->ui.mAccountList->currentAgentInstance());
 }
 
 void ManageAccountWidget::slotAccountSelected(const Akonadi::AgentInstance &current)
 {
     if (current.isValid()) {
         d->ui.mModifyAccountButton->setEnabled(!current.type().capabilities().contains(QLatin1StringView("NoConfig")));
-        d->ui.mRemoveAccountButton->setEnabled(d->mSpecialCollectionIdentifier != current.identifier());
+        d->ui.mRemoveAccountButton->setEnabled(d->canRemove(current));
         // Restarting an agent is not possible if it's in Running status... (see AgentProcessInstance::restartWhenIdle)
         d->ui.mRestartAccountButton->setEnabled((current.status() != 1));
     } else {
