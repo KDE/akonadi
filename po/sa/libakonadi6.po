@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:01+0000\n"
+"POT-Creation-Date: 2026-12-20 01:03+0000\n"
 "PO-Revision-Date: 2024-12-25 19:45+0530\n"
 "Last-Translator: kali <shreekantkalwar@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -475,13 +475,13 @@ msgctxt "@item this is the default calendar"
 msgid "%1 (Default)"
 msgstr ""
 
-#: core/models/entitytreemodel.cpp:206
+#: core/models/entitytreemodel.cpp:204
 #, kde-format
 msgctxt "@info:status"
 msgid "Loading..."
 msgstr "लोडिंग..."
 
-#: core/models/entitytreemodel.cpp:497
+#: core/models/entitytreemodel.cpp:495
 #, kde-format
 msgid ""
 "The target collection '%1' contains already\n"
@@ -490,7 +490,7 @@ msgstr ""
 "लक्ष्यसङ्ग्रहे '%1' पूर्वमेव अस्ति\n"
 "'%2' इति नाम्ना संग्रहः ।"
 
-#: core/models/entitytreemodel.cpp:671
+#: core/models/entitytreemodel.cpp:669
 #, kde-format
 msgctxt "@title:column Name of a thing"
 msgid "Name"
@@ -580,27 +580,27 @@ msgstr "आकृति"
 msgid "Tag"
 msgstr "सूचकपत्त्र"
 
-#: core/partfetcher.cpp:49
+#: core/partfetcher.cpp:47
 #, kde-format
 msgid "Unable to fetch item for index"
 msgstr "अनुक्रमणिकायाः कृते द्रव्यं आनेतुं असमर्थः"
 
-#: core/partfetcher.cpp:64
+#: core/partfetcher.cpp:62
 #, kde-format
 msgid "Index is no longer available"
 msgstr "अनुक्रमणिका अधुना उपलब्धा नास्ति"
 
-#: core/partfetcher.cpp:114
+#: core/partfetcher.cpp:112
 #, kde-format
 msgid "Payload part '%1' is not available for this index"
 msgstr "अस्य अनुक्रमणिकायाः कृते पेलोड् भागः '%1' उपलब्धः नास्ति"
 
-#: core/partfetcher.cpp:123
+#: core/partfetcher.cpp:121
 #, kde-format
 msgid "No session available for this index"
 msgstr "अस्य अनुक्रमणिकायाः कृते कोऽपि सत्रः उपलब्धः नास्ति"
 
-#: core/partfetcher.cpp:132
+#: core/partfetcher.cpp:130
 #, kde-format
 msgid "No item available for this index"
 msgstr "अस्य अनुक्रमणिकायाः कृते कोऽपि द्रव्यः उपलब्धः नास्ति"

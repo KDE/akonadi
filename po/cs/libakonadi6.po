@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:01+0000\n"
+"POT-Creation-Date: 2026-12-20 01:03+0000\n"
 "PO-Revision-Date: 2026-12-06 23:35+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
@@ -468,13 +468,13 @@ msgctxt "@item this is the default calendar"
 msgid "%1 (Default)"
 msgstr "%1 (Výchozí)"
 
-#: core/models/entitytreemodel.cpp:206
+#: core/models/entitytreemodel.cpp:204
 #, kde-format
 msgctxt "@info:status"
 msgid "Loading..."
 msgstr "Načítání..."
 
-#: core/models/entitytreemodel.cpp:497
+#: core/models/entitytreemodel.cpp:495
 #, kde-format
 msgid ""
 "The target collection '%1' contains already\n"
@@ -483,7 +483,7 @@ msgstr ""
 "Cílová sbírka '%1' již obsahuje\n"
 "sbírku s názvem '%2'."
 
-#: core/models/entitytreemodel.cpp:671
+#: core/models/entitytreemodel.cpp:669
 #, kde-format
 msgctxt "@title:column Name of a thing"
 msgid "Name"
@@ -573,27 +573,27 @@ msgstr "Velikost"
 msgid "Tag"
 msgstr "Značka"
 
-#: core/partfetcher.cpp:49
+#: core/partfetcher.cpp:47
 #, kde-format
 msgid "Unable to fetch item for index"
 msgstr "Nelze stáhnout položku indexu"
 
-#: core/partfetcher.cpp:64
+#: core/partfetcher.cpp:62
 #, kde-format
 msgid "Index is no longer available"
 msgstr "Index již není dostupný"
 
-#: core/partfetcher.cpp:114
+#: core/partfetcher.cpp:112
 #, kde-format
 msgid "Payload part '%1' is not available for this index"
 msgstr "Část obsahu \"%1\" není pro tento index k dispozici"
 
-#: core/partfetcher.cpp:123
+#: core/partfetcher.cpp:121
 #, kde-format
 msgid "No session available for this index"
 msgstr "Pro index nejsou dostupná žádná sezení"
 
-#: core/partfetcher.cpp:132
+#: core/partfetcher.cpp:130
 #, kde-format
 msgid "No item available for this index"
 msgstr "Pro index nejsou dostupné žádné položky"

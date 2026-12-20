@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi6\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:01+0000\n"
+"POT-Creation-Date: 2026-12-20 01:03+0000\n"
 "PO-Revision-Date: 2026-12-04 00:27+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
@@ -482,13 +482,13 @@ msgctxt "@item this is the default calendar"
 msgid "%1 (Default)"
 msgstr "%1 (predeterminado)"
 
-#: core/models/entitytreemodel.cpp:206
+#: core/models/entitytreemodel.cpp:204
 #, kde-format
 msgctxt "@info:status"
 msgid "Loading..."
 msgstr "Cargando…"
 
-#: core/models/entitytreemodel.cpp:497
+#: core/models/entitytreemodel.cpp:495
 #, kde-format
 msgid ""
 "The target collection '%1' contains already\n"
@@ -497,7 +497,7 @@ msgstr ""
 "La colección de destino «%1» ya contiene\n"
 "una colección llamada «%2»."
 
-#: core/models/entitytreemodel.cpp:671
+#: core/models/entitytreemodel.cpp:669
 #, kde-format
 msgctxt "@title:column Name of a thing"
 msgid "Name"
@@ -587,28 +587,28 @@ msgstr "Tamaño"
 msgid "Tag"
 msgstr "Etiqueta"
 
-#: core/partfetcher.cpp:49
+#: core/partfetcher.cpp:47
 #, kde-format
 msgid "Unable to fetch item for index"
 msgstr "No es posible obtener el objeto a indexar"
 
-#: core/partfetcher.cpp:64
+#: core/partfetcher.cpp:62
 #, kde-format
 msgid "Index is no longer available"
 msgstr "El índice ya no está disponible"
 
-#: core/partfetcher.cpp:114
+#: core/partfetcher.cpp:112
 #, kde-format
 msgid "Payload part '%1' is not available for this index"
 msgstr ""
 "El componente de carga útil «%1» no se encuentra disponible para este índice"
 
-#: core/partfetcher.cpp:123
+#: core/partfetcher.cpp:121
 #, kde-format
 msgid "No session available for this index"
 msgstr "Sesión no disponible para este índice"
 
-#: core/partfetcher.cpp:132
+#: core/partfetcher.cpp:130
 #, kde-format
 msgid "No item available for this index"
 msgstr "Ningún elemento disponible para este índice"

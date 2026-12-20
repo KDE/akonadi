@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:01+0000\n"
+"POT-Creation-Date: 2026-12-20 01:03+0000\n"
 "PO-Revision-Date: 2026-12-15 09:12+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
@@ -461,13 +461,13 @@ msgctxt "@item this is the default calendar"
 msgid "%1 (Default)"
 msgstr "%1 (ברירת מחדל)"
 
-#: core/models/entitytreemodel.cpp:206
+#: core/models/entitytreemodel.cpp:204
 #, kde-format
 msgctxt "@info:status"
 msgid "Loading..."
 msgstr "בטעינה…"
 
-#: core/models/entitytreemodel.cpp:497
+#: core/models/entitytreemodel.cpp:495
 #, kde-format
 msgid ""
 "The target collection '%1' contains already\n"
@@ -476,7 +476,7 @@ msgstr ""
 "אוסף היעד ‚%1’ כבר מכיל\n"
 "אוסף בשם ‚%2’."
 
-#: core/models/entitytreemodel.cpp:671
+#: core/models/entitytreemodel.cpp:669
 #, kde-format
 msgctxt "@title:column Name of a thing"
 msgid "Name"
@@ -566,27 +566,27 @@ msgstr "גודל"
 msgid "Tag"
 msgstr "תגית"
 
-#: core/partfetcher.cpp:49
+#: core/partfetcher.cpp:47
 #, kde-format
 msgid "Unable to fetch item for index"
 msgstr "לא ניתן למשוך פריט למפתח"
 
-#: core/partfetcher.cpp:64
+#: core/partfetcher.cpp:62
 #, kde-format
 msgid "Index is no longer available"
 msgstr "המפתח לא זמין עוד"
 
-#: core/partfetcher.cpp:114
+#: core/partfetcher.cpp:112
 #, kde-format
 msgid "Payload part '%1' is not available for this index"
 msgstr "החלק ‚%1’ במטען אינו זמין למפתח הזה"
 
-#: core/partfetcher.cpp:123
+#: core/partfetcher.cpp:121
 #, kde-format
 msgid "No session available for this index"
 msgstr "אין הפעלה זמינה למפתח הזה"
 
-#: core/partfetcher.cpp:132
+#: core/partfetcher.cpp:130
 #, kde-format
 msgid "No item available for this index"
 msgstr "אין פריטים זמינים למפתח הזה"
