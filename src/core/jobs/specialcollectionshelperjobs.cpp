@@ -482,6 +482,11 @@ void DefaultResourceJobPrivate::collectionFetchResult(KJob *job, Recovery recove
     }
 
     if (mPendingModifyJobs == 0) {
+        // A new resource also needs its ID saved when no collectionModifyResult will run.
+        if (!mResourceWasPreexisting) {
+            mSettings->save();
+        }
+
         // Scan the resource.
         q->ResourceScanJob::doStart();
     }
