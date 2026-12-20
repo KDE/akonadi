@@ -185,6 +185,23 @@ target_sources(
         resourcewidgetbase.h
 )
 
+if(APPLE AND NOT IOS)
+    target_sources(
+        KPim6AkonadiAgentWidgetBase
+        PRIVATE
+            macosagentapplication.mm
+            macosagentapplication_p.h
+    )
+    # Objective-C++ must not be merged into a C++ unity source
+    set_source_files_properties(
+        macosagentapplication.mm
+        PROPERTIES
+            SKIP_UNITY_BUILD_INCLUSION
+                ON
+    )
+    target_link_libraries(KPim6AkonadiAgentWidgetBase PRIVATE "-framework AppKit")
+endif()
+
 if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
     set_target_properties(
         KPim6AkonadiAgentWidgetBase
