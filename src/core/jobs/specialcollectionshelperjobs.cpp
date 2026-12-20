@@ -210,12 +210,17 @@ void ResourceScanJob::doStart()
 class Akonadi::DefaultResourceJobPrivate
 {
 public:
+    enum class Recovery {
+        Allow,
+        Skip,
+    };
+
     DefaultResourceJobPrivate(KCoreConfigSkeleton *settings, DefaultResourceJob *qq);
 
     void tryFetchResource();
     void resourceCreateResult(KJob *job); // slot
     void resourceSyncResult(KJob *job); // slot
-    void collectionFetchResult(KJob *job); // slot
+    void collectionFetchResult(KJob *job, Recovery recovery); // slot
     void collectionModifyResult(KJob *job); // slot
 
     DefaultResourceJob *const q;
@@ -257,7 +262,7 @@ void DefaultResourceJobPrivate::tryFetchResource()
         fetchJob->fetchScope().setResource(resourceId);
         fetchJob->fetchScope().setIncludeStatistics(true);
         q->connect(fetchJob, &CollectionFetchJob::result, q, [this](KJob *job) {
-            collectionFetchResult(job);
+            collectionFetchResult(job, Recovery::Allow);
         });
     } else {
         // Try harder: maybe the default resource has been removed and another one added
@@ -309,6 +314,7 @@ void DefaultResourceJobPrivate::resourceCreateResult(KJob *job)
         auto createJob = qobject_cast<AgentInstanceCreateJob *>(job);
         Q_ASSERT(createJob);
         agent = createJob->instance();
+        q->setResourceId(agent.identifier());
         setDefaultResourceId(mSettings, agent.identifier());
         qCDebug(AKONADICORE_LOG) << "Created maildir resource with id" << defaultResourceId(mSettings);
     }
@@ -373,20 +379,22 @@ void DefaultResourceJobPrivate::resourceSyncResult(KJob *job)
 {
     if (job->error()) {
         qCWarning(AKONADICORE_LOG) << job->errorText();
-        // fail( i18n( "ResourceSynchronizationJob failed (%1).", job->errorString() ) );
+        q->setError(job->error());
+        q->setErrorText(job->errorText());
+        q->emitResult();
         return;
     }
 
     // Fetch the collections of the resource.
     qCDebug(AKONADICORE_LOG) << "Fetching maildir collections.";
     auto fetchJob = new CollectionFetchJob(Collection::root(), CollectionFetchJob::Recursive, q);
-    fetchJob->fetchScope().setResource(defaultResourceId(mSettings));
+    fetchJob->fetchScope().setResource(q->resourceId());
     QObject::connect(fetchJob, &CollectionFetchJob::result, q, [this](KJob *job) {
-        collectionFetchResult(job);
+        collectionFetchResult(job, Recovery::Skip);
     });
 }
 
-void DefaultResourceJobPrivate::collectionFetchResult(KJob *job)
+void DefaultResourceJobPrivate::collectionFetchResult(KJob *job, Recovery recovery)
 {
     if (job->error()) {
         qCWarning(AKONADICORE_LOG) << job->errorText();
@@ -412,6 +420,21 @@ void DefaultResourceJobPrivate::collectionFetchResult(KJob *job)
     }
 
     if (!resourceCollection.isValid()) {
+        // The agent can outlive its root collection. Ask that same agent to
+        // rebuild the tree once, without fetching items or creating a new store.
+        if (recovery == Recovery::Allow) {
+            const auto resource = AgentManager::self()->instance(q->resourceId());
+            if (resource.isValid() && resource.isOnline()) {
+                auto syncJob = new ResourceSynchronizationJob(resource, q);
+                syncJob->setCollectionTreeOnly(true);
+                QObject::connect(syncJob, &ResourceSynchronizationJob::result, q, [this](KJob *job) {
+                    resourceSyncResult(job);
+                });
+                syncJob->start();
+                return;
+            }
+        }
+
         q->setError(Job::Unknown);
         q->setErrorText(i18n("Failed to fetch the resource collection."));
         q->emitResult();
@@ -460,7 +483,6 @@ void DefaultResourceJobPrivate::collectionFetchResult(KJob *job)
 
     if (mPendingModifyJobs == 0) {
         // Scan the resource.
-        q->setResourceId(defaultResourceId(mSettings));
         q->ResourceScanJob::doStart();
     }
 }
@@ -482,7 +504,6 @@ void DefaultResourceJobPrivate::collectionModifyResult(KJob *job)
         mSettings->save();
 
         // Scan the resource.
-        q->setResourceId(defaultResourceId(mSettings));
         q->ResourceScanJob::doStart();
     }
 }
