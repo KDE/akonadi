@@ -22,7 +22,7 @@ repos:
   rev: v23.1.5
   hooks:
   - id: clang-format
-    exclude: ^(templates/akonadiresource/src/|templates/akonadiserializer/src/)
+    exclude: ^(templates/akonadiresource/src/|templates/akonadiserializer/src/)|\.mm$
     # force using this project's configuration rather than the one provided by CI
     args: ["--style=file:.clang-format-pre-commit"]
 - repo: https://github.com/astral-sh/ruff-pre-commit
