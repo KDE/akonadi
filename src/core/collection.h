@@ -350,6 +350,14 @@ public:
     [[nodiscard]] Rights rights() const;
 
     /*!
+     * Returns \c true if the collection has no write rights.
+     * For a specific operation, check the corresponding flag in \l rights() instead.
+     *
+     * \since 6.10
+     */
+    [[nodiscard]] bool isReadOnly() const;
+
+    /*!
      * Sets the \a rights the user has on the collection.
      */
     void setRights(Rights rights);

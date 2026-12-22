@@ -26,6 +26,13 @@ namespace CollectionUtils
     return (collection.parentCollection() == Collection::root() && collection.isVirtual());
 }
 
+/*!
+ * Returns \c true if the collection does not allow creating items.
+ *
+ * The collection may still allow changing existing items or creating
+ * subcollections. Use \l Collection::isReadOnly() to check whether
+ * the collection has no write rights at all.
+ */
 [[nodiscard]] inline bool isReadOnly(const Collection &collection)
 {
     return !(collection.rights() & Collection::CanCreateItem);

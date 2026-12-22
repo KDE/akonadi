@@ -235,6 +235,12 @@ Collection::Rights Collection::rights() const
     }
 }
 
+bool Collection::isReadOnly() const
+{
+    // ReadOnly is zero, so rights() & ReadOnly would always return zero.
+    return rights() == ReadOnly;
+}
+
 void Collection::setRights(Rights rights)
 {
     attribute<CollectionRightsAttribute>(AddIfMissing)->setRights(rights);

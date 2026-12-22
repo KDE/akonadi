@@ -42,6 +42,31 @@ private Q_SLOTS:
         QCOMPARE(CollectionUtils::hasValidHierarchicalRID(collection), isHRID);
     }
 
+    void testIsReadOnly()
+    {
+        Collection collection(1);
+        QVERIFY(!collection.isReadOnly());
+        QVERIFY(Collection::root().isReadOnly());
+
+        collection.setRights(Collection::ReadOnly);
+        QVERIFY(collection.isReadOnly());
+
+        collection.setRights(Collection::CanChangeItem);
+        QVERIFY(!collection.isReadOnly());
+        QVERIFY(CollectionUtils::isReadOnly(collection));
+
+        collection.setRights(Collection::CanCreateItem);
+        QVERIFY(!collection.isReadOnly());
+        QVERIFY(!CollectionUtils::isReadOnly(collection));
+
+        collection.setRights(Collection::CanCreateCollection);
+        QVERIFY(!collection.isReadOnly());
+        collection.setRights(Collection::CanLinkItem);
+        QVERIFY(!collection.isReadOnly());
+        collection.setRights(Collection::AllRights);
+        QVERIFY(!collection.isReadOnly());
+    }
+
     void testPersistentParentCollection()
     {
         Collection col1(1);
