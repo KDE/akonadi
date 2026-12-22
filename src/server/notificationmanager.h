@@ -39,6 +39,7 @@ public:
     ~NotificationManager() override;
 
     void forgetSubscriber(NotificationSubscriber *subscriber);
+    void waitForNotifyThreads();
 
     AggregatedCollectionFetchScope *collectionFetchScope() const
     {

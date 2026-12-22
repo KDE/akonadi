@@ -13,6 +13,7 @@
 
 #include <QObject>
 #include <QTest>
+#include <QThreadPool>
 
 using namespace Akonadi;
 using namespace Akonadi::Server;
@@ -29,6 +30,23 @@ public:
     using NotificationSubscriber::disconnectSubscriber;
     using NotificationSubscriber::modifySubscription;
     using NotificationSubscriber::registerSubscriber;
+};
+
+class AcceptingNotificationSubscriber : public NotificationSubscriber
+{
+public:
+    explicit AcceptingNotificationSubscriber(NotificationManager *manager)
+        : NotificationSubscriber(manager)
+    {
+        mAllMonitored = true;
+    }
+
+    using NotificationSubscriber::disconnectSubscriber;
+    using NotificationSubscriber::registerSubscriber;
+
+    void writeNotification(const Protocol::ChangeNotificationPtr & /*notification*/) override
+    {
+    }
 };
 
 class NotificationManagerTest : public QObject
@@ -139,6 +157,48 @@ private Q_SLOTS:
         QVERIFY(!manager.itemFetchScope()->fetchGID());
         QVERIFY(!manager.itemFetchScope()->fetchTags());
         QVERIFY(!manager.itemFetchScope()->fetchVirtualReferences());
+    }
+
+    // The notify threads must not use a subscriber that is being deleted
+    void testDisconnectDuringDispatch()
+    {
+        NotificationManager manager(AkThread::NoThread);
+        QMetaObject::invokeMethod(&manager, &NotificationManager::init, Qt::DirectConnection);
+
+        Protocol::ChangeNotificationList notifications;
+        for (int i = 0; i < 100; ++i) {
+            Protocol::FetchItemsResponse item;
+            item.setId(i + 1);
+            auto msg = Protocol::ItemChangeNotificationPtr::create();
+            msg->setOperation(Protocol::ItemChangeNotification::Add);
+            msg->setItems({item});
+            notifications << msg;
+        }
+        Protocol::CreateSubscriptionCommand createCmd;
+        createCmd.setSubscriberName("subscriber");
+        createCmd.setSession("session");
+
+        for (int round = 0; round < 500; ++round) {
+            QList<AcceptingNotificationSubscriber *> subscribers;
+            for (int i = 0; i < 5; ++i) {
+                auto subscriber = new AcceptingNotificationSubscriber(&manager);
+                subscriber->registerSubscriber(createCmd);
+                manager.mSubscribers.push_back(subscriber);
+                subscribers << subscriber;
+            }
+            manager.slotNotify(notifications);
+            manager.emitPendingNotifications();
+
+            for (auto subscriber : std::as_const(subscribers)) {
+                subscriber->disconnectSubscriber();
+            }
+            QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+            manager.mNotifyThreadPool->waitForDone();
+
+            // Drop the notifications about the subscribers themselves
+            manager.emitPendingNotifications();
+            QVERIFY(manager.mSubscribers.isEmpty());
+        }
     }
 };
 
