@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 04:01+0000\n"
+"POT-Creation-Date: 2026-12-22 03:01+0000\n"
 "PO-Revision-Date: 2026-10-28 09:00+0100\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
@@ -410,23 +410,24 @@ msgstr "Impossible de recevoir la collection racine de la ressource %1."
 msgid "No resource ID given."
 msgstr "Aucune identifiant de ressource fourni."
 
-#: core/jobs/specialcollectionshelperjobs.cpp:327
+#: core/jobs/specialcollectionshelperjobs.cpp:333
 #, kde-format
 msgid "Invalid resource identifier '%1'"
 msgstr "Identifiant de ressource « %1 » non valable"
 
-#: core/jobs/specialcollectionshelperjobs.cpp:343
-#: core/jobs/specialcollectionshelperjobs.cpp:351
+#: core/jobs/specialcollectionshelperjobs.cpp:349
+#: core/jobs/specialcollectionshelperjobs.cpp:357
 #, kde-format
 msgid "Failed to configure default resource via D-Bus."
 msgstr "Échec de la configuration de la ressource par défaut via D-Bus."
 
-#: core/jobs/specialcollectionshelperjobs.cpp:416
+#: core/jobs/specialcollectionshelperjobs.cpp:439
+#: core/jobs/specialcollectionsrequestjob.cpp:184
 #, kde-format
 msgid "Failed to fetch the resource collection."
 msgstr "Échec de la réception pour la collection de la ressource."
 
-#: core/jobs/specialcollectionshelperjobs.cpp:600
+#: core/jobs/specialcollectionshelperjobs.cpp:626
 #, kde-format
 msgid "Timeout trying to get lock."
 msgstr "Le temps maximum d'attente d'obtention d'un verrou est dépassé."
@@ -1339,12 +1340,12 @@ msgstr ""
 msgid "Details..."
 msgstr "Détails..."
 
-#: widgets/manageaccountwidget.cpp:236
+#: widgets/manageaccountwidget.cpp:250
 #, kde-format
 msgid "Do you want to remove account '%1'?"
 msgstr "Voulez-vous supprimer le compte « %1 » ?"
 
-#: widgets/manageaccountwidget.cpp:237
+#: widgets/manageaccountwidget.cpp:251
 #, kde-format
 msgctxt "@title:window"
 msgid "Remove account?"

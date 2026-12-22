@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 04:01+0000\n"
+"POT-Creation-Date: 2026-12-22 03:01+0000\n"
 "PO-Revision-Date: 2026-08-07 13:32+0300\n"
 "Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
@@ -398,23 +398,24 @@ msgstr "Neizdevās ielādēt resursa „%1“ saknes kolekciju."
 msgid "No resource ID given."
 msgstr "Nav dots resursa ID."
 
-#: core/jobs/specialcollectionshelperjobs.cpp:327
+#: core/jobs/specialcollectionshelperjobs.cpp:333
 #, kde-format
 msgid "Invalid resource identifier '%1'"
 msgstr "Nederīgs resursa identifikators „%1“"
 
-#: core/jobs/specialcollectionshelperjobs.cpp:343
-#: core/jobs/specialcollectionshelperjobs.cpp:351
+#: core/jobs/specialcollectionshelperjobs.cpp:349
+#: core/jobs/specialcollectionshelperjobs.cpp:357
 #, kde-format
 msgid "Failed to configure default resource via D-Bus."
 msgstr "Neizdevās konfigurēt noklusēto resursu caur „D-Bus“."
 
-#: core/jobs/specialcollectionshelperjobs.cpp:416
+#: core/jobs/specialcollectionshelperjobs.cpp:439
+#: core/jobs/specialcollectionsrequestjob.cpp:184
 #, kde-format
 msgid "Failed to fetch the resource collection."
 msgstr "Neizdevās ielādēt resursu kolekciju."
 
-#: core/jobs/specialcollectionshelperjobs.cpp:600
+#: core/jobs/specialcollectionshelperjobs.cpp:626
 #, kde-format
 msgid "Timeout trying to get lock."
 msgstr "Noildze, mēģinot iegūt slēgu."
@@ -1303,12 +1304,12 @@ msgstr ""
 msgid "Details..."
 msgstr "Informācija..."
 
-#: widgets/manageaccountwidget.cpp:236
+#: widgets/manageaccountwidget.cpp:250
 #, kde-format
 msgid "Do you want to remove account '%1'?"
 msgstr "Vai vēlaties noņemt šo kontu — „%1“?"
 
-#: widgets/manageaccountwidget.cpp:237
+#: widgets/manageaccountwidget.cpp:251
 #, kde-format
 msgctxt "@title:window"
 msgid "Remove account?"

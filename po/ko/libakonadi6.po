@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 04:01+0000\n"
+"POT-Creation-Date: 2026-12-22 03:01+0000\n"
 "PO-Revision-Date: 2026-11-21 23:26+0100\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -392,23 +392,24 @@ msgstr "리소스 %1의 루트 모음집을 가져올 수 없습니다."
 msgid "No resource ID given."
 msgstr "리소스 ID가 주어지지 않았습니다."
 
-#: core/jobs/specialcollectionshelperjobs.cpp:327
+#: core/jobs/specialcollectionshelperjobs.cpp:333
 #, kde-format
 msgid "Invalid resource identifier '%1'"
 msgstr "잘못된 리소스 식별자 '%1'"
 
-#: core/jobs/specialcollectionshelperjobs.cpp:343
-#: core/jobs/specialcollectionshelperjobs.cpp:351
+#: core/jobs/specialcollectionshelperjobs.cpp:349
+#: core/jobs/specialcollectionshelperjobs.cpp:357
 #, kde-format
 msgid "Failed to configure default resource via D-Bus."
 msgstr "DBus를 통하여 기본 리소스를 설정할 수 없습니다."
 
-#: core/jobs/specialcollectionshelperjobs.cpp:416
+#: core/jobs/specialcollectionshelperjobs.cpp:439
+#: core/jobs/specialcollectionsrequestjob.cpp:184
 #, kde-format
 msgid "Failed to fetch the resource collection."
 msgstr "리소스 모음집을 가져올 수 없습니다."
 
-#: core/jobs/specialcollectionshelperjobs.cpp:600
+#: core/jobs/specialcollectionshelperjobs.cpp:626
 #, kde-format
 msgid "Timeout trying to get lock."
 msgstr "잠금을 시도하는 중 시간이 초과되었습니다."
@@ -1286,12 +1287,12 @@ msgstr ""
 msgid "Details..."
 msgstr "자세히..."
 
-#: widgets/manageaccountwidget.cpp:236
+#: widgets/manageaccountwidget.cpp:250
 #, kde-format
 msgid "Do you want to remove account '%1'?"
 msgstr "'%1' 계정을 삭제하시겠습니까?"
 
-#: widgets/manageaccountwidget.cpp:237
+#: widgets/manageaccountwidget.cpp:251
 #, kde-format
 msgctxt "@title:window"
 msgid "Remove account?"
