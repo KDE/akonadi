@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-20 01:03+0000\n"
+"POT-Creation-Date: 2026-12-22 01:02+0000\n"
 "PO-Revision-Date: 2026-12-03 16:19+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
@@ -404,23 +404,24 @@ msgstr "Kan de hoofdverzameling van hulpbron %1 niet ophalen."
 msgid "No resource ID given."
 msgstr "Geen hulpbron-ID gegeven."
 
-#: core/jobs/specialcollectionshelperjobs.cpp:327
+#: core/jobs/specialcollectionshelperjobs.cpp:333
 #, kde-format
 msgid "Invalid resource identifier '%1'"
 msgstr "Hulpbronidentificatie '%1' ongeldig"
 
-#: core/jobs/specialcollectionshelperjobs.cpp:343
-#: core/jobs/specialcollectionshelperjobs.cpp:351
+#: core/jobs/specialcollectionshelperjobs.cpp:349
+#: core/jobs/specialcollectionshelperjobs.cpp:357
 #, kde-format
 msgid "Failed to configure default resource via D-Bus."
 msgstr "De standaard hulpbron via DBus configureren is mislukt."
 
-#: core/jobs/specialcollectionshelperjobs.cpp:416
+#: core/jobs/specialcollectionshelperjobs.cpp:439
+#: core/jobs/specialcollectionsrequestjob.cpp:185
 #, kde-format
 msgid "Failed to fetch the resource collection."
 msgstr "Het ophalen van de hulpbronverzameling is mislukt."
 
-#: core/jobs/specialcollectionshelperjobs.cpp:600
+#: core/jobs/specialcollectionshelperjobs.cpp:626
 #, kde-format
 msgid "Timeout trying to get lock."
 msgstr "Tijd verlopen bij een poging om een vergrendeling te verkrijgen."
@@ -1324,12 +1325,12 @@ msgstr ""
 msgid "Details..."
 msgstr "Details..."
 
-#: widgets/manageaccountwidget.cpp:236
+#: widgets/manageaccountwidget.cpp:250
 #, kde-format
 msgid "Do you want to remove account '%1'?"
 msgstr "Wilt u het account '%1' verwijderen?"
 
-#: widgets/manageaccountwidget.cpp:237
+#: widgets/manageaccountwidget.cpp:251
 #, kde-format
 msgctxt "@title:window"
 msgid "Remove account?"

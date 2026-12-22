@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-20 01:03+0000\n"
+"POT-Creation-Date: 2026-12-22 01:02+0000\n"
 "PO-Revision-Date: 2014-09-18 22:53+0200\n"
 "Last-Translator: Sönke Dibbern <s_dibbern@web.de>\n"
 "Language-Team: Low Saxon <kde-i18n-nds@kde.org>\n"
@@ -400,23 +400,24 @@ msgstr "Wörtel-Sammeln vun Ressource \"%1\" lett sik nich halen."
 msgid "No resource ID given."
 msgstr "Keen Ressource-ID angeven."
 
-#: core/jobs/specialcollectionshelperjobs.cpp:327
+#: core/jobs/specialcollectionshelperjobs.cpp:333
 #, kde-format
 msgid "Invalid resource identifier '%1'"
 msgstr "Leeg Ressourcekennen \"%1\""
 
-#: core/jobs/specialcollectionshelperjobs.cpp:343
-#: core/jobs/specialcollectionshelperjobs.cpp:351
+#: core/jobs/specialcollectionshelperjobs.cpp:349
+#: core/jobs/specialcollectionshelperjobs.cpp:357
 #, kde-format
 msgid "Failed to configure default resource via D-Bus."
 msgstr "Standard-Ressource lett sik nich över D-Bus instellen."
 
-#: core/jobs/specialcollectionshelperjobs.cpp:416
+#: core/jobs/specialcollectionshelperjobs.cpp:439
+#: core/jobs/specialcollectionsrequestjob.cpp:185
 #, kde-format
 msgid "Failed to fetch the resource collection."
 msgstr "De Ressource-Sammeln lett sik nich halen."
 
-#: core/jobs/specialcollectionshelperjobs.cpp:600
+#: core/jobs/specialcollectionshelperjobs.cpp:626
 #, kde-format
 msgid "Timeout trying to get lock."
 msgstr "Tiet bi't Halen vun Slott aflopen."
@@ -1347,12 +1348,12 @@ msgstr ""
 msgid "Details..."
 msgstr "Enkelheiten..."
 
-#: widgets/manageaccountwidget.cpp:236
+#: widgets/manageaccountwidget.cpp:250
 #, kde-format
 msgid "Do you want to remove account '%1'?"
 msgstr ""
 
-#: widgets/manageaccountwidget.cpp:237
+#: widgets/manageaccountwidget.cpp:251
 #, kde-format
 msgctxt "@title:window"
 msgid "Remove account?"
