@@ -19,6 +19,9 @@ public:
     explicit FakeItemRetrievalManager();
 
     void requestItemDelivery(ItemRetrievalRequest request) override;
+
+Q_SIGNALS:
+    void deliveryRequested();
 };
 
 } // namespace Server

@@ -34,7 +34,7 @@ public:
     bool parseStream() override;
 
 private:
-    void itemsRetrieved(const QList<qint64> &ids);
+    bool moveItems(const QList<qint64> &ids, const Collection &expectedSource = {});
 
     Collection mDestination;
 };

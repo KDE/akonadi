@@ -125,6 +125,15 @@ void FakeClient::readServerPart()
                 qDebug() << "Expected Command:" << Protocol::debugString(expectedCommand);
             }
 
+            if (actualCommand->isResponse()) {
+                const auto &actual = Protocol::cmdCast<Protocol::Response>(actualCommand);
+                const auto &expected = Protocol::cmdCast<Protocol::Response>(expectedCommand);
+                CLIENT_COMPARE(actual.errorCode(), expected.errorCode());
+                // Some scenarios omit variable details such as sizes and collection names.
+                if (actual.isError() && !actual.errorMessage().contains(expected.errorMessage())) {
+                    CLIENT_COMPARE(actual.errorMessage(), expected.errorMessage());
+                }
+            }
             CLIENT_COMPARE(*actualCommand, *expectedCommand);
         }
     }

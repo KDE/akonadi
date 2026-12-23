@@ -17,6 +17,8 @@
 #include "storage/selectquerybuilder.h"
 #include "storage/transaction.h"
 
+#include <QSet>
+
 using namespace Akonadi;
 using namespace Akonadi::Server;
 
@@ -25,24 +27,29 @@ ItemMoveHandler::ItemMoveHandler(AkonadiServer &akonadi)
 {
 }
 
-void ItemMoveHandler::itemsRetrieved(const QList<qint64> &ids)
+bool ItemMoveHandler::moveItems(const QList<qint64> &ids, const Collection &expectedSource)
 {
     DataStore *store = connection()->storageBackend();
     Transaction transaction(store, QStringLiteral("MOVE"));
 
     SelectQueryBuilder<PimItem> qb;
     qb.setForUpdate();
-    ItemQueryHelper::itemSetToQuery(ids, qb);
-    qb.addValueCondition(PimItem::collectionIdFullColumnName(), Query::NotEquals, mDestination.id());
+    ItemQueryHelper::itemSetToQuery(ids, qb, expectedSource);
+    if (!expectedSource.isValid()) {
+        qb.addValueCondition(PimItem::collectionIdFullColumnName(), Query::NotEquals, mDestination.id());
+    }
 
     if (!qb.exec()) {
-        failureResponse("Unable to execute query");
-        return;
+        return failureResponse("Unable to execute query");
     }
 
     const QList<PimItem> items = qb.result();
-    if (items.isEmpty()) {
-        return;
+    // SQL IN returns each item once even if the request repeats an ID.
+    if (expectedSource.isValid() && items.size() != ids.size() && items.size() != QSet<qint64>(ids.cbegin(), ids.cend()).size()) {
+        return failureResponse("Not all items are in the source collection");
+    }
+    if (items.isEmpty() || expectedSource.id() == mDestination.id()) {
+        return true;
     }
 
     const QDateTime mtime = QDateTime::currentDateTimeUtc();
@@ -53,14 +60,12 @@ void ItemMoveHandler::itemsRetrieved(const QList<qint64> &ids)
     toMoveIds.reserve(items.size());
     for (PimItem item : items) {
         if (!item.isValid()) {
-            failureResponse("Invalid item in result set!?");
-            return;
+            return failureResponse("Invalid item in result set!?");
         }
 
         const Collection source = item.collection();
         if (!source.isValid()) {
-            failureResponse("Item without collection found!?");
-            return;
+            return failureResponse("Item without collection found!?");
         }
         if (!sources.contains(source.id())) {
             sources.insert(source.id(), source);
@@ -77,8 +82,7 @@ void ItemMoveHandler::itemsRetrieved(const QList<qint64> &ids)
         }
 
         if (!item.update()) {
-            failureResponse("Unable to update item");
-            return;
+            return failureResponse("Unable to update item");
         }
 
         toMove.insert(source.id(), item);
@@ -86,8 +90,7 @@ void ItemMoveHandler::itemsRetrieved(const QList<qint64> &ids)
     }
 
     if (!transaction.commit()) {
-        failureResponse("Unable to commit transaction.");
-        return;
+        return failureResponse("Unable to commit transaction.");
     }
 
     // Emit notification for each source collection separately
@@ -118,9 +121,9 @@ void ItemMoveHandler::itemsRetrieved(const QList<qint64> &ids)
     qb2.setColumnValue(PimItem::remoteIdColumn(), QString());
     ItemQueryHelper::itemSetToQuery(toMoveIds, connection()->context(), qb2);
     if (!qb2.exec()) {
-        failureResponse("Unable to update RID");
-        return;
+        return failureResponse("Unable to update RID");
     }
+    return true;
 }
 
 bool ItemMoveHandler::parseStream()
@@ -136,7 +139,24 @@ bool ItemMoveHandler::parseStream()
     }
 
     CommandContext context = connection()->context();
-    context.setScopeContext(cmd.itemsContext());
+    if (!context.setScopeContext(cmd.itemsContext())) {
+        return failureResponse("Invalid source collection");
+    }
+
+    // ItemRetriever excludes the requesting resource to avoid fetching from itself.
+    // Moving within that resource needs no payload transfer.
+    const auto source = context.collection();
+    const auto resource = context.resource();
+    const bool scopedIds = cmd.items().scope() == Scope::Uid && cmd.itemsContext().hasContextId(Protocol::ScopeContext::Collection) && !context.tagId();
+    if (scopedIds && resource.isValid() && resource.id() == mDestination.resourceId() && connection()->sessionId() == resource.name().toUtf8()) {
+        if (!source.isValid() || cmd.items().isEmpty()) {
+            return failureResponse("Invalid source for resource move");
+        }
+        if (source.resourceId() == resource.id() && !source.isVirtual() && !resource.isVirtual()) {
+            return moveItems(cmd.items().uidSet(), source) && successResponse<Protocol::MoveItemsResponse>();
+        }
+    }
+
     if (cmd.items().scope() == Scope::Rid) {
         if (!context.collection().isValid()) {
             return failureResponse("RID move requires valid source collection");
@@ -149,12 +169,15 @@ bool ItemMoveHandler::parseStream()
     ItemRetriever retriever(akonadi().itemRetrievalManager(), connection(), context);
     retriever.setScope(cmd.items());
     retriever.setRetrieveFullPayload(true);
-    QObject::connect(&retriever, &ItemRetriever::itemsRetrieved, &retriever, [this](const QList<qint64> &ids) {
-        itemsRetrieved(ids);
+    bool success = true;
+    QObject::connect(&retriever, &ItemRetriever::itemsRetrieved, &retriever, [this, &success](const QList<qint64> &ids) {
+        if (success) {
+            success = moveItems(ids);
+        }
     });
     if (!retriever.exec()) {
         return failureResponse(retriever.lastError());
     }
 
-    return successResponse<Protocol::MoveItemsResponse>();
+    return success && successResponse<Protocol::MoveItemsResponse>();
 }

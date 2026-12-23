@@ -16,6 +16,7 @@ FakeItemRetrievalManager::FakeItemRetrievalManager()
 
 void FakeItemRetrievalManager::requestItemDelivery(ItemRetrievalRequest request)
 {
+    Q_EMIT deliveryRequested();
     QMetaObject::invokeMethod(
         this,
         [this, r = std::move(request)] {
