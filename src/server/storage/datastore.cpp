@@ -1320,9 +1320,10 @@ bool DataStore::doRollback()
     QSqlDriver *driver = m_database.driver();
     QElapsedTimer timer;
     timer.start();
-    driver->rollbackTransaction();
+    // QSqlDatabase::lastError() keeps the last failure, so only the driver's return value tells whether this call failed
+    const bool rolledBack = driver->rollbackTransaction();
     StorageDebugger::instance()->removeTransaction(reinterpret_cast<qint64>(this), false, timer.elapsed(), m_database.lastError().text());
-    if (m_database.lastError().isValid()) {
+    if (!rolledBack) {
         debugLastDbError(u"DataStore::rollbackTransaction");
         return false;
     }
@@ -1354,9 +1355,9 @@ bool DataStore::beginTransaction(const QString &name)
                 return false;
             }
         } else {
-            m_database.driver()->beginTransaction();
+            const bool begun = m_database.driver()->beginTransaction();
             StorageDebugger::instance()->addTransaction(reinterpret_cast<qint64>(this), name, timer.elapsed(), m_database.lastError().text());
-            if (m_database.lastError().isValid()) {
+            if (!begun) {
                 debugLastDbError(u"DataStore::beginTransaction");
                 return false;
             }
@@ -1418,9 +1419,9 @@ bool DataStore::commitTransaction()
         QSqlDriver *driver = m_database.driver();
         QElapsedTimer timer;
         timer.start();
-        driver->commitTransaction();
+        const bool committed = driver->commitTransaction();
         StorageDebugger::instance()->removeTransaction(reinterpret_cast<qint64>(this), true, timer.elapsed(), m_database.lastError().text());
-        if (m_database.lastError().isValid()) {
+        if (!committed) {
             debugLastDbError(u"DataStore::commitTransaction");
             rollbackTransaction();
             return false;
