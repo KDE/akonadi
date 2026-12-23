@@ -6,9 +6,12 @@
 
 #include "changerecorder.h"
 #include "agentmanager.h"
+#include "itemcreatejob.h"
 #include "itemdeletejob.h"
 #include "itemfetchscope.h"
 #include "itemmodifyjob.h"
+#include "resourceselectjob_p.h"
+#include "session.h"
 #include "testattribute.h"
 
 #include "qtest_akonadi.h"
@@ -102,6 +105,53 @@ private Q_SLOTS:
         }
         QVERIFY(rec);
         QVERIFY(rec->isEmpty());
+    }
+
+    void testRemoteIdStoredAfterChange_data()
+    {
+        QTest::addColumn<bool>("stored");
+
+        QTest::newRow("stored") << true;
+        QTest::newRow("neverStored") << false;
+    }
+
+    void testRemoteIdStoredAfterChange()
+    {
+        QFETCH(bool, stored);
+
+        Item item(QStringLiteral("application/octet-stream"));
+        item.setPayload(QByteArray("data"));
+        auto create = new ItemCreateJob(item, Collection(AkonadiTest::collectionIdFromPath(QStringLiteral("res1/foo"))));
+        AKVERIFYEXEC(create);
+        const auto id = create->item().id();
+
+        auto rec = createChangeRecorder();
+        QVERIFY(rec->isEmpty());
+        triggerChange(id);
+        QTRY_VERIFY(!rec->isEmpty());
+
+        // Without a recorder nothing marks the pending change for retrieval
+        rec.reset();
+        if (stored) {
+            Session resource("akonadi_knut_resource_0");
+            auto select = new ResourceSelectJob(QStringLiteral("akonadi_knut_resource_0"), &resource);
+            AKVERIFYEXEC(select);
+            Item update(id);
+            update.setRemoteId(QStringLiteral("stored"));
+            auto modify = new ItemModifyJob(update, &resource);
+            modify->setIgnorePayload(true);
+            AKVERIFYEXEC(modify);
+        }
+
+        rec = createChangeRecorder();
+        QVERIFY(!rec->isEmpty());
+        QSignalSpy changedSpy(rec.get(), &Monitor::itemChanged);
+        rec->replayNext();
+        QTRY_COMPARE(changedSpy.count(), 1);
+        const auto replayed = changedSpy.at(0).at(0).value<Item>();
+        QCOMPARE(replayed.id(), id);
+        QCOMPARE(replayed.remoteId(), stored ? QStringLiteral("stored") : QString());
+        rec->changeProcessed();
     }
 
 private:
