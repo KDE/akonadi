@@ -110,14 +110,18 @@ private Q_SLOTS:
     void testRemoteIdStoredAfterChange_data()
     {
         QTest::addColumn<bool>("stored");
+        QTest::addColumn<bool>("flagsOnly");
 
-        QTest::newRow("stored") << true;
-        QTest::newRow("neverStored") << false;
+        QTest::newRow("stored") << true << false;
+        QTest::newRow("neverStored") << false << false;
+        // With fetchChangedOnly() a flag change has no parts to fetch
+        QTest::newRow("storedFlagsOnly") << true << true;
     }
 
     void testRemoteIdStoredAfterChange()
     {
         QFETCH(bool, stored);
+        QFETCH(bool, flagsOnly);
 
         Item item(QStringLiteral("application/octet-stream"));
         item.setPayload(QByteArray("data"));
@@ -127,7 +131,15 @@ private Q_SLOTS:
 
         auto rec = createChangeRecorder();
         QVERIFY(rec->isEmpty());
-        triggerChange(id);
+        if (flagsOnly) {
+            Item flagged(id);
+            flagged.setFlag("\\SEEN");
+            auto job = new ItemModifyJob(flagged);
+            job->disableRevisionCheck();
+            AKVERIFYEXEC(job);
+        } else {
+            triggerChange(id);
+        }
         QTRY_VERIFY(!rec->isEmpty());
 
         // Without a recorder nothing marks the pending change for retrieval
@@ -144,6 +156,7 @@ private Q_SLOTS:
         }
 
         rec = createChangeRecorder();
+        rec->fetchChangedOnly(flagsOnly);
         QVERIFY(!rec->isEmpty());
         QSignalSpy changedSpy(rec.get(), &Monitor::itemChanged);
         rec->replayNext();
