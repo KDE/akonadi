@@ -580,17 +580,20 @@ bool QueryBuilder::exec()
             }
         } else if (mDatabaseType == DbType::Sqlite) {
             const QString lastErrorStr = mQuery.lastError().nativeErrorCode();
-            const int error = lastErrorStr.isEmpty() ? -1 : lastErrorStr.toInt();
+            // The driver reports extended result codes like SQLITE_BUSY_SNAPSHOT (517), the primary code is the low byte
+            const int error = lastErrorStr.isEmpty() ? -1 : (lastErrorStr.toInt() & 0xff);
             if (error == 6 /* SQLITE_LOCKED */) {
                 qCWarning(AKONADISERVER_LOG) << "QueryBuilder::exec(): database reported transaction deadlock, retrying transaction";
                 qCWarning(AKONADISERVER_LOG) << mQuery.lastError().text();
-                mDataStore->doRollback();
                 needsRetry = true;
             } else if (error == 5 /* SQLITE_BUSY */) {
                 qCWarning(AKONADISERVER_LOG) << "QueryBuilder::exec(): database reported transaction timeout, retrying transaction";
                 qCWarning(AKONADISERVER_LOG) << mQuery.lastError().text();
-                mDataStore->doRollback();
                 needsRetry = true;
+            }
+            // SQLite leaves the transaction open. A query outside of a transaction has nothing to roll back.
+            if (needsRetry && mDataStore->inTransaction()) {
+                mDataStore->doRollback();
             }
         }
 
