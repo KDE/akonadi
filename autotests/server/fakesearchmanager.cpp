@@ -42,7 +42,7 @@ void FakeSearchManager::updateSearchAsync(const Collection &collection)
 
 QList<Akonadi::AbstractSearchPlugin *> FakeSearchManager::searchPlugins() const
 {
-    return QList<Akonadi::AbstractSearchPlugin *>();
+    return plugins;
 }
 
 void FakeSearchManager::scheduleSearchUpdate()

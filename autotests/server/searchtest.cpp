@@ -8,8 +8,11 @@
 #include "aktest.h"
 #include "entities.h"
 #include "fakeakonadiserver.h"
+#include "fakesearchmanager.h"
 #include "handler/searchhelper.h"
+#include "search/abstractsearchplugin.h"
 
+#include <QScopedValueRollback>
 #include <QTest>
 
 using namespace Akonadi::Server;
@@ -50,6 +53,56 @@ public:
     }
 
 private Q_SLOTS:
+    void testSearchCollections_data()
+    {
+        Resource res(QStringLiteral("Search Resource"), false);
+        QVERIFY(res.insert());
+        const QStringList types{QStringLiteral("application/x-search-test")};
+        const auto parent = createCollection(res, QStringLiteral("Parent"), {}, types);
+        const auto child = createCollection(res, QStringLiteral("Child"), parent, types);
+        const auto other = createCollection(res, QStringLiteral("Other"), {}, types);
+
+        QTest::addColumn<QList<qint64>>("collections");
+        QTest::addColumn<bool>("recursive");
+        QTest::addColumn<QList<qint64>>("expected");
+
+        QTest::newRow("multiple") << QList<qint64>{parent.id(), other.id()} << false << QList<qint64>{parent.id(), other.id()};
+        QTest::newRow("recursive") << QList<qint64>{parent.id()} << true << QList<qint64>{parent.id(), child.id()};
+    }
+
+    void testSearchCollections()
+    {
+        QFETCH(QList<qint64>, collections);
+        QFETCH(bool, recursive);
+        QFETCH(QList<qint64>, expected);
+
+        struct : Akonadi::AbstractSearchPlugin {
+            QList<qint64> received;
+            QSet<qint64> search(const QString &, const QList<qint64> &ids, const QStringList &) override
+            {
+                received = ids;
+                return {};
+            }
+        } plugin;
+        auto &manager = static_cast<FakeSearchManager &>(mAkonadi.searchManager());
+        QScopedValueRollback guard(manager.plugins, QList<Akonadi::AbstractSearchPlugin *>{&plugin});
+
+        auto cmd = Akonadi::Protocol::SearchCommandPtr::create();
+        cmd->setQuery(QStringLiteral("test"));
+        cmd->setCollections(collections);
+        cmd->setRecursive(recursive);
+        cmd->setMimeTypes({QStringLiteral("application/x-search-test")});
+        auto scenarios = FakeAkonadiServer::loginScenario();
+        scenarios << TestScenario::create(5, TestScenario::ClientCmd, cmd)
+                  << TestScenario::create(5, TestScenario::ServerCmd, Akonadi::Protocol::SearchResponsePtr::create());
+        mAkonadi.setScenarios(scenarios);
+        mAkonadi.runTest();
+
+        std::sort(plugin.received.begin(), plugin.received.end());
+        std::sort(expected.begin(), expected.end());
+        QCOMPARE(plugin.received, expected);
+    }
+
     void testSearchHelperCollectionListing_data()
     {
         /*
