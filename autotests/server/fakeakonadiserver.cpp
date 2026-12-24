@@ -89,6 +89,11 @@ FakeAkonadiServer::FakeAkonadiServer()
     qputenv("XDG_DATA_HOME", qPrintable(QString(basePath() + QLatin1StringView("/local"))));
     qputenv("XDG_CONFIG_HOME", qPrintable(QString(basePath() + QLatin1StringView("/config"))));
     qputenv("HOME", qPrintable(basePath()));
+#ifdef Q_OS_MACOS
+    // QStandardPaths on macOS ignores XDG_* and HOME. Without this the tests
+    // overwrite the user's own akonadiserverrc.
+    qputenv("CFFIXED_USER_HOME", qPrintable(basePath()));
+#endif
     qputenv("KDEHOME", qPrintable(basePath() + QLatin1StringView("/kdehome")));
 
     mClient = std::make_unique<FakeClient>();
