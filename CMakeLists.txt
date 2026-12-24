@@ -119,6 +119,7 @@ include(ECMGenerateQDoc)
 include(AkonadiMacros)
 
 if(APPLE)
+    # TODO: frameworks 6.34: use the new ECMEmbedInfoPlist
     include(MacOSSupport)
 endif()
 
