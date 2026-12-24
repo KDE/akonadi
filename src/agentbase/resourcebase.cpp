@@ -1266,14 +1266,24 @@ void ResourceBase::doSetOnline(bool state)
     }
 
     d->mCurrentCollectionFetchJob = nullptr;
-    auto *interruptedSync = std::exchange(d->mItemSyncer, nullptr);
-    if (interruptedSync) {
-        QObject::disconnect(interruptedSync, nullptr, d, nullptr);
-        QObject::disconnect(interruptedSync, nullptr, this, nullptr);
-    }
+    const auto detachSync = [this, d](auto *&syncer) {
+        auto *job = std::exchange(syncer, nullptr);
+        if (job) {
+            QObject::disconnect(job, nullptr, d, nullptr);
+            QObject::disconnect(job, nullptr, this, nullptr);
+        }
+        return job;
+    };
+    auto *items = detachSync(d->mItemSyncer);
+    auto *collections = detachSync(d->mCollectionSyncer);
+    detachSync(d->mTagSyncer);
     d->scheduler->setOnline(false);
-    if (interruptedSync) {
-        interruptedSync->rollback();
+    if (collections) {
+        // The resource may already have saved the next delta token for a complete delivery.
+        collections->rollbackIfIncomplete();
+    }
+    if (items) {
+        items->rollback();
     }
 }
 
