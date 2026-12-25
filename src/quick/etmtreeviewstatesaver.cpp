@@ -185,14 +185,12 @@ void ETMTreeViewStateSaver::listenToPendingChanges()
 
 void ETMTreeViewStateSaver::restoreExpanded()
 {
-    QSet<QString>::iterator it = m_pendingExpansions.begin();
-    for (; it != m_pendingExpansions.end();) {
-        QModelIndex idx = indexFromConfigString(m_model->sourceModel(), *it);
-        if (idx.isValid()) {
+    // Expanding an index can insert rows in the source model, which calls this method again
+    const auto pendingExpansions = m_pendingExpansions;
+    for (const QString &key : pendingExpansions) {
+        const QModelIndex idx = indexFromConfigString(m_model->sourceModel(), key);
+        if (idx.isValid() && m_pendingExpansions.remove(key)) {
             m_model->expandSourceIndex(idx);
-            it = m_pendingExpansions.erase(it);
-        } else {
-            ++it;
         }
     }
 }
