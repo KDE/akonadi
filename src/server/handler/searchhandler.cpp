@@ -36,6 +36,8 @@ bool SearchHandler::parseStream()
     if (cmd.collections().isEmpty() || cmd.collections() == QList<qint64>{0LL}) {
         collectionIds << 0;
         recursive = true;
+    } else {
+        collectionIds = cmd.collections();
     }
 
     QList<qint64> collections = collectionIds;

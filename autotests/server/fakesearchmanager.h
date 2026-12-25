@@ -33,6 +33,8 @@ public:
     QList<AbstractSearchPlugin *> searchPlugins() const override;
 
     void scheduleSearchUpdate() override;
+
+    QList<AbstractSearchPlugin *> plugins;
 };
 
 } // namespace Server
