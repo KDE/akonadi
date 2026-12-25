@@ -27,12 +27,32 @@ public:
     }
 
     bool collectionAccepted(const QModelIndex &index, bool checkResourceVisibility = true);
+    void scheduleFilterReset();
 
     QList<QModelIndex> acceptedResources;
     CollectionFilterProxyModel *const mParent;
     MimeTypeChecker mimeChecker;
     bool mExcludeVirtualCollections = false;
+    bool mFilterResetScheduled = false;
 };
+
+void CollectionFilterProxyModelPrivate::scheduleFilterReset()
+{
+    if (mFilterResetScheduled) {
+        return;
+    }
+    mFilterResetScheduled = true;
+    // We get here from filterAcceptsRow(), where changing the filter would insert rows while the model is still being updated
+    QMetaObject::invokeMethod(
+        mParent,
+        [this] {
+            mFilterResetScheduled = false;
+            mParent->beginFilterChange();
+            acceptedResources.clear();
+            mParent->endFilterChange();
+        },
+        Qt::QueuedConnection);
+}
 
 bool CollectionFilterProxyModelPrivate::collectionAccepted(const QModelIndex &index, bool checkResourceVisibility)
 {
@@ -61,10 +81,7 @@ bool CollectionFilterProxyModelPrivate::collectionAccepted(const QModelIndex &in
             if (resource != index && !acceptedResources.contains(resource)) {
                 qCDebug(AKONADICORE_LOG) << "We got a new collection:" << mParent->sourceModel()->data(index).toString()
                                          << "but the resource is not visible:" << mParent->sourceModel()->data(resource).toString();
-                acceptedResources.clear();
-                // defer reset, the model might still be supplying new items at this point which crashes
-                mParent->beginFilterChange();
-                mParent->endFilterChange();
+                scheduleFilterReset();
                 return true;
             }
         }
