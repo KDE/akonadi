@@ -11,7 +11,6 @@
 #include "notificationmanager.h"
 
 #include <QMimeDatabase>
-#include <QPointer>
 
 #include "private/datastream_p_p.h"
 #include "private/protocol_exception_p.h"
@@ -152,6 +151,10 @@ void NotificationSubscriber::disconnectSubscriber()
     ifs->removeSubscriber();
 
     mManager->forgetSubscriber(this);
+    locker.unlock();
+
+    // The notify threads may still be using us
+    mManager->waitForNotifyThreads();
     deleteLater();
 }
 
@@ -611,12 +614,7 @@ bool NotificationSubscriber::acceptsNotification(const Protocol::ChangeNotificat
 
 bool NotificationSubscriber::notify(const Protocol::ChangeNotificationPtr &notification)
 {
-    // Guard against this object being deleted while we are waiting for the lock
-    QPointer<NotificationSubscriber> ptr(this);
     QMutexLocker locker(&mLock);
-    if (!ptr) {
-        return false;
-    }
 
     if (acceptsNotification(*notification)) {
         QMetaObject::invokeMethod(this, "writeNotification", Qt::QueuedConnection, Q_ARG(Akonadi::Protocol::ChangeNotificationPtr, notification));

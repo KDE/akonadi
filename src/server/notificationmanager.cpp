@@ -99,6 +99,12 @@ void NotificationManager::forgetSubscriber(NotificationSubscriber *subscriber)
     mSubscribers.removeAll(subscriber);
 }
 
+void NotificationManager::waitForNotifyThreads()
+{
+    Q_ASSERT(QThread::currentThread() == thread());
+    mNotifyThreadPool->waitForDone();
+}
+
 void NotificationManager::slotNotify(const Protocol::ChangeNotificationList &msgs)
 {
     Q_ASSERT(QThread::currentThread() == thread());
