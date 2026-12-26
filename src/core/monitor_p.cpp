@@ -404,7 +404,8 @@ bool MonitorPrivate::ensureDataAvailable(const Protocol::ChangeNotificationPtr &
 
     if (msg->type() == Protocol::Command::ItemChangeNotification && fetchItems()) {
         const auto &itemNtf = Protocol::cmdCast<Protocol::ItemChangeNotification>(msg);
-        if (mFetchChangedOnly
+        // The changed parts don't tell what else is outdated if the item must be retrieved
+        if (mFetchChangedOnly && !itemNtf.mustRetrieve()
             && (itemNtf.operation() == Protocol::ItemChangeNotification::Modify || itemNtf.operation() == Protocol::ItemChangeNotification::ModifyFlags)) {
             const auto changedParts = itemNtf.itemParts();
             const auto requestedParts = mItemFetchScope.payloadParts();
