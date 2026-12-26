@@ -7,6 +7,7 @@
 #include "transactionsequence.h"
 #include "transactionjobs.h"
 
+#include "akonadicore_debug.h"
 #include "job_p.h"
 
 #include <QSet>
@@ -52,7 +53,10 @@ public:
     {
         Q_Q(TransactionSequence);
 
-        Q_UNUSED(job)
+        // The rollback job gets killed when the connection is lost
+        if (job->error() && job->error() != KJob::KilledJobError) {
+            qCWarning(AKONADICORE_LOG) << "Rollback failed:" << job->errorString();
+        }
         q->emitResult();
     }
 
@@ -127,6 +131,10 @@ void TransactionSequence::slotResult(KJob *job)
         }
     } else if (job->error() == KJob::KilledJobError) {
         Job::slotResult(job);
+    } else if (d->mState == TransactionSequencePrivate::RollingBack && job->error() != ConnectionFailed) {
+        // Let the pending rollback job run. Without a connection it would never finish,
+        // and the server rolls back by itself.
+        removeSubjob(job);
     } else {
         setError(job->error());
         setErrorText(job->errorText());
@@ -223,6 +231,11 @@ void TransactionSequence::setAutomaticCommittingEnabled(bool enable)
 void TransactionSequence::rollback()
 {
     Q_D(TransactionSequence);
+
+    if (d->mState == TransactionSequencePrivate::RollingBack) {
+        // Don't kill the pending rollback job, the transaction would stay open in the server
+        return;
+    }
 
     setError(UserCanceled);
     // we never really started

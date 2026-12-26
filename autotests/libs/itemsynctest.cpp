@@ -8,6 +8,7 @@
 #include "agentinstance.h"
 #include "agentmanager.h"
 #include "collection.h"
+#include "connection_p.h"
 #include "control.h"
 #include "item.h"
 #include "itemcreatejob.h"
@@ -17,6 +18,9 @@
 #include "monitor.h"
 #include "qtest_akonadi.h"
 #include "resourceselectjob_p.h"
+#include "session.h"
+#include "session_p.h"
+#include "transactionjobs.h"
 
 #include <KRandom>
 
@@ -30,6 +34,26 @@ using namespace Akonadi;
 Q_DECLARE_METATYPE(KJob *)
 Q_DECLARE_METATYPE(ItemSync::TransactionMode)
 using namespace std::chrono_literals;
+
+// Gives access to the connection to the server
+class ConnectionSession : public Session
+{
+public:
+    explicit ConnectionSession(const QByteArray &sessionId)
+        : ConnectionSession(new SessionPrivate(this), sessionId)
+    {
+    }
+
+    Connection *const connection;
+
+private:
+    ConnectionSession(SessionPrivate *d, const QByteArray &sessionId)
+        : Session(d, sessionId)
+        , connection(d->connection)
+    {
+    }
+};
+
 class ItemsyncTest : public QObject
 {
     Q_OBJECT
@@ -754,6 +778,106 @@ private Q_SLOTS:
         // Cleanup
         auto job = new ItemDeleteJob(origItems);
         AKVERIFYEXEC(job);
+    }
+
+    // Resources do this when going offline: they cancel the current task, then ResourceBase interrupts the ItemSync
+    void testRollbackTwice()
+    {
+        // Given an ItemSync in its own session
+        const Collection col = Collection(AkonadiTest::collectionIdFromPath(QStringLiteral("res2/foo2")));
+        QVERIFY(col.isValid());
+        Item::List items;
+        for (int i = 0; i < 5; ++i) {
+            Item item(QStringLiteral("application/octet-stream"));
+            item.setRemoteId(QStringLiteral("rollbacktwice") + QString::number(i));
+            item.setPayload<QByteArray>("payload1");
+            items << item;
+        }
+        Session session("testRollbackTwice");
+        auto syncer = new ItemSync(col, {}, &session);
+        syncer->setTransactionMode(ItemSync::MultipleTransactions);
+        syncer->setFullSyncItems(items);
+        QSignalSpy resultSpy(syncer, &KJob::result);
+        QString errorString;
+        connect(syncer, &KJob::result, this, [&errorString](KJob *job) {
+            errorString = job->errorString();
+        });
+
+        // When rolling back twice while an item is being created
+        auto createJob = syncer->findChild<ItemCreateJob *>();
+        QVERIFY(createJob);
+        connect(createJob, &Job::aboutToStart, syncer, &ItemSync::rollback, Qt::QueuedConnection);
+        connect(createJob, &Job::aboutToStart, syncer, &ItemSync::rollback, Qt::QueuedConnection);
+
+        // Then the ItemSync should finish
+        QTRY_COMPARE(resultSpy.count(), 1);
+        QCOMPARE(errorString, QStringLiteral("User canceled operation."));
+
+        // and the server should have no transaction left open in that session
+        auto rollbackJob = new TransactionRollbackJob(&session);
+        QVERIFY(!rollbackJob->exec());
+        QCOMPARE(rollbackJob->errorText(), QStringLiteral("There is no transaction in progress."));
+    }
+
+    void testRollbackWhileJobFails()
+    {
+        // Given an ItemSync in its own session, where creating the item will fail
+        const Collection nonExistentCollection(999999);
+        Item item(QStringLiteral("application/octet-stream"));
+        item.setRemoteId(QStringLiteral("rollbackwhilejobfails"));
+        item.setPayload<QByteArray>("payload1");
+        Session session("testRollbackWhileJobFails");
+        auto syncer = new ItemSync(nonExistentCollection, {}, &session);
+        syncer->setTransactionMode(ItemSync::MultipleTransactions);
+        syncer->setFullSyncItems({item});
+        QSignalSpy resultSpy(syncer, &KJob::result);
+
+        // When rolling back while the item is being created
+        auto createJob = syncer->findChild<ItemCreateJob *>();
+        QVERIFY(createJob);
+        QString createError;
+        connect(createJob, &KJob::result, this, [&createError](KJob *job) {
+            createError = job->errorText();
+        });
+        connect(createJob, &Job::aboutToStart, syncer, &ItemSync::rollback, Qt::QueuedConnection);
+
+        // Then the item creation should fail, and the ItemSync should finish
+        QTRY_COMPARE(resultSpy.count(), 1);
+        QCOMPARE(createError, QStringLiteral("Invalid parent collection"));
+
+        // and the server should have no transaction left open in that session
+        auto rollbackJob = new TransactionRollbackJob(&session);
+        QVERIFY(!rollbackJob->exec());
+        QCOMPARE(rollbackJob->errorText(), QStringLiteral("There is no transaction in progress."));
+    }
+
+    void testRollbackWhileConnectionLost()
+    {
+        // Given an ItemSync in its own session
+        const Collection col = Collection(AkonadiTest::collectionIdFromPath(QStringLiteral("res2/foo2")));
+        QVERIFY(col.isValid());
+        Item item(QStringLiteral("application/octet-stream"));
+        item.setRemoteId(QStringLiteral("rollbackwhileconnectionlost"));
+        item.setPayload<QByteArray>("payload1");
+        ConnectionSession session("testRollbackWhileConnectionLost");
+        auto syncer = new ItemSync(col, {}, &session);
+        syncer->setTransactionMode(ItemSync::MultipleTransactions);
+        syncer->setFullSyncItems({item});
+        QSignalSpy resultSpy(syncer, &KJob::result);
+
+        // When rolling back while the item is being created, and then losing the connection
+        auto createJob = syncer->findChild<ItemCreateJob *>();
+        QVERIFY(createJob);
+        int createError = KJob::NoError;
+        connect(createJob, &KJob::result, this, [&createError](KJob *job) {
+            createError = job->error();
+        });
+        connect(createJob, &Job::aboutToStart, syncer, &ItemSync::rollback, Qt::QueuedConnection);
+        connect(createJob, &Job::aboutToStart, session.connection, &Connection::closeConnection, Qt::DirectConnection);
+
+        // Then the item creation should fail, and the ItemSync should finish
+        QTRY_COMPARE(resultSpy.count(), 1);
+        QCOMPARE(createError, int(Job::ConnectionFailed));
     }
 };
 
