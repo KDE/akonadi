@@ -348,6 +348,7 @@ protected:
 
 private:
     void cleanupAfterRollback();
+    void removeConnection();
     QString m_connectionName;
     QSqlDatabase m_database;
     bool m_dbOpened;

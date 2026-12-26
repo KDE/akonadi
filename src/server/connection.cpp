@@ -99,13 +99,21 @@ void Connection::quit()
 
 void Connection::slotSendHello()
 {
-    SchemaVersion version = SchemaVersion::retrieveAll().at(0);
+    const auto versions = SchemaVersion::retrieveAll();
 
     Protocol::HelloResponse hello;
+    if (versions.isEmpty()) {
+        qCWarning(AKONADISERVER_LOG) << "Unable to read the schema version from the database, sending an error to connection" << m_identifier;
+        // The client closes the connection and retries when it receives an error
+        hello.setError(1, QStringLiteral("Database not available"));
+        sendResponse(0, std::move(hello));
+        return;
+    }
+
     hello.setServerName(QStringLiteral("Akonadi"));
     hello.setMessage(QStringLiteral("Not Really IMAP server"));
     hello.setProtocolVersion(Protocol::version());
-    hello.setGeneration(version.generation());
+    hello.setGeneration(versions.first().generation());
     sendResponse(0, std::move(hello));
 }
 

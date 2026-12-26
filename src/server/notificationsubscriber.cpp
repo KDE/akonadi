@@ -45,13 +45,16 @@ NotificationSubscriber::NotificationSubscriber(NotificationManager *manager, qui
     connect(mSocket, &QLocalSocket::disconnected, this, &NotificationSubscriber::socketDisconnected);
     mSocket->setSocketDescriptor(socketDescriptor);
 
-    const SchemaVersion schema = SchemaVersion::retrieveAll().at(0);
-
     auto hello = Protocol::HelloResponsePtr::create();
     hello->setServerName(QStringLiteral("Akonadi"));
     hello->setMessage(QStringLiteral("Not really IMAP server"));
     hello->setProtocolVersion(Protocol::version());
-    hello->setGeneration(schema.generation());
+    // Clients don't use the generation on the notification bus, so subscribing works without it
+    if (const auto versions = SchemaVersion::retrieveAll(); !versions.isEmpty()) {
+        hello->setGeneration(versions.first().generation());
+    } else {
+        qCWarning(AKONADISERVER_LOG) << "Unable to read the schema version from the database for a new notification subscriber";
+    }
     writeCommand(0, hello);
 }
 
