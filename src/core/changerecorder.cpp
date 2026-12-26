@@ -40,6 +40,26 @@ void ChangeRecorder::setConfig(QSettings *settings)
     }
 }
 
+static bool lacksRemoteId(const Protocol::ChangeNotificationPtr &msg)
+{
+    if (msg->type() != Protocol::Command::ItemChangeNotification) {
+        return false;
+    }
+    const auto &itemNtf = Protocol::cmdCast<Protocol::ItemChangeNotification>(msg);
+    switch (itemNtf.operation()) {
+    case Protocol::ItemChangeNotification::Modify:
+    case Protocol::ItemChangeNotification::ModifyFlags:
+    case Protocol::ItemChangeNotification::ModifyTags: {
+        const auto &items = itemNtf.items();
+        return std::any_of(items.cbegin(), items.cend(), [](const Protocol::FetchItemsResponse &item) {
+            return item.remoteId().isEmpty();
+        });
+    }
+    default:
+        return false;
+    }
+}
+
 void ChangeRecorder::replayNext()
 {
     Q_D(ChangeRecorder);
@@ -49,7 +69,12 @@ void ChangeRecorder::replayNext()
     }
 
     if (!d->pendingNotifications.isEmpty()) {
-        const auto msg = d->pendingNotifications.head();
+        auto msg = d->pendingNotifications.head();
+        if (lacksRemoteId(msg) && d->mItemFetchScope.fetchRemoteIdentification()) {
+            // The resource may have stored the remote ID after the server sent this
+            // change, for example when it finished replaying a preceding move.
+            Protocol::cmdCast<Protocol::ItemChangeNotification>(msg).setMustRetrieve(true);
+        }
         if (d->ensureDataAvailable(msg)) {
             d->emitNotification(msg);
         } else if (d->translateAndCompress(d->pipeline, msg)) {
