@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-22 01:02+0000\n"
-"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"PO-Revision-Date: 2026-12-23 10:47+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -609,10 +609,10 @@ msgid ""
 "If you recently updated your system please log out and back in to make sure "
 "all applications use the correct protocol version."
 msgstr ""
-"„Akonadi“ servera protokola versija atšķiras no šīs programmas izmantotās "
+"„Akonadi“ servera protokola versija atšķiras no šīs lietotnes izmantotās "
 "protokola versijas.\n"
-"Ja nesen atjauninājāt sistēmu, izrakstieties un ierakstieties no jauna, lai "
-"pārliecinātos, ka visas programmas izmanto pareizo protokola versiju."
+"Ja nesen atjauninājāt sistēmu, izrakstieties un pierakstieties no jauna, lai "
+"pārliecinātos, ka visas lietotnes izmanto pareizo protokola versiju."
 
 #: core/servermanager.cpp:301
 #, kde-format
@@ -637,7 +637,7 @@ msgid ""
 "you updated your system recently please restart all KDE PIM applications."
 msgstr ""
 "Protokola versiju neatbilstība. Servera versija ir jaunāka (%1) nekā mūsējā "
-"(%2). Ja nesen atjauninājāt savu sistēmu, pārstartējiet KDE PIM programmas."
+"(%2). Ja nesen atjauninājāt savu sistēmu, pārstartējiet KDE PIM lietotnes."
 
 #: quick/qml/AgentConfigurationForm.qml:58
 #, kde-format
@@ -758,7 +758,7 @@ msgstr "Neizdevās piekļūt izveidotā aģenta „D-Bus“ saskarnei."
 #: widgets/agentconfigurationwidget.cpp:114
 #, kde-format
 msgid "The configuration dialog has been opened in another window"
-msgstr "Konfigurācijas lodziņš ir atvērts citā logā"
+msgstr "Konfigurācijas dialoglodziņš ir atvērts citā logā"
 
 #: widgets/agentconfigurationwidget.cpp:121
 #, kde-format
@@ -768,7 +768,7 @@ msgstr "%1 konfigurācija jau ir atvērta citur."
 #: widgets/agentconfigurationwidget.cpp:123
 #, kde-format
 msgid "Failed to register %1 configuration dialog."
-msgstr "Neizdevās reģistrēt „%1“ konfigurācijas lodziņu."
+msgstr "Neizdevās reģistrēt „%1“ konfigurācijas dialoglodziņu."
 
 #: widgets/agentinstancewidget.cpp:259
 #, kde-format
@@ -1101,7 +1101,7 @@ msgstr "Nav mapes"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Open collection dialog"
-msgstr "Atvērt kolekciju lodziņu"
+msgstr "Atvērt kolekciju dialoglodziņu"
 
 #: widgets/collectionrequester.cpp:143
 #, kde-format
@@ -1271,7 +1271,7 @@ msgid ""
 "A required background service is not running. This application cannot be "
 "used without it."
 msgstr ""
-"Nedarbojas nepieciešamais fona pakalpojums. Bez tā šo programmu nevar "
+"Nedarbojas nepieciešamais fona pakalpojums. Bez tā šo lietotni nevar "
 "izmantot."
 
 #. i18n: ectx: property (text), widget (QPushButton, startButton)
@@ -1803,7 +1803,7 @@ msgid ""
 msgstr ""
 "Servera protokola versija ir %1, bet klientam ir nepieciešama vismaz versija "
 "%2. Ja nesen atjauninājāt KDE PIM, pārstartējiet gan „Akonadi“, gan KDE PIM "
-"programmas."
+"lietotnes."
 
 #: widgets/selftestdialog.cpp:455
 #, kde-format
@@ -1966,7 +1966,7 @@ msgid ""
 "many security risks. MySQL, used by this Akonadi installation, will not "
 "allow itself to run as root, to protect you from these risks."
 msgstr ""
-"Programmu, kas saskaras ar internetu, palaišana ar saknes lietotāja/"
+"Lietotņu, kas saskaras ar internetu, palaišana ar saknes lietotāja/"
 "administratora privilēģijām paver ceļu daudziem drošības riskiem. Ar šo "
 "„Akonadi“ instalāciju izmantotais „MySQL“ neļaus sevi palaist ar saknes "
 "lietotāja privilēģijām, lai aizsargātu no šiem riskiem."
@@ -2017,7 +2017,7 @@ msgstr ""
 #: widgets/selftestdialog.ui:39
 #, kde-format
 msgid "Details"
-msgstr "Informācija"
+msgstr "Sīkāka informācija"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: widgets/selftestdialog.ui:61
@@ -2088,11 +2088,11 @@ msgstr "Pievienot iecienītajām"
 
 #: widgets/standardactionmanager.cpp:130
 msgid "Remove from Favorite Folders"
-msgstr "Izņemt no iecienītajām mapēm"
+msgstr "Noņemt no iecienītajām mapēm"
 
 #: widgets/standardactionmanager.cpp:131
 msgid "Remove from Favorite"
-msgstr "Izņemt no iecienītajām"
+msgstr "Noņemt no iecienītajām"
 
 #: widgets/standardactionmanager.cpp:138
 msgid "Rename Favorite..."
@@ -2584,8 +2584,8 @@ msgid ""
 "Press this button to show a dialog that asks permission to remove the "
 "<resource>%1</resource> tag from Akonadi."
 msgstr ""
-"Spiediet šo pogu, lai parādītu lodziņu, kurā lūgs atļauju dzēst <resource>"
-"%1</resource> birku no „Akonadi“."
+"Spiediet šo pogu, lai parādītu dialoglodziņu, kurā lūgs atļauju dzēst "
+"<resource>%1</resource> birku no „Akonadi“."
 
 #: widgets/tageditwidget.cpp:180
 #, kde-kuit-format
@@ -2773,9 +2773,6 @@ msgstr "Neizdevās atrast kolekciju „%1“"
 #~ "tiešsaistē. Vai vēlaties, lai tas ir tiešsaistē?"
 
 #, fuzzy
-#~| msgid ""
-#~| "Before syncing folder \"%1\" it is necessary to have the resource "
-#~| "online. Do you want to make it online?"
 #~ msgid ""
 #~ "Before syncing \"%1\" it is necessary to have the resource online. Do you "
 #~ "want to make it online?"
@@ -2857,13 +2854,10 @@ msgstr "Neizdevās atrast kolekciju „%1“"
 #~ msgstr "Kvota"
 
 #, fuzzy
-#~| msgctxt "@info:status"
-#~| msgid "Error."
 #~ msgid "Error"
 #~ msgstr "Kļūda."
 
 #, fuzzy
-#~| msgid "Delete folder?"
 #~ msgctxt "@title:window"
 #~ msgid "Delete folder?"
 #~ msgid_plural "Delete folders?"
@@ -2872,8 +2866,6 @@ msgstr "Neizdevās atrast kolekciju „%1“"
 #~ msgstr[2] "Dzēst mapi?"
 
 #, fuzzy
-#~| msgid "&Delete Item"
-#~| msgid_plural "&Delete %1 Items"
 #~ msgctxt "@title:window"
 #~ msgid "Delete item?"
 #~ msgid_plural "Delete items?"
@@ -2891,8 +2883,6 @@ msgstr "Neizdevās atrast kolekciju „%1“"
 #~ msgstr "Atcelt"
 
 #, fuzzy
-#~| msgid "&Cut Item"
-#~| msgid_plural "&Cut %1 Items"
 #~ msgid "Items"
 #~ msgstr "&Izgriezt %1 vienību"
 
@@ -2906,7 +2896,6 @@ msgstr "Neizdevās atrast kolekciju „%1“"
 #~ msgstr "Mime tips"
 
 #, fuzzy
-#~| msgid "Cancel"
 #~ msgctxt "@action:button"
 #~ msgid "Cancel"
 #~ msgstr "Atcelt"
@@ -2924,15 +2913,11 @@ msgstr "Neizdevās atrast kolekciju „%1“"
 #~ msgstr "Izmērs"
 
 #, fuzzy
-#~| msgctxt "@title, application name"
-#~| msgid "Akonadi Resource"
 #~ msgctxt "@title application description"
 #~ msgid "Akonadi Resource"
 #~ msgstr "Akonadi resurss"
 
 #, fuzzy
-#~| msgctxt "@title:column, name of a thing"
-#~| msgid "Name"
 #~ msgctxt "@label:textbox name of a thing"
 #~ msgid "Name"
 #~ msgstr "Nosaukums"
@@ -3007,12 +2992,10 @@ msgstr "Neizdevās atrast kolekciju „%1“"
 #~ "Nepomuk meklēšanas serviss lieto vienu no rekomendētajām aizmugurēm."
 
 #, fuzzy
-#~| msgid "&New Folder..."
 #~ msgid "New Folder..."
 #~ msgstr "&Jauna mape..."
 
 #, fuzzy
-#~| msgid "Folder &Properties"
 #~ msgid "Resource Properties"
 #~ msgstr "Mapes ī&pašības"
 
@@ -3038,8 +3021,6 @@ msgstr "Neizdevās atrast kolekciju „%1“"
 #~ msgstr "Pārvaldīt, kuras mapes ir redzamas mapju kokā"
 
 #, fuzzy
-#~| msgctxt "search folder"
-#~| msgid "Search:"
 #~ msgctxt "@label:textbox The clickMessage of a search line edit"
 #~ msgid "Search"
 #~ msgstr "Meklēt:"
