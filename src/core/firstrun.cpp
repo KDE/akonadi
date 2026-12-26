@@ -26,6 +26,7 @@
 #include <QDir>
 #include <QMetaMethod>
 #include <QMetaObject>
+#include <QStandardPaths>
 #include <QVariant>
 using namespace Qt::Literals::StringLiterals;
 
@@ -40,6 +41,11 @@ Firstrun::Firstrun(QObject *parent)
     // The code in firstrun is not safe in multi-instance mode
     Q_ASSERT(!ServerManager::hasInstanceIdentifier());
     if (ServerManager::hasInstanceIdentifier()) {
+        deleteLater();
+        return;
+    }
+    // In test mode our config is separate, but the agents would be created in the user's real session
+    if (QStandardPaths::isTestModeEnabled()) {
         deleteLater();
         return;
     }
