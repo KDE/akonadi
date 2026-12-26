@@ -131,6 +131,9 @@ DataStore::~DataStore()
 
 void DataStore::open()
 {
+    // A failed open() keeps its connection, so that callers can read the error and the driver name
+    removeConnection();
+
     m_connectionName = QUuid::createUuid().toString() + QString::number(reinterpret_cast<qulonglong>(QThread::currentThread()));
     Q_ASSERT(!QSqlDatabase::contains(m_connectionName));
 
@@ -182,6 +185,7 @@ void DataStore::close()
     }
 
     if (!m_dbOpened) {
+        removeConnection();
         return;
     }
 
@@ -194,13 +198,23 @@ void DataStore::close()
 
     QueryCache::clear();
     m_database.close();
-    m_database = QSqlDatabase();
-    QSqlDatabase::removeDatabase(m_connectionName);
-    sStoreLookup.unregisterDataStore(m_connectionName);
+    removeConnection();
 
     StorageDebugger::instance()->removeConnection(reinterpret_cast<qint64>(this));
 
     m_dbOpened = false;
+}
+
+void DataStore::removeConnection()
+{
+    if (m_connectionName.isEmpty()) {
+        return;
+    }
+
+    m_database = QSqlDatabase();
+    QSqlDatabase::removeDatabase(m_connectionName);
+    sStoreLookup.unregisterDataStore(m_connectionName);
+    m_connectionName.clear();
 }
 
 bool DataStore::init()
