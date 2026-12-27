@@ -85,8 +85,8 @@ AgentConfigurationDialog::~AgentConfigurationDialog()
 
 void AgentConfigurationDialog::accept()
 {
-    if (d->widget) {
-        d->widget->save();
+    if (d->widget && !d->widget->trySave()) {
+        return;
     }
 
     QDialog::accept();

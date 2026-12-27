@@ -62,7 +62,9 @@ protected:
     void childEvent(QChildEvent *event) override;
 
 private:
+    friend class AgentConfigurationDialog;
     friend class AgentConfigurationWidgetPrivate;
+    bool trySave();
     std::unique_ptr<AgentConfigurationWidgetPrivate> const d;
 };
 

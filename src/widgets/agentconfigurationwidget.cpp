@@ -140,12 +140,21 @@ void AgentConfigurationWidget::load()
 
 void AgentConfigurationWidget::save()
 {
+    trySave();
+}
+
+bool AgentConfigurationWidget::trySave()
+{
     qCDebug(AKONADIWIDGETS_LOG) << "Saving configuration for" << d->agentInstance.identifier();
-    if (d->plugin) {
-        if (d->plugin->save()) {
-            d->agentInstance.reconfigure();
-        }
+    if (!d->plugin) {
+        // External dialogs handle saving themselves.
+        return true;
     }
+    if (!d->plugin->save()) {
+        return false;
+    }
+    d->agentInstance.reconfigure();
+    return true;
 }
 
 void AgentConfigurationWidget::childEvent(QChildEvent *event)
