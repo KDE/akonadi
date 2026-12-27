@@ -11,14 +11,19 @@
 #include "agentinstance.h"
 #include "agenttype.h"
 
+#include <QDBusPendingReply>
 #include <QHash>
+#include <QList>
 
+#include <functional>
 #include <memory>
+#include <utility>
 
 class QDBusServiceWatcher;
 
 namespace Akonadi
 {
+class AgentInstancePrivate;
 class AgentManager;
 
 /**
@@ -82,7 +87,39 @@ public:
     void createDBusInterface();
 
     AgentType fillAgentType(const QString &identifier) const;
-    AgentInstance fillAgentInstance(const QString &identifier) const;
+
+    struct AgentInstanceReplies {
+        QDBusPendingReply<QString> type;
+        QDBusPendingReply<QString> name;
+        QDBusPendingReply<int> status;
+        QDBusPendingReply<QString> statusMessage;
+        QDBusPendingReply<uint> progress;
+        QDBusPendingReply<bool> online;
+        QDBusPendingReply<QString> accountId;
+        QDBusPendingReply<QStringList> activities;
+        QDBusPendingReply<bool> activitiesEnabled;
+    };
+
+    using InstanceChange = std::function<void(AgentInstancePrivate &)>;
+    using MessageSignal = void (AgentManager::*)(const AgentInstance &instance, const QString &message);
+
+    struct PendingInstance {
+        AgentInstanceReplies replies;
+        int remainingReplies = 0;
+        // Changes signaled while waiting for the replies
+        QList<InstanceChange> changes;
+        // Warnings and errors received while waiting for the replies
+        QList<std::pair<MessageSignal, QString>> messages;
+    };
+
+    AgentInstanceReplies requestAgentInstance(const QString &identifier) const;
+    /// Blocks if the replies have not been received yet
+    AgentInstance fillAgentInstance(const QString &identifier, const AgentInstanceReplies &replies) const;
+    void pendingInstanceFinished(const QString &identifier, const PendingInstance &pending);
+    /// Applies the change and returns the updated instance, or nullptr if it isn't known (yet)
+    AgentInstance *changeInstance(const QString &identifier, const InstanceChange &change);
+    /// Emits the warning or error, once the instance is added if it is still pending
+    void sendMessage(const QString &identifier, MessageSignal signal, const QString &message);
     AgentInstance fillAgentInstanceLight(const QString &identifier) const;
 
     static AgentManager *mSelf;
@@ -92,6 +129,7 @@ public:
 
     QHash<QString, AgentType> mTypes;
     QHash<QString, AgentInstance> mInstances;
+    QHash<QString, std::shared_ptr<PendingInstance>> mPendingInstances;
 
     std::unique_ptr<QDBusServiceWatcher> mServiceWatcher;
 };

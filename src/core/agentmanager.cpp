@@ -13,6 +13,7 @@
 #include "collection.h"
 #include "servermanager.h"
 #include <QDBusConnection>
+#include <QDBusPendingCallWatcher>
 
 #include "shared/akranges.h"
 
@@ -78,29 +79,96 @@ void AgentManagerPrivate::agentTypeRemoved(const QString &typeName)
 
 void AgentManagerPrivate::agentInstanceAdded(const QString &identifier)
 {
-    const AgentInstance instance = fillAgentInstance(identifier);
-    if (instance.isValid()) {
-        // It is possible that this function is called when the instance is already
-        // in our list we filled initially in the constructor.
-        // This happens when the constructor is called during Akonadi startup, when
-        // the agent processes are not fully loaded and have no D-Bus interface yet.
-        // The server-side agent manager then emits the instance added signal when
-        // the D-Bus interface for the agent comes up.
-        // In this case, we simply notify that the instance status has changed.
-        const bool newAgentInstance = !mInstances.contains(identifier);
-        if (newAgentInstance) {
-            mInstances.insert(identifier, instance);
-            Q_EMIT mParent->instanceAdded(instance);
-        } else {
-            mInstances.remove(identifier);
-            mInstances.insert(identifier, instance);
-            Q_EMIT mParent->instanceStatusChanged(instance);
-        }
+    // Don't block here: the Control process might itself be waiting for a reply from this process.
+    const auto pending = std::make_shared<PendingInstance>();
+    pending->replies = requestAgentInstance(identifier);
+    if (const auto previous = mPendingInstances.value(identifier)) {
+        pending->messages = previous->messages;
     }
+    mPendingInstances.insert(identifier, pending);
+
+    const auto &replies = pending->replies;
+    const QList<QDBusPendingCall> calls{replies.type,
+                                        replies.name,
+                                        replies.status,
+                                        replies.statusMessage,
+                                        replies.progress,
+                                        replies.online,
+                                        replies.accountId,
+                                        replies.activities,
+                                        replies.activitiesEnabled};
+    pending->remainingReplies = calls.size();
+    for (const auto &call : calls) {
+        auto watcher = new QDBusPendingCallWatcher(call, this);
+        connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, identifier, pending](QDBusPendingCallWatcher *watcher) {
+            watcher->deleteLater();
+            // The instance might have been removed or added again in the meantime
+            if (--pending->remainingReplies > 0 || mPendingInstances.value(identifier) != pending) {
+                return;
+            }
+            mPendingInstances.remove(identifier);
+            pendingInstanceFinished(identifier, *pending);
+        });
+    }
+}
+
+void AgentManagerPrivate::pendingInstanceFinished(const QString &identifier, const PendingInstance &pending)
+{
+    AgentInstance instance = fillAgentInstance(identifier, pending.replies);
+    if (!instance.isValid()) {
+        return;
+    }
+    for (const auto &change : pending.changes) {
+        change(*instance.d);
+    }
+
+    // It is possible that this function is called when the instance is already
+    // in our list we filled initially in the constructor.
+    // This happens when the constructor is called during Akonadi startup, when
+    // the agent processes are not fully loaded and have no D-Bus interface yet.
+    // The server-side agent manager then emits the instance added signal when
+    // the D-Bus interface for the agent comes up.
+    // In this case, we simply notify that the instance status has changed.
+    const bool newAgentInstance = !mInstances.contains(identifier);
+    mInstances.insert(identifier, instance);
+    if (newAgentInstance) {
+        Q_EMIT mParent->instanceAdded(instance);
+    } else {
+        Q_EMIT mParent->instanceStatusChanged(instance);
+    }
+
+    for (const auto &[signal, message] : pending.messages) {
+        Q_EMIT(mParent->*signal)(instance, message);
+    }
+}
+
+void AgentManagerPrivate::sendMessage(const QString &identifier, MessageSignal signal, const QString &message)
+{
+    if (const auto it = mInstances.constFind(identifier); it != mInstances.cend()) {
+        Q_EMIT(mParent->*signal)(it.value(), message);
+    } else if (const auto pending = mPendingInstances.value(identifier)) {
+        pending->messages.emplace_back(signal, message);
+    }
+}
+
+AgentInstance *AgentManagerPrivate::changeInstance(const QString &identifier, const InstanceChange &change)
+{
+    if (const auto pending = mPendingInstances.value(identifier)) {
+        pending->changes.append(change);
+    }
+
+    auto it = mInstances.find(identifier);
+    if (it == mInstances.end()) {
+        return nullptr;
+    }
+    change(*it->d);
+    return &it.value();
 }
 
 void AgentManagerPrivate::agentInstanceRemoved(const QString &identifier)
 {
+    mPendingInstances.remove(identifier);
+
     auto it = mInstances.find(identifier);
     if (it == mInstances.cend()) {
         return;
@@ -113,113 +181,86 @@ void AgentManagerPrivate::agentInstanceRemoved(const QString &identifier)
 
 void AgentManagerPrivate::agentInstanceStatusChanged(const QString &identifier, int status, const QString &msg)
 {
-    auto it = mInstances.find(identifier);
-    if (it == mInstances.cend()) {
-        return;
+    const auto instance = changeInstance(identifier, [status, msg](AgentInstancePrivate &d) {
+        d.mStatus = status;
+        d.mStatusMessage = msg;
+    });
+    if (instance) {
+        Q_EMIT mParent->instanceStatusChanged(*instance);
     }
-
-    AgentInstance &instance = it.value();
-    instance.d->mStatus = status;
-    instance.d->mStatusMessage = msg;
-
-    Q_EMIT mParent->instanceStatusChanged(instance);
 }
 
 void AgentManagerPrivate::agentInstanceProgressChanged(const QString &identifier, uint progress, const QString &msg)
 {
-    auto it = mInstances.find(identifier);
-    if (it == mInstances.cend()) {
-        return;
+    const auto instance = changeInstance(identifier, [progress, msg](AgentInstancePrivate &d) {
+        d.mProgress = progress;
+        if (!msg.isEmpty()) {
+            d.mStatusMessage = msg;
+        }
+    });
+    if (instance) {
+        Q_EMIT mParent->instanceProgressChanged(*instance);
     }
-
-    AgentInstance &instance = it.value();
-    instance.d->mProgress = progress;
-    if (!msg.isEmpty()) {
-        instance.d->mStatusMessage = msg;
-    }
-
-    Q_EMIT mParent->instanceProgressChanged(instance);
 }
 
 void AgentManagerPrivate::agentInstanceWarning(const QString &identifier, const QString &msg)
 {
-    auto it = mInstances.find(identifier);
-    if (it == mInstances.cend()) {
-        return;
-    }
-
-    Q_EMIT mParent->instanceWarning(it.value(), msg);
+    sendMessage(identifier, &AgentManager::instanceWarning, msg);
 }
 
 void AgentManagerPrivate::agentInstanceError(const QString &identifier, const QString &msg)
 {
-    auto it = mInstances.find(identifier);
-    if (it == mInstances.cend()) {
-        return;
-    }
-
-    Q_EMIT mParent->instanceError(it.value(), msg);
+    sendMessage(identifier, &AgentManager::instanceError, msg);
 }
 
 void AgentManagerPrivate::agentInstanceOnlineChanged(const QString &identifier, bool state)
 {
-    auto it = mInstances.find(identifier);
-    if (it == mInstances.cend()) {
-        return;
+    const auto instance = changeInstance(identifier, [state](AgentInstancePrivate &d) {
+        d.mIsOnline = state;
+    });
+    if (instance) {
+        Q_EMIT mParent->instanceOnline(*instance, state);
     }
-
-    AgentInstance &instance = it.value();
-    instance.d->mIsOnline = state;
-    Q_EMIT mParent->instanceOnline(instance, state);
 }
 
 void AgentManagerPrivate::agentInstanceAccountIdChanged(const QString &identifier, const QString &accountId)
 {
-    auto it = mInstances.find(identifier);
-    if (it == mInstances.cend()) {
-        return;
+    const auto instance = changeInstance(identifier, [accountId](AgentInstancePrivate &d) {
+        d.mAccountId = accountId;
+    });
+    if (instance) {
+        Q_EMIT mParent->instanceAccountIdChanged(*instance, accountId);
     }
-
-    AgentInstance &instance = it.value();
-    instance.d->mAccountId = accountId;
-    Q_EMIT mParent->instanceAccountIdChanged(instance, accountId);
 }
 
 void AgentManagerPrivate::agentInstanceActivitiesChanged(const QString &identifier, const QStringList &activities)
 {
-    auto it = mInstances.find(identifier);
-    if (it == mInstances.cend()) {
-        return;
+    const auto instance = changeInstance(identifier, [activities](AgentInstancePrivate &d) {
+        d.mActivities = activities;
+    });
+    if (instance) {
+        Q_EMIT mParent->instanceActivitiesChanged(*instance);
     }
-
-    AgentInstance &instance = it.value();
-    instance.d->mActivities = activities;
-    Q_EMIT mParent->instanceActivitiesChanged(instance);
 }
 
 void AgentManagerPrivate::agentInstanceActivitiesEnabledChanged(const QString &identifier, bool enabled)
 {
-    auto it = mInstances.find(identifier);
-    if (it == mInstances.cend()) {
-        return;
+    const auto instance = changeInstance(identifier, [enabled](AgentInstancePrivate &d) {
+        d.mActivitiesEnabled = enabled;
+    });
+    if (instance) {
+        Q_EMIT mParent->instanceActivitiesChanged(*instance);
     }
-
-    AgentInstance &instance = it.value();
-    instance.d->mActivitiesEnabled = enabled;
-    Q_EMIT mParent->instanceActivitiesChanged(instance);
 }
 
 void AgentManagerPrivate::agentInstanceNameChanged(const QString &identifier, const QString &name)
 {
-    auto it = mInstances.find(identifier);
-    if (it == mInstances.cend()) {
-        return;
+    const auto instance = changeInstance(identifier, [name](AgentInstancePrivate &d) {
+        d.mName = name;
+    });
+    if (instance) {
+        Q_EMIT mParent->instanceNameChanged(*instance);
     }
-
-    AgentInstance &instance = it.value();
-    instance.d->mName = name;
-
-    Q_EMIT mParent->instanceNameChanged(instance);
 }
 
 void AgentManagerPrivate::readAgentTypes()
@@ -241,11 +282,18 @@ void AgentManagerPrivate::readAgentInstances()
 {
     const QDBusReply<QStringList> instances = mManager->agentInstances();
     if (instances.isValid()) {
+        // Callers expect the instances to be available right away, so this has to block.
+        // Send all the requests first to only wait for one round trip.
         const QStringList lst = instances.value();
+        QList<AgentInstanceReplies> replies;
+        replies.reserve(lst.size());
         for (const QString &instance : lst) {
-            const AgentInstance agentInstance = fillAgentInstance(instance);
+            replies.append(requestAgentInstance(instance));
+        }
+        for (qsizetype i = 0; i < lst.size(); ++i) {
+            const AgentInstance agentInstance = fillAgentInstance(lst[i], replies[i]);
             if (agentInstance.isValid()) {
-                mInstances.insert(instance, agentInstance);
+                mInstances.insert(lst[i], agentInstance);
                 Q_EMIT mParent->instanceAdded(agentInstance);
             }
         }
@@ -306,26 +354,40 @@ void AgentManagerPrivate::synchronizeTags(const AgentInstance &instance)
     mManager->agentInstanceSynchronizeTags(instance.identifier());
 }
 
-AgentInstance AgentManagerPrivate::fillAgentInstance(const QString &identifier) const
+AgentManagerPrivate::AgentInstanceReplies AgentManagerPrivate::requestAgentInstance(const QString &identifier) const
+{
+    return {
+        .type = mManager->agentInstanceType(identifier),
+        .name = mManager->agentInstanceName(identifier),
+        .status = mManager->agentInstanceStatus(identifier),
+        .statusMessage = mManager->agentInstanceStatusMessage(identifier),
+        .progress = mManager->agentInstanceProgress(identifier),
+        .online = mManager->agentInstanceOnline(identifier),
+        .accountId = mManager->agentInstanceAccountId(identifier),
+        .activities = mManager->agentInstanceActivities(identifier),
+        .activitiesEnabled = mManager->agentInstanceActivitiesEnabled(identifier),
+    };
+}
+
+AgentInstance AgentManagerPrivate::fillAgentInstance(const QString &identifier, const AgentInstanceReplies &replies) const
 {
     AgentInstance instance;
 
-    const QString agentTypeIdentifier = mManager->agentInstanceType(identifier);
-    auto typeIt = mTypes.find(agentTypeIdentifier);
+    const auto typeIt = mTypes.find(replies.type.value());
     if (typeIt == mTypes.cend()) {
         return instance;
     }
 
     instance.d->mType = typeIt.value();
     instance.d->mIdentifier = identifier;
-    instance.d->mName = mManager->agentInstanceName(identifier);
-    instance.d->mStatus = mManager->agentInstanceStatus(identifier);
-    instance.d->mStatusMessage = mManager->agentInstanceStatusMessage(identifier);
-    instance.d->mProgress = mManager->agentInstanceProgress(identifier);
-    instance.d->mIsOnline = mManager->agentInstanceOnline(identifier);
-    instance.d->mAccountId = mManager->agentInstanceAccountId(identifier);
-    instance.d->mActivities = mManager->agentInstanceActivities(identifier);
-    instance.d->mActivitiesEnabled = mManager->agentInstanceActivitiesEnabled(identifier);
+    instance.d->mName = replies.name.value();
+    instance.d->mStatus = replies.status.value();
+    instance.d->mStatusMessage = replies.statusMessage.value();
+    instance.d->mProgress = replies.progress.value();
+    instance.d->mIsOnline = replies.online.value();
+    instance.d->mAccountId = replies.accountId.value();
+    instance.d->mActivities = replies.activities.value();
+    instance.d->mActivitiesEnabled = replies.activitiesEnabled.value();
 
     return instance;
 }
@@ -353,6 +415,7 @@ void AgentManagerPrivate::createDBusInterface()
 {
     mTypes.clear();
     mInstances.clear();
+    mPendingInstances.clear();
 
     using AgentManagerIface = org::freedesktop::Akonadi::AgentManager;
     mManager = std::make_unique<AgentManagerIface>(ServerManager::serviceName(ServerManager::Control),
