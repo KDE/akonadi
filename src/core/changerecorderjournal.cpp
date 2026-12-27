@@ -104,7 +104,7 @@ QQueue<Protocol::ChangeNotificationPtr> ChangeRecorderJournalReader::loadFrom(QF
     return list;
 }
 
-void ChangeRecorderJournalWriter::saveTo(const QQueue<Protocol::ChangeNotificationPtr> &notifications, QIODevice *device)
+bool ChangeRecorderJournalWriter::saveTo(const QQueue<Protocol::ChangeNotificationPtr> &notifications, QIODevice *device)
 {
     // Version 0 of this file format was writing a quint64 count, followed by the notifications.
     // Version 1 bundles a version number into that quint64, to be able to detect a version number at load time.
@@ -139,9 +139,10 @@ void ChangeRecorderJournalWriter::saveTo(const QQueue<Protocol::ChangeNotificati
             break;
         default:
             qCWarning(AKONADICORE_LOG) << "Unexpected type?";
-            return;
+            return false;
         }
     }
+    return stream.status() == QDataStream::Ok;
 }
 
 Protocol::ChangeNotificationPtr ChangeRecorderJournalReader::loadQSettingsItemNotification(QSettings *settings)

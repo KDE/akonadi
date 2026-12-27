@@ -7,6 +7,7 @@
 #include "changerecorderjournal_p.h"
 #include "private/protocol_p.h"
 
+#include <QBuffer>
 #include <QFile>
 #include <QQueue>
 #include <QTemporaryDir>
@@ -18,6 +19,19 @@ class ChangeRecorderJournalTest : public QObject
 {
     Q_OBJECT
 private Q_SLOTS:
+    void shouldReportShortWrite()
+    {
+        class ShortWriter : public QBuffer
+        {
+            qint64 writeData(const char *, qint64 size) override
+            {
+                return size - 1;
+            }
+        } device;
+        QVERIFY(device.open(QIODevice::WriteOnly));
+        QVERIFY(!ChangeRecorderJournalWriter::saveTo({}, &device));
+    }
+
     void shouldRoundTripTagNotification()
     {
         QTemporaryDir dir;
@@ -56,7 +70,7 @@ private Q_SLOTS:
         {
             QFile file(fileName);
             QVERIFY(file.open(QIODevice::WriteOnly));
-            ChangeRecorderJournalWriter::saveTo(changes, &file);
+            QVERIFY(ChangeRecorderJournalWriter::saveTo(changes, &file));
         }
 
         QFile file(fileName);

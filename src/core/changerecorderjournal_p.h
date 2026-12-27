@@ -68,7 +68,7 @@ private:
 class AKONADI_TESTS_EXPORT ChangeRecorderJournalWriter
 {
 public:
-    static void saveTo(const QQueue<Protocol::ChangeNotificationPtr> &changes, QIODevice *device);
+    static bool saveTo(const QQueue<Protocol::ChangeNotificationPtr> &changes, QIODevice *device);
 
 private:
     static ChangeRecorderJournalReader::LegacyType mapToLegacyType(Protocol::Command::Type type);

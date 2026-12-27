@@ -13,6 +13,9 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QSettings>
+#include <QTemporaryFile>
+
+#include <filesystem>
 
 using namespace Akonadi;
 
@@ -146,17 +149,33 @@ void ChangeRecorderPrivate::saveNotifications()
         return;
     }
 
-    QFile file(notificationsFileName());
-    QFileInfo info(file);
-    if (!QFile::exists(info.absolutePath())) {
-        QDir dir;
-        dir.mkpath(info.absolutePath());
+    // If saving fails, the file doesn't match pendingNotifications, so writeStartOffset() can't be used
+    m_needFullSave = true;
+
+    const QFileInfo journal(notificationsFileName());
+    if (!QFile::exists(journal.absolutePath())) {
+        QDir().mkpath(journal.absolutePath());
     }
-    if (!file.open(QIODevice::WriteOnly)) {
-        qCWarning(AKONADICORE_LOG) << "Could not save notifications to file" << file.fileName();
+
+    // Keep the old journal until the new one is complete, without syncing to disk on every change
+    std::filesystem::path temporaryPath;
+    {
+        QTemporaryFile file(journal.filePath());
+        if (!file.open() || !ChangeRecorderJournalWriter::saveTo(pendingNotifications, &file) || !file.flush()) {
+            qCWarning(AKONADICORE_LOG) << "Could not save notifications to file" << journal.filePath() << file.errorString();
+            return;
+        }
+        temporaryPath = file.filesystemFileName();
+        file.setAutoRemove(false);
+    }
+
+    std::error_code error;
+    std::filesystem::rename(temporaryPath, journal.filesystemFilePath(), error);
+    if (error) {
+        qCWarning(AKONADICORE_LOG) << "Could not replace notifications file" << journal.filePath() << error.message();
+        QFile::remove(temporaryPath);
         return;
     }
-    ChangeRecorderJournalWriter::saveTo(pendingNotifications, &file);
     m_needFullSave = false;
     m_startOffset = 0;
 }

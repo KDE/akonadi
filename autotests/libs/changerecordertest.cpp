@@ -16,8 +16,11 @@
 
 #include "qtest_akonadi.h"
 
+#include <QFileInfo>
 #include <QObject>
+#include <QScopeGuard>
 #include <QSettings>
+#include <QTemporaryDir>
 
 using namespace Akonadi;
 
@@ -35,14 +38,14 @@ private Q_SLOTS:
         AkonadiTest::checkTestIsIsolated();
         AkonadiTest::setAllResourcesOffline();
 
-        settings = new QSettings(QStringLiteral("kde.org"), QStringLiteral("akonadi-changerecordertest"), this);
+        QVERIFY(settingsDir.isValid());
+        settings = std::make_unique<QSettings>(settingsDir.filePath(QStringLiteral("recorder.ini")), QSettings::IniFormat);
     }
 
     // After each test
     void cleanup()
     {
-        // See ChangeRecorderPrivate::notificationsFileName()
-        QFile::remove(settings->fileName() + QStringLiteral("_changes.dat"));
+        QFile::remove(changesFileName());
     }
 
     void testChangeRecorder_data()
@@ -167,7 +170,67 @@ private Q_SLOTS:
         rec->changeProcessed();
     }
 
+    void testSaveKeepsPreviousFile()
+    {
+#ifdef Q_OS_WIN
+        QSKIP("An open file can't be replaced on Windows");
+#endif
+        auto rec = createChangeRecorder();
+        triggerChange(1);
+        QTRY_VERIFY(!rec->isEmpty());
+
+        QFile previous(changesFileName());
+        QVERIFY(previous.open(QIODevice::ReadOnly | QIODevice::Unbuffered));
+        const auto saved = previous.readAll();
+        QVERIFY(!saved.isEmpty());
+
+        triggerChange(2);
+        QVERIFY(AkonadiTest::akWaitForSignal(rec.get(), &ChangeRecorder::changesAdded, 1000));
+
+        // A crash while saving must leave the previous changes intact
+        QVERIFY(previous.seek(0));
+        QCOMPARE(previous.readAll(), saved);
+
+        rec = createChangeRecorder();
+        replayNextAndProcess(rec.get(), 1);
+        replayNextAndProcess(rec.get(), 2);
+        replayNextAndExpectNothing(rec.get());
+    }
+
+    void testReplayAfterFailedSave()
+    {
+        auto rec = createChangeRecorder();
+        triggerChange(1);
+        QTRY_VERIFY(!rec->isEmpty());
+
+        const auto folder = QFileInfo(changesFileName()).absolutePath();
+        const auto permissions = QFile::permissions(folder);
+        {
+            const auto restore = qScopeGuard([&] {
+                QFile::setPermissions(folder, permissions);
+            });
+            QVERIFY(QFile::setPermissions(folder, QFile::ReadOwner | QFile::ExeOwner));
+            if (QFileInfo(folder).isWritable()) {
+                QSKIP("Can't make the folder read-only");
+            }
+            triggerChange(2);
+            QVERIFY(AkonadiTest::akWaitForSignal(rec.get(), &ChangeRecorder::changesAdded, 1000));
+        }
+
+        // Removing the first change must also save the second one
+        replayNextAndProcess(rec.get(), 1);
+        rec = createChangeRecorder();
+        replayNextAndProcess(rec.get(), 2);
+        replayNextAndExpectNothing(rec.get());
+    }
+
 private:
+    // See ChangeRecorderPrivate::notificationsFileName()
+    QString changesFileName() const
+    {
+        return settings->fileName() + QStringLiteral("_changes.dat");
+    }
+
     void triggerChange(Akonadi::Item::Id uid)
     {
         static int s_num = 0;
@@ -221,7 +284,7 @@ private:
     std::unique_ptr<ChangeRecorder> createChangeRecorder()
     {
         auto rec = std::make_unique<ChangeRecorder>();
-        rec->setConfig(settings);
+        rec->setConfig(settings.get());
         rec->setAllMonitored();
         rec->itemFetchScope().fetchFullPayload();
         rec->itemFetchScope().fetchAllAttributes();
@@ -239,7 +302,8 @@ private:
         return rec;
     }
 
-    QSettings *settings = nullptr;
+    QTemporaryDir settingsDir;
+    std::unique_ptr<QSettings> settings;
     std::vector<std::unique_ptr<QSignalSpy>> spies;
 };
 
