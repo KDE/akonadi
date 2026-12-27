@@ -71,7 +71,7 @@ void ChangeRecorderPrivate::loadNotifications()
         for (int i = 0; i < size; ++i) {
             settings->setArrayIndex(i);
             auto msg = ChangeRecorderJournalReader::loadQSettingsNotification(settings);
-            if (msg->isValid()) {
+            if (msg && msg->isValid()) {
                 pendingNotifications << msg;
             }
         }
