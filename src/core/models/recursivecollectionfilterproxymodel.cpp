@@ -53,7 +53,7 @@ bool RecursiveCollectionFilterProxyModel::filterAcceptsRow(int sourceRow, const 
     if (!collection.isValid()) {
         return false;
     }
-    if (CollectionUtils::isUnifiedMailbox(collection)) {
+    if (d->excludeUnifiedMailBox && CollectionUtils::isUnifiedMailbox(collection)) {
         return false;
     }
     const bool checked = (rowIndex.data(Qt::CheckStateRole).toInt() == Qt::Checked);
