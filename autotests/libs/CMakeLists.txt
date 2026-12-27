@@ -61,6 +61,8 @@ add_akonadi_test(collectioncolorattributetest.cpp)
 add_akonadi_test(entitydisplayattributetest.cpp)
 add_akonadi_test(proxymodelstest.cpp)
 add_akonadi_test(collectionfilterproxymodeltest.cpp)
+add_akonadi_test(entityorderproxymodeltest.cpp)
+target_link_libraries(entityorderproxymodeltest KF6::ConfigCore)
 add_akonadi_test_widgets(actionstatemanagertest.cpp)
 target_sources(
     actionstatemanagertest

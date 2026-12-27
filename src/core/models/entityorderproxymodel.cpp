@@ -14,6 +14,8 @@
 #include <QUrl>
 #include <kconfig_version.h>
 
+#include <algorithm>
+
 #include "entitytreemodel.h"
 #include "item.h"
 
@@ -193,12 +195,20 @@ bool EntityOrderProxyModel::dropMimeData(const QMimeData *data, Qt::DropAction a
             existingList.append(configString(idx));
         }
     }
-    const int numberOfDroppedElement(droppedList.size());
-    for (int i = 0; i < numberOfDroppedElement; ++i) {
-        const QString &droppedItem = droppedList.at(i);
-        const int existingIndex = existingList.indexOf(droppedItem);
-        existingList.removeAt(existingIndex);
-        existingList.insert(row + i - (existingIndex > row ? 0 : 1), droppedList.at(i));
+    qsizetype insertPos = row;
+    for (const QString &droppedItem : std::as_const(droppedList)) {
+        const qsizetype existingIndex = existingList.indexOf(droppedItem);
+        if (existingIndex != -1) {
+            existingList.removeAt(existingIndex);
+            if (existingIndex < insertPos) {
+                --insertPos;
+            }
+        }
+    }
+    // The saved order can be shorter than the model
+    insertPos = std::min(insertPos, existingList.size());
+    for (const QString &droppedItem : std::as_const(droppedList)) {
+        existingList.insert(insertPos++, droppedItem);
     }
 
     d->m_orderConfig.writeEntry(configKey(parentCol), existingList);
