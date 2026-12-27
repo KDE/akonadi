@@ -834,6 +834,13 @@ void CollectionSync::setHierarchicalRemoteIds(bool hierarchical)
     d->hierarchicalRIDs = hierarchical;
 }
 
+void CollectionSync::rollbackIfIncomplete()
+{
+    if (!d->deliveryDone) {
+        rollback();
+    }
+}
+
 void CollectionSync::rollback()
 {
     if (d->currentTransaction) {

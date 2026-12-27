@@ -104,6 +104,11 @@ public:
     void rollback();
 
     /*!
+      Release a stream that will receive no more input without discarding a complete delivery.
+    */
+    void rollbackIfIncomplete();
+
+    /*!
      * Allows to specify parts of the collection that should not be changed if locally available.
      *
      * This is useful for resources to provide default values during the collection sync, while
