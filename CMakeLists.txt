@@ -219,12 +219,12 @@ ecm_setup_qtplugin_macro_names(
         PACKAGE_SETUP_AUTOMOC_VARIABLES
 )
 
-# Make sure the KF6Akonadi_DATA_DIR is absolute before passing it to KF6AkonadiConfig.cmake.in
+# Make sure the KPimAkonadi_DATA_DIR is absolute before passing it to KPimAkonadiConfig.cmake.in
 # otherwise build fails either on OSX CI, or for normal users
 if(IS_ABSOLUTE "${KDE_INSTALL_DATADIR_KF}")
-    set(KF5Akonadi_DATA_DIR "${KDE_INSTALL_DATADIR_KF}/akonadi")
+    set(KPimAkonadi_DATA_DIR "${KDE_INSTALL_DATADIR_KF}/akonadi")
 else()
-    set(KF5Akonadi_DATA_DIR "${CMAKE_INSTALL_PREFIX}/${KDE_INSTALL_DATADIR_KF}/akonadi")
+    set(KPimAkonadi_DATA_DIR "${CMAKE_INSTALL_PREFIX}/${KDE_INSTALL_DATADIR_KF}/akonadi")
 endif()
 
 check_symbol_exists(
@@ -496,7 +496,7 @@ configure_package_config_file(
     PATH_VARS
         AKONADI_DBUS_INTERFACES_INSTALL_DIR
         AKONADI_INCLUDE_DIR
-        KF5Akonadi_DATA_DIR
+        KPimAkonadi_DATA_DIR
 )
 
 install(

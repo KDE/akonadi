@@ -4,7 +4,9 @@ set_and_check(AKONADI_DBUS_INTERFACES_DIR "@PACKAGE_AKONADI_DBUS_INTERFACES_INST
 set_and_check(AKONADI_INCLUDE_DIR "@PACKAGE_AKONADI_INCLUDE_DIR@")
 
 # The directory where akonadi-xml.xsd and kcfg2dbus.xsl are installed
-set(KF5Akonadi_DATA_DIR "@PACKAGE_KF5Akonadi_DATA_DIR@")
+set(KPimAkonadi_DATA_DIR "@PACKAGE_KPimAkonadi_DATA_DIR@")
+# Compatibility alias
+set(KF5Akonadi_DATA_DIR "${KPimAkonadi_DATA_DIR}")
 
 # set the directories
 if(NOT AKONADI_INSTALL_DIR)
