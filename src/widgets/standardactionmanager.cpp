@@ -425,6 +425,23 @@ StandardActionManagerPrivate::StandardActionManagerPrivate(StandardActionManager
     setContextText(StandardActionManager::DeleteItems, StandardActionManager::ErrorMessageText, ki18n("Could not delete item: %1"));
     setContextText(StandardActionManager::DeleteItems, StandardActionManager::ErrorMessageTitle, ki18nc("@title:window", "Item Deletion Failed"));
 
+    setContextText(StandardActionManager::MoveCollectionsToTrash, StandardActionManager::ErrorMessageText, ki18n("Could not move folder to trash: %1"));
+    setContextText(StandardActionManager::MoveCollectionsToTrash,
+                   StandardActionManager::ErrorMessageTitle,
+                   ki18nc("@title:window", "Moving Folder to Trash Failed"));
+    setContextText(StandardActionManager::MoveItemsToTrash, StandardActionManager::ErrorMessageText, ki18n("Could not move item to trash: %1"));
+    setContextText(StandardActionManager::MoveItemsToTrash, StandardActionManager::ErrorMessageTitle, ki18nc("@title:window", "Moving Item to Trash Failed"));
+    setContextText(StandardActionManager::RestoreCollectionsFromTrash,
+                   StandardActionManager::ErrorMessageText,
+                   ki18n("Could not restore folder from trash: %1"));
+    setContextText(StandardActionManager::RestoreCollectionsFromTrash,
+                   StandardActionManager::ErrorMessageTitle,
+                   ki18nc("@title:window", "Restoring Folder From Trash Failed"));
+    setContextText(StandardActionManager::RestoreItemsFromTrash, StandardActionManager::ErrorMessageText, ki18n("Could not restore item from trash: %1"));
+    setContextText(StandardActionManager::RestoreItemsFromTrash,
+                   StandardActionManager::ErrorMessageTitle,
+                   ki18nc("@title:window", "Restoring Item From Trash Failed"));
+
     setContextText(StandardActionManager::RenameFavoriteCollection, StandardActionManager::DialogTitle, ki18nc("@title:window", "Rename Favorite"));
     setContextText(StandardActionManager::RenameFavoriteCollection, StandardActionManager::DialogText, ki18nc("@label:textbox name of the folder", "Name:"));
 
@@ -889,7 +906,7 @@ void StandardActionManagerPrivate::slotRestoreCollectionFromTrash()
     for (const Collection &collection : collections) {
         auto job = new TrashRestoreJob(collection, q);
         q->connect(job, &TrashRestoreJob::result, q, [this](KJob *job) {
-            moveCollectionToTrashResult(job);
+            restoreCollectionFromTrashResult(job);
         });
     }
 }
@@ -935,7 +952,7 @@ void StandardActionManagerPrivate::slotRestoreItemFromTrash()
 
     auto job = new TrashRestoreJob(items, q);
     q->connect(job, &TrashRestoreJob::result, q, [this](KJob *job) {
-        moveItemToTrashResult(job);
+        restoreItemFromTrashResult(job);
     });
 }
 
@@ -1489,12 +1506,30 @@ void StandardActionManagerPrivate::moveCollectionToTrashResult(KJob *job) const
     }
 }
 
+void StandardActionManagerPrivate::restoreCollectionFromTrashResult(KJob *job) const
+{
+    if (job->error()) {
+        KMessageBox::error(parentWidget,
+                           contextText(StandardActionManager::RestoreCollectionsFromTrash, StandardActionManager::ErrorMessageText, job->errorString()),
+                           contextText(StandardActionManager::RestoreCollectionsFromTrash, StandardActionManager::ErrorMessageTitle));
+    }
+}
+
 void StandardActionManagerPrivate::moveItemToTrashResult(KJob *job) const
 {
     if (job->error()) {
         KMessageBox::error(parentWidget,
                            contextText(StandardActionManager::MoveItemsToTrash, StandardActionManager::ErrorMessageText, job->errorString()),
                            contextText(StandardActionManager::MoveItemsToTrash, StandardActionManager::ErrorMessageTitle));
+    }
+}
+
+void StandardActionManagerPrivate::restoreItemFromTrashResult(KJob *job) const
+{
+    if (job->error()) {
+        KMessageBox::error(parentWidget,
+                           contextText(StandardActionManager::RestoreItemsFromTrash, StandardActionManager::ErrorMessageText, job->errorString()),
+                           contextText(StandardActionManager::RestoreItemsFromTrash, StandardActionManager::ErrorMessageTitle));
     }
 }
 

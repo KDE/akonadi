@@ -133,7 +133,9 @@ public:
     void collectionCreationResult(KJob *job) const;
     void collectionDeletionResult(KJob *job) const;
     void moveCollectionToTrashResult(KJob *job) const;
+    void restoreCollectionFromTrashResult(KJob *job) const;
     void moveItemToTrashResult(KJob *job) const;
+    void restoreItemFromTrashResult(KJob *job) const;
     void itemDeletionResult(KJob *job) const;
     void resourceCreationResult(KJob *job) const;
     void pasteResult(KJob *job) const;
