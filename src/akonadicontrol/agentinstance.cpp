@@ -9,6 +9,9 @@
 
 #include "agentmanager.h"
 
+#include <QDBusPendingCallWatcher>
+#include <QDBusPendingReply>
+
 AgentInstance::AgentInstance(AgentManager &manager)
     : mManager(manager)
 {
@@ -59,15 +62,22 @@ bool AgentInstance::obtainAgentInterface()
     connect(mAgentStatusInterface.get(), &OrgFreedesktopAkonadiAgentStatusInterface::error, this, &AgentInstance::error);
     connect(mAgentStatusInterface.get(), &OrgFreedesktopAkonadiAgentStatusInterface::onlineChanged, this, &AgentInstance::onlineChanged);
 
-    QDBusReply<QString> accountIdReply = mAccountInterface->accountId();
-
-    if (accountIdReply.error().type() == QDBusError::UnknownObject) {
-        // doesn't actually exist
-        mAccountInterface.reset();
-    } else {
+    if (mAccountInterface) {
         connect(mAccountInterface.get(), &OrgFreedesktopAkonadiAgentAccountInterface::accountIdChanged, this, &AgentInstance::accountIdChanged);
 
-        mAccountId = mAccountInterface->accountId();
+        // Don't block: the agent might itself be waiting for a reply from us while starting
+        auto watcher = new QDBusPendingCallWatcher(mAccountInterface->accountId(), mAccountInterface.get());
+        connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *watcher) {
+            const QDBusPendingReply<QString> reply = *watcher;
+            if (!reply.isError()) {
+                accountIdChanged(reply.value());
+            } else if (reply.error().type() == QDBusError::UnknownObject) {
+                // doesn't actually exist
+                mAccountInterface.release()->deleteLater();
+            } else {
+                errorHandler(reply.error());
+            }
+        });
     }
 
     mDBusServiceRegistered = true;
