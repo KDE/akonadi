@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:02+0000\n"
+"POT-Creation-Date: 2026-12-28 01:05+0000\n"
 "PO-Revision-Date: 2026-02-24 01:59+0200\n"
 "Last-Translator: Liudas Ališauskas <liudas@akmc.lt>\n"
 "Language-Team: Lithuanian <kde-i18n-lt@kde.org>\n"
@@ -152,13 +152,13 @@ msgstr "Nepavyko gauti rinkinio atributo sinchronizavimui."
 msgid "The requested item no longer exists"
 msgstr "Užklausto elemento daugiau nebėra"
 
-#: agentbase/resourcebase.cpp:1300
+#: agentbase/resourcebase.cpp:1310
 #, fuzzy, kde-format
 #| msgid "Failed to retrieve collection for sync."
 msgid "Failed to fetch collection for collection sync."
 msgstr "Nepavyko gauti rinkinio sinchronizavimui."
 
-#: agentbase/resourcebase.cpp:1336
+#: agentbase/resourcebase.cpp:1346
 #, fuzzy, kde-format
 #| msgid "Failed to retrieve collection for attribute sync."
 msgid "Failed to fetch collection for collection attributes sync."
@@ -2383,36 +2383,88 @@ msgid "Item Deletion Failed"
 msgstr "Nepavyko ištrinti elemento"
 
 #: widgets/standardactionmanager.cpp:428
+#, fuzzy, kde-format
+#| msgid "Could not create folder: %1"
+msgid "Could not move folder to trash: %1"
+msgstr "Nepavyko sukurti aplanko: %1"
+
+#: widgets/standardactionmanager.cpp:431
+#, fuzzy, kde-format
+#| msgid "Move Folder To Trash"
+msgctxt "@title:window"
+msgid "Moving Folder to Trash Failed"
+msgstr "Perkelti aplanką į šiukšlinę"
+
+#: widgets/standardactionmanager.cpp:432
+#, fuzzy, kde-format
+#| msgid "Could not delete item: %1"
+msgid "Could not move item to trash: %1"
+msgstr "Nepavyko ištrinti elemento: %1"
+
+#: widgets/standardactionmanager.cpp:433
+#, fuzzy, kde-format
+#| msgid "Move Item To Trash"
+msgctxt "@title:window"
+msgid "Moving Item to Trash Failed"
+msgstr "Perkelti elementą į šiukšlinę"
+
+#: widgets/standardactionmanager.cpp:436
+#, fuzzy, kde-format
+#| msgid "Could not create folder: %1"
+msgid "Could not restore folder from trash: %1"
+msgstr "Nepavyko sukurti aplanko: %1"
+
+#: widgets/standardactionmanager.cpp:439
+#, fuzzy, kde-format
+#| msgid "Restore Folder From Trash"
+msgctxt "@title:window"
+msgid "Restoring Folder From Trash Failed"
+msgstr "Atkurti aplanką iš šiukšlinės"
+
+#: widgets/standardactionmanager.cpp:440
+#, fuzzy, kde-format
+#| msgid "Could not delete item: %1"
+msgid "Could not restore item from trash: %1"
+msgstr "Nepavyko ištrinti elemento: %1"
+
+#: widgets/standardactionmanager.cpp:443
+#, fuzzy, kde-format
+#| msgid "Restore Item From Trash"
+msgctxt "@title:window"
+msgid "Restoring Item From Trash Failed"
+msgstr "Atkurti elementą iš šiukšlinės"
+
+#: widgets/standardactionmanager.cpp:445
 #, kde-format
 msgctxt "@title:window"
 msgid "Rename Favorite"
 msgstr "Pervadinti mėgstamą"
 
-#: widgets/standardactionmanager.cpp:429
+#: widgets/standardactionmanager.cpp:446
 #, kde-format
 msgctxt "@label:textbox name of the folder"
 msgid "Name:"
 msgstr "Pavadinimas:"
 
-#: widgets/standardactionmanager.cpp:431
+#: widgets/standardactionmanager.cpp:448
 #, kde-format
 msgctxt "@title:window"
 msgid "New Resource"
 msgstr "Naujas išteklius"
 
-#: widgets/standardactionmanager.cpp:432
+#: widgets/standardactionmanager.cpp:449
 #, kde-format
 msgid "Could not create resource: %1"
 msgstr "Nepavyko sukurti ištekliaus: %1"
 
-#: widgets/standardactionmanager.cpp:433
+#: widgets/standardactionmanager.cpp:450
 #, fuzzy, kde-format
 #| msgid "Resource creation failed"
 msgctxt "@title:window"
 msgid "Resource Creation Failed"
 msgstr "Nepavyko sukurti ištekliaus"
 
-#: widgets/standardactionmanager.cpp:437
+#: widgets/standardactionmanager.cpp:454
 #, kde-format
 msgid "Do you really want to delete this resource?"
 msgid_plural "Do you really want to delete %1 resources?"
@@ -2421,7 +2473,7 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: widgets/standardactionmanager.cpp:440
+#: widgets/standardactionmanager.cpp:457
 #, kde-format
 msgctxt "@title:window"
 msgid "Delete Resource?"
@@ -2431,39 +2483,39 @@ msgstr[1] "Ištrinti išteklius?"
 msgstr[2] "Ištrinti išteklius?"
 msgstr[3] "Ištrinti išteklius?"
 
-#: widgets/standardactionmanager.cpp:442
+#: widgets/standardactionmanager.cpp:459
 #, kde-format
 msgid "Could not paste data: %1"
 msgstr "Nepavyko įdėti duomenų: %1"
 
-#: widgets/standardactionmanager.cpp:443
+#: widgets/standardactionmanager.cpp:460
 #, kde-format
 msgctxt "@title:window"
 msgid "Paste Failed"
 msgstr "Nepavyko įdėti"
 
-#: widgets/standardactionmanager.cpp:775
+#: widgets/standardactionmanager.cpp:792
 #, kde-format
 msgid "We can not add \"/\" in folder name."
 msgstr ""
 
-#: widgets/standardactionmanager.cpp:775 widgets/standardactionmanager.cpp:779
+#: widgets/standardactionmanager.cpp:792 widgets/standardactionmanager.cpp:796
 #, kde-format
 msgctxt "@title:window"
 msgid "Create New Folder Error"
 msgstr "Naujo aplanko sukūrimo klaida"
 
-#: widgets/standardactionmanager.cpp:779
+#: widgets/standardactionmanager.cpp:796
 #, kde-format
 msgid "We can not add \".\" at begin or end of folder name."
 msgstr ""
 
-#: widgets/standardactionmanager.cpp:1636
+#: widgets/standardactionmanager.cpp:1671
 #, kde-format
 msgid "Move to This Folder"
 msgstr "Perkelti į šį aplanką"
 
-#: widgets/standardactionmanager.cpp:1636
+#: widgets/standardactionmanager.cpp:1671
 #, kde-format
 msgid "Copy to This Folder"
 msgstr "Kopijuoti į šį aplanką"

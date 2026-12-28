@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:02+0000\n"
+"POT-Creation-Date: 2026-12-28 01:05+0000\n"
 "PO-Revision-Date: 2012-07-11 10:23+0700\n"
 "Last-Translator: Khoem Sokhem <khoemsokhem@khmeros.info>\n"
 "Language-Team: Khmer\n"
@@ -163,13 +163,13 @@ msgstr "បាន​បរាជ័យ​ក្នុង​ការ​ទៅ​
 msgid "The requested item no longer exists"
 msgstr "គ្មាន​ធាតុ​ដែល​បាន​ទាមទារ​ទៀត​ឡើយ​​"
 
-#: agentbase/resourcebase.cpp:1300
+#: agentbase/resourcebase.cpp:1310
 #, fuzzy, kde-format
 #| msgid "Failed to fetch the resource collection."
 msgid "Failed to fetch collection for collection sync."
 msgstr "បាន​បរាជ័យ​ក្នុង​ការ​ទៅ​ប្រមូល​យក​​​សម្រាំង​ធនធាន ។"
 
-#: agentbase/resourcebase.cpp:1336
+#: agentbase/resourcebase.cpp:1346
 #, fuzzy, kde-format
 #| msgid "Failed to fetch the resource collection."
 msgid "Failed to fetch collection for collection attributes sync."
@@ -2475,84 +2475,136 @@ msgid "Item Deletion Failed"
 msgstr "បាន​បរាជ័យ​ការ​លុប​ធាតុ​"
 
 #: widgets/standardactionmanager.cpp:428
+#, fuzzy, kde-format
+#| msgid "Could not create folder: %1"
+msgid "Could not move folder to trash: %1"
+msgstr "មិន​អាច​បង្កើត​ថត ៖ %1"
+
+#: widgets/standardactionmanager.cpp:431
+#, fuzzy, kde-format
+#| msgid "Move Folder To Trash"
+msgctxt "@title:window"
+msgid "Moving Folder to Trash Failed"
+msgstr "ផ្លាស់ទី​ថត​ទៅ​ធុងសំរាម"
+
+#: widgets/standardactionmanager.cpp:432
+#, fuzzy, kde-format
+#| msgid "Could not delete item: %1"
+msgid "Could not move item to trash: %1"
+msgstr "មិន​អាច​លុប​ថត ៖ %1​"
+
+#: widgets/standardactionmanager.cpp:433
+#, fuzzy, kde-format
+#| msgid "Move Item To Trash"
+msgctxt "@title:window"
+msgid "Moving Item to Trash Failed"
+msgstr "ផ្លាស់ទី​ធាតុ​ទៅ​ធុងសំរាម"
+
+#: widgets/standardactionmanager.cpp:436
+#, fuzzy, kde-format
+#| msgid "Could not create folder: %1"
+msgid "Could not restore folder from trash: %1"
+msgstr "មិន​អាច​បង្កើត​ថត ៖ %1"
+
+#: widgets/standardactionmanager.cpp:439
+#, fuzzy, kde-format
+#| msgid "Restore Folder From Trash"
+msgctxt "@title:window"
+msgid "Restoring Folder From Trash Failed"
+msgstr "ស្ដារ​ថត​ពី​ធុងសំរាម"
+
+#: widgets/standardactionmanager.cpp:440
+#, fuzzy, kde-format
+#| msgid "Could not delete item: %1"
+msgid "Could not restore item from trash: %1"
+msgstr "មិន​អាច​លុប​ថត ៖ %1​"
+
+#: widgets/standardactionmanager.cpp:443
+#, fuzzy, kde-format
+#| msgid "Restore Item From Trash"
+msgctxt "@title:window"
+msgid "Restoring Item From Trash Failed"
+msgstr "ស្ដារ​ធាតុ​ពី​ធុងសំរាម"
+
+#: widgets/standardactionmanager.cpp:445
 #, kde-format
 msgctxt "@title:window"
 msgid "Rename Favorite"
 msgstr "ប្ដូរ​ឈ្មោះ​សំណព្វ​"
 
-#: widgets/standardactionmanager.cpp:429
+#: widgets/standardactionmanager.cpp:446
 #, kde-format
 msgctxt "@label:textbox name of the folder"
 msgid "Name:"
 msgstr "ឈ្មោះ ៖​​"
 
-#: widgets/standardactionmanager.cpp:431
+#: widgets/standardactionmanager.cpp:448
 #, kde-format
 msgctxt "@title:window"
 msgid "New Resource"
 msgstr "ធនធាន​ថ្មី​"
 
-#: widgets/standardactionmanager.cpp:432
+#: widgets/standardactionmanager.cpp:449
 #, kde-format
 msgid "Could not create resource: %1"
 msgstr "មិន​អាច​បង្កើត​ធនធាន​ ៖​​ %1 បាន​ឡើយ​"
 
-#: widgets/standardactionmanager.cpp:433
+#: widgets/standardactionmanager.cpp:450
 #, fuzzy, kde-format
 #| msgid "Resource creation failed"
 msgctxt "@title:window"
 msgid "Resource Creation Failed"
 msgstr "បាន​បរាជ័យ​ការ​បង្កើត​ធនធាន​"
 
-#: widgets/standardactionmanager.cpp:437
+#: widgets/standardactionmanager.cpp:454
 #, kde-format
 msgid "Do you really want to delete this resource?"
 msgid_plural "Do you really want to delete %1 resources?"
 msgstr[0] "តើ​អ្នក​ពិតជា​ចង់​លុប​ធនធាន​​ %1 ឬ ?"
 
-#: widgets/standardactionmanager.cpp:440
+#: widgets/standardactionmanager.cpp:457
 #, kde-format
 msgctxt "@title:window"
 msgid "Delete Resource?"
 msgid_plural "Delete Resources?"
 msgstr[0] "លុប​ធនធាន​ឬ​ ?"
 
-#: widgets/standardactionmanager.cpp:442
+#: widgets/standardactionmanager.cpp:459
 #, kde-format
 msgid "Could not paste data: %1"
 msgstr "មិនអាច​បិទភ្ជាប់​​ទិន្នន័យ ៖ %1"
 
-#: widgets/standardactionmanager.cpp:443
+#: widgets/standardactionmanager.cpp:460
 #, fuzzy, kde-format
 #| msgid "Paste failed"
 msgctxt "@title:window"
 msgid "Paste Failed"
 msgstr "បាន​បរាជ័យ​ក្នុង​ការ​បិទភ្ជាប់"
 
-#: widgets/standardactionmanager.cpp:775
+#: widgets/standardactionmanager.cpp:792
 #, kde-format
 msgid "We can not add \"/\" in folder name."
 msgstr "យើង​មិន​អាច​បន្ថែម \"/\" ទៅ​ក្នុង​ឈ្មោះ​ថត​បាន​ទេ ។"
 
-#: widgets/standardactionmanager.cpp:775 widgets/standardactionmanager.cpp:779
+#: widgets/standardactionmanager.cpp:792 widgets/standardactionmanager.cpp:796
 #, fuzzy, kde-format
 #| msgid "Create new folder error"
 msgctxt "@title:window"
 msgid "Create New Folder Error"
 msgstr "បង្កើត​កំហុស​ថត​ថ្មី"
 
-#: widgets/standardactionmanager.cpp:779
+#: widgets/standardactionmanager.cpp:796
 #, fuzzy, kde-format
 #| msgid "We can not add \"/\" in folder name."
 msgid "We can not add \".\" at begin or end of folder name."
 msgstr "យើង​មិន​អាច​បន្ថែម \"/\" ទៅ​ក្នុង​ឈ្មោះ​ថត​បាន​ទេ ។"
 
-#: widgets/standardactionmanager.cpp:1636
+#: widgets/standardactionmanager.cpp:1671
 #, kde-format
 msgid "Move to This Folder"
 msgstr "ផ្លាស់​ទី​​ទៅ​​ថត​នេះ "
 
-#: widgets/standardactionmanager.cpp:1636
+#: widgets/standardactionmanager.cpp:1671
 #, kde-format
 msgid "Copy to This Folder"
 msgstr "ចម្លង​ទៅ​ថត​នេះ​"

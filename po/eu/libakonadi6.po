@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:02+0000\n"
+"POT-Creation-Date: 2026-12-28 01:05+0000\n"
 "PO-Revision-Date: 2026-07-28 09:45+0200\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -150,12 +150,12 @@ msgstr "Atributuak sinkronizatzeko bilduma eskuratzean huts egin du."
 msgid "The requested item no longer exists"
 msgstr "Eskatutako elementua ez existitzen dagoeneko"
 
-#: agentbase/resourcebase.cpp:1300
+#: agentbase/resourcebase.cpp:1310
 #, kde-format
 msgid "Failed to fetch collection for collection sync."
 msgstr "Ezin izan du bilduma sinkronizatzeko bilduma eskuratu."
 
-#: agentbase/resourcebase.cpp:1336
+#: agentbase/resourcebase.cpp:1346
 #, kde-format
 msgid "Failed to fetch collection for collection attributes sync."
 msgstr "Bilduma sinkronizatzeko bilduma eskuratzean huts egin du."
@@ -2445,42 +2445,94 @@ msgid "Item Deletion Failed"
 msgstr "Elementua ezabatzeak huts egin du"
 
 #: widgets/standardactionmanager.cpp:428
+#, fuzzy, kde-format
+#| msgid "Could not create folder: %1"
+msgid "Could not move folder to trash: %1"
+msgstr "Ezin du karpeta sortu: %1"
+
+#: widgets/standardactionmanager.cpp:431
+#, fuzzy, kde-format
+#| msgid "Move Folder To Trash"
+msgctxt "@title:window"
+msgid "Moving Folder to Trash Failed"
+msgstr "Mugitu karpeta zakarrontzira"
+
+#: widgets/standardactionmanager.cpp:432
+#, fuzzy, kde-format
+#| msgid "Could not delete item: %1"
+msgid "Could not move item to trash: %1"
+msgstr "Ezin izan du elementua ezabatu: %1"
+
+#: widgets/standardactionmanager.cpp:433
+#, fuzzy, kde-format
+#| msgid "Move Item To Trash"
+msgctxt "@title:window"
+msgid "Moving Item to Trash Failed"
+msgstr "Bota elementua zakarrontzira"
+
+#: widgets/standardactionmanager.cpp:436
+#, fuzzy, kde-format
+#| msgid "Could not create folder: %1"
+msgid "Could not restore folder from trash: %1"
+msgstr "Ezin du karpeta sortu: %1"
+
+#: widgets/standardactionmanager.cpp:439
+#, fuzzy, kde-format
+#| msgid "Restore Folder From Trash"
+msgctxt "@title:window"
+msgid "Restoring Folder From Trash Failed"
+msgstr "Lehengoratu karpeta zakarrontzitik"
+
+#: widgets/standardactionmanager.cpp:440
+#, fuzzy, kde-format
+#| msgid "Could not delete item: %1"
+msgid "Could not restore item from trash: %1"
+msgstr "Ezin izan du elementua ezabatu: %1"
+
+#: widgets/standardactionmanager.cpp:443
+#, fuzzy, kde-format
+#| msgid "Restore Item From Trash"
+msgctxt "@title:window"
+msgid "Restoring Item From Trash Failed"
+msgstr "Lehengoratu elementua zakarrontzitik"
+
+#: widgets/standardactionmanager.cpp:445
 #, kde-format
 msgctxt "@title:window"
 msgid "Rename Favorite"
 msgstr "Berrizendatu gogokoa"
 
-#: widgets/standardactionmanager.cpp:429
+#: widgets/standardactionmanager.cpp:446
 #, kde-format
 msgctxt "@label:textbox name of the folder"
 msgid "Name:"
 msgstr "Izena:"
 
-#: widgets/standardactionmanager.cpp:431
+#: widgets/standardactionmanager.cpp:448
 #, kde-format
 msgctxt "@title:window"
 msgid "New Resource"
 msgstr "Baliabide berria"
 
-#: widgets/standardactionmanager.cpp:432
+#: widgets/standardactionmanager.cpp:449
 #, kde-format
 msgid "Could not create resource: %1"
 msgstr "Ezin izan da baliabidea sortu: %1"
 
-#: widgets/standardactionmanager.cpp:433
+#: widgets/standardactionmanager.cpp:450
 #, kde-format
 msgctxt "@title:window"
 msgid "Resource Creation Failed"
 msgstr "Baliabidea sortzeak huts egin du"
 
-#: widgets/standardactionmanager.cpp:437
+#: widgets/standardactionmanager.cpp:454
 #, kde-format
 msgid "Do you really want to delete this resource?"
 msgid_plural "Do you really want to delete %1 resources?"
 msgstr[0] "Benetan ezabatu nahi duzu baliabide hau?"
 msgstr[1] "Benetan ezabatu nahi dituzu %1 baliabide?"
 
-#: widgets/standardactionmanager.cpp:440
+#: widgets/standardactionmanager.cpp:457
 #, kde-format
 msgctxt "@title:window"
 msgid "Delete Resource?"
@@ -2488,39 +2540,39 @@ msgid_plural "Delete Resources?"
 msgstr[0] "Baliabidea ezabatu?"
 msgstr[1] "Baliabideak ezabatu?"
 
-#: widgets/standardactionmanager.cpp:442
+#: widgets/standardactionmanager.cpp:459
 #, kde-format
 msgid "Could not paste data: %1"
 msgstr "Ezin izan da daturik itsatsi: %1"
 
-#: widgets/standardactionmanager.cpp:443
+#: widgets/standardactionmanager.cpp:460
 #, kde-format
 msgctxt "@title:window"
 msgid "Paste Failed"
 msgstr "Itsasteak huts egin du"
 
-#: widgets/standardactionmanager.cpp:775
+#: widgets/standardactionmanager.cpp:792
 #, kde-format
 msgid "We can not add \"/\" in folder name."
 msgstr "Ezin da «/» gehitu karpeta baten izenean."
 
-#: widgets/standardactionmanager.cpp:775 widgets/standardactionmanager.cpp:779
+#: widgets/standardactionmanager.cpp:792 widgets/standardactionmanager.cpp:796
 #, kde-format
 msgctxt "@title:window"
 msgid "Create New Folder Error"
 msgstr "Karpeta berria sortzeko errorea"
 
-#: widgets/standardactionmanager.cpp:779
+#: widgets/standardactionmanager.cpp:796
 #, kde-format
 msgid "We can not add \".\" at begin or end of folder name."
 msgstr "Ezin da «.» gehitu karpeta-izen baten hasieran edo bukaeran."
 
-#: widgets/standardactionmanager.cpp:1636
+#: widgets/standardactionmanager.cpp:1671
 #, kde-format
 msgid "Move to This Folder"
 msgstr "Mugitu karpeta honetara"
 
-#: widgets/standardactionmanager.cpp:1636
+#: widgets/standardactionmanager.cpp:1671
 #, kde-format
 msgid "Copy to This Folder"
 msgstr "Kopiatu karpeta honetara"

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:02+0000\n"
+"POT-Creation-Date: 2026-12-28 01:05+0000\n"
 "PO-Revision-Date: 2026-12-03 07:28+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -154,12 +154,12 @@ msgstr "Pridobivanje zbirke za uskladitev atributov ni uspelo."
 msgid "The requested item no longer exists"
 msgstr "Zahtevan predmet ne obstaja več"
 
-#: agentbase/resourcebase.cpp:1300
+#: agentbase/resourcebase.cpp:1310
 #, kde-format
 msgid "Failed to fetch collection for collection sync."
 msgstr "Pridobivanje zbirke za uskladitev ni uspelo."
 
-#: agentbase/resourcebase.cpp:1336
+#: agentbase/resourcebase.cpp:1346
 #, kde-format
 msgid "Failed to fetch collection for collection attributes sync."
 msgstr "Pridobivanje zbirke za uskladitev atributov zbirke ni uspelo."
@@ -2478,35 +2478,87 @@ msgid "Item Deletion Failed"
 msgstr "Brisanje predmeta ni uspelo"
 
 #: widgets/standardactionmanager.cpp:428
+#, fuzzy, kde-format
+#| msgid "Could not create folder: %1"
+msgid "Could not move folder to trash: %1"
+msgstr "Ni bilo mogoče ustvariti mape: %1"
+
+#: widgets/standardactionmanager.cpp:431
+#, fuzzy, kde-format
+#| msgid "Move Folder To Trash"
+msgctxt "@title:window"
+msgid "Moving Folder to Trash Failed"
+msgstr "Premakni mapo v smeti"
+
+#: widgets/standardactionmanager.cpp:432
+#, fuzzy, kde-format
+#| msgid "Could not delete item: %1"
+msgid "Could not move item to trash: %1"
+msgstr "Ni bilo mogoče izbrisati predmeta: %1"
+
+#: widgets/standardactionmanager.cpp:433
+#, fuzzy, kde-format
+#| msgid "Move Item To Trash"
+msgctxt "@title:window"
+msgid "Moving Item to Trash Failed"
+msgstr "Premakni predmet v smeti"
+
+#: widgets/standardactionmanager.cpp:436
+#, fuzzy, kde-format
+#| msgid "Could not create folder: %1"
+msgid "Could not restore folder from trash: %1"
+msgstr "Ni bilo mogoče ustvariti mape: %1"
+
+#: widgets/standardactionmanager.cpp:439
+#, fuzzy, kde-format
+#| msgid "Restore Folder From Trash"
+msgctxt "@title:window"
+msgid "Restoring Folder From Trash Failed"
+msgstr "Obnovi mapo iz smeti"
+
+#: widgets/standardactionmanager.cpp:440
+#, fuzzy, kde-format
+#| msgid "Could not delete item: %1"
+msgid "Could not restore item from trash: %1"
+msgstr "Ni bilo mogoče izbrisati predmeta: %1"
+
+#: widgets/standardactionmanager.cpp:443
+#, fuzzy, kde-format
+#| msgid "Restore Item From Trash"
+msgctxt "@title:window"
+msgid "Restoring Item From Trash Failed"
+msgstr "Obnovi predmet iz smeti"
+
+#: widgets/standardactionmanager.cpp:445
 #, kde-format
 msgctxt "@title:window"
 msgid "Rename Favorite"
 msgstr "Preimenuj priljubljeno"
 
-#: widgets/standardactionmanager.cpp:429
+#: widgets/standardactionmanager.cpp:446
 #, kde-format
 msgctxt "@label:textbox name of the folder"
 msgid "Name:"
 msgstr "Ime:"
 
-#: widgets/standardactionmanager.cpp:431
+#: widgets/standardactionmanager.cpp:448
 #, kde-format
 msgctxt "@title:window"
 msgid "New Resource"
 msgstr "Nov vir"
 
-#: widgets/standardactionmanager.cpp:432
+#: widgets/standardactionmanager.cpp:449
 #, kde-format
 msgid "Could not create resource: %1"
 msgstr "Vira ni bilo mogoče ustvariti: %1"
 
-#: widgets/standardactionmanager.cpp:433
+#: widgets/standardactionmanager.cpp:450
 #, kde-format
 msgctxt "@title:window"
 msgid "Resource Creation Failed"
 msgstr "Ustvarjanje vira ni uspelo"
 
-#: widgets/standardactionmanager.cpp:437
+#: widgets/standardactionmanager.cpp:454
 #, kde-format
 msgid "Do you really want to delete this resource?"
 msgid_plural "Do you really want to delete %1 resources?"
@@ -2515,7 +2567,7 @@ msgstr[1] "Ali resnično želite izbrisati %1 vir?"
 msgstr[2] "Ali resnično želite izbrisati %1 vira?"
 msgstr[3] "Ali resnično želite izbrisati %1 vire?"
 
-#: widgets/standardactionmanager.cpp:440
+#: widgets/standardactionmanager.cpp:457
 #, kde-format
 msgctxt "@title:window"
 msgid "Delete Resource?"
@@ -2525,39 +2577,39 @@ msgstr[1] "Izbrišem vir?"
 msgstr[2] "Izbrišem vira?"
 msgstr[3] "Izbrišem vire?"
 
-#: widgets/standardactionmanager.cpp:442
+#: widgets/standardactionmanager.cpp:459
 #, kde-format
 msgid "Could not paste data: %1"
 msgstr "Podatkov ni bilo mogoče prilepiti: %1"
 
-#: widgets/standardactionmanager.cpp:443
+#: widgets/standardactionmanager.cpp:460
 #, kde-format
 msgctxt "@title:window"
 msgid "Paste Failed"
 msgstr "Lepljenje ni uspelo"
 
-#: widgets/standardactionmanager.cpp:775
+#: widgets/standardactionmanager.cpp:792
 #, kde-format
 msgid "We can not add \"/\" in folder name."
 msgstr "Znaka »/« ni mogoče dodati v ime mape."
 
-#: widgets/standardactionmanager.cpp:775 widgets/standardactionmanager.cpp:779
+#: widgets/standardactionmanager.cpp:792 widgets/standardactionmanager.cpp:796
 #, kde-format
 msgctxt "@title:window"
 msgid "Create New Folder Error"
 msgstr "Napaka pri ustvarjanju nove mape"
 
-#: widgets/standardactionmanager.cpp:779
+#: widgets/standardactionmanager.cpp:796
 #, kde-format
 msgid "We can not add \".\" at begin or end of folder name."
 msgstr "Pike ni mogoče dodati na začetek ali konec imena mape."
 
-#: widgets/standardactionmanager.cpp:1636
+#: widgets/standardactionmanager.cpp:1671
 #, kde-format
 msgid "Move to This Folder"
 msgstr "Premakni v to mapo"
 
-#: widgets/standardactionmanager.cpp:1636
+#: widgets/standardactionmanager.cpp:1671
 #, kde-format
 msgid "Copy to This Folder"
 msgstr "Kopiraj v to mapo"

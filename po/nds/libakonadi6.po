@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:02+0000\n"
+"POT-Creation-Date: 2026-12-28 01:05+0000\n"
 "PO-Revision-Date: 2014-09-18 22:53+0200\n"
 "Last-Translator: Sönke Dibbern <s_dibbern@web.de>\n"
 "Language-Team: Low Saxon <kde-i18n-nds@kde.org>\n"
@@ -156,13 +156,13 @@ msgstr "De Ressource-Sammeln lett sik nich halen."
 msgid "The requested item no longer exists"
 msgstr "Anfraagt Objekt nich mehr vörhannen."
 
-#: agentbase/resourcebase.cpp:1300
+#: agentbase/resourcebase.cpp:1310
 #, fuzzy, kde-format
 #| msgid "Failed to fetch the resource collection."
 msgid "Failed to fetch collection for collection sync."
 msgstr "De Ressource-Sammeln lett sik nich halen."
 
-#: agentbase/resourcebase.cpp:1336
+#: agentbase/resourcebase.cpp:1346
 #, fuzzy, kde-format
 #| msgid "Failed to fetch the resource collection."
 msgid "Failed to fetch collection for collection attributes sync."
@@ -2524,43 +2524,95 @@ msgid "Item Deletion Failed"
 msgstr "Wegdoon vun den Indrag fehlslaan"
 
 #: widgets/standardactionmanager.cpp:428
+#, fuzzy, kde-format
+#| msgid "Could not create folder: %1"
+msgid "Could not move folder to trash: %1"
+msgstr "Orner \"%1\" lett sik nich opstellen"
+
+#: widgets/standardactionmanager.cpp:431
+#, fuzzy, kde-format
+#| msgid "Move Folder To Trash"
+msgctxt "@title:window"
+msgid "Moving Folder to Trash Failed"
+msgstr "Orner na Affalltünn verschuven"
+
+#: widgets/standardactionmanager.cpp:432
+#, fuzzy, kde-format
+#| msgid "Could not delete item: %1"
+msgid "Could not move item to trash: %1"
+msgstr "Indrag \"%1\" lett sik nich wegdoon"
+
+#: widgets/standardactionmanager.cpp:433
+#, fuzzy, kde-format
+#| msgid "Move Item To Trash"
+msgctxt "@title:window"
+msgid "Moving Item to Trash Failed"
+msgstr "Indrag na Affalltünn verschuven"
+
+#: widgets/standardactionmanager.cpp:436
+#, fuzzy, kde-format
+#| msgid "Could not create folder: %1"
+msgid "Could not restore folder from trash: %1"
+msgstr "Orner \"%1\" lett sik nich opstellen"
+
+#: widgets/standardactionmanager.cpp:439
+#, fuzzy, kde-format
+#| msgid "Restore Folder From Trash"
+msgctxt "@title:window"
+msgid "Restoring Folder From Trash Failed"
+msgstr "Orner ut Affall wedderherstellen"
+
+#: widgets/standardactionmanager.cpp:440
+#, fuzzy, kde-format
+#| msgid "Could not delete item: %1"
+msgid "Could not restore item from trash: %1"
+msgstr "Indrag \"%1\" lett sik nich wegdoon"
+
+#: widgets/standardactionmanager.cpp:443
+#, fuzzy, kde-format
+#| msgid "Restore Item From Trash"
+msgctxt "@title:window"
+msgid "Restoring Item From Trash Failed"
+msgstr "Indrag ut Affall wedderherstellen"
+
+#: widgets/standardactionmanager.cpp:445
 #, kde-format
 msgctxt "@title:window"
 msgid "Rename Favorite"
 msgstr "Leesteken ümnömen"
 
-#: widgets/standardactionmanager.cpp:429
+#: widgets/standardactionmanager.cpp:446
 #, kde-format
 msgctxt "@label:textbox name of the folder"
 msgid "Name:"
 msgstr "Naam:"
 
-#: widgets/standardactionmanager.cpp:431
+#: widgets/standardactionmanager.cpp:448
 #, kde-format
 msgctxt "@title:window"
 msgid "New Resource"
 msgstr "Nieg Ressource"
 
-#: widgets/standardactionmanager.cpp:432
+#: widgets/standardactionmanager.cpp:449
 #, kde-format
 msgid "Could not create resource: %1"
 msgstr "Ressource \"%1\" lett sik nich opstellen."
 
-#: widgets/standardactionmanager.cpp:433
+#: widgets/standardactionmanager.cpp:450
 #, fuzzy, kde-format
 #| msgid "Resource creation failed"
 msgctxt "@title:window"
 msgid "Resource Creation Failed"
 msgstr "Opstellen vun de Ressource fehlslaan"
 
-#: widgets/standardactionmanager.cpp:437
+#: widgets/standardactionmanager.cpp:454
 #, kde-format
 msgid "Do you really want to delete this resource?"
 msgid_plural "Do you really want to delete %1 resources?"
 msgstr[0] "Wullt Du disse Ressource redig wegdoon?"
 msgstr[1] "Wullt Du redig %1 Ressourcen wegdoon?"
 
-#: widgets/standardactionmanager.cpp:440
+#: widgets/standardactionmanager.cpp:457
 #, kde-format
 msgctxt "@title:window"
 msgid "Delete Resource?"
@@ -2568,41 +2620,41 @@ msgid_plural "Delete Resources?"
 msgstr[0] "Ressource wegmaken?"
 msgstr[1] "Ressourcen wegmaken?"
 
-#: widgets/standardactionmanager.cpp:442
+#: widgets/standardactionmanager.cpp:459
 #, kde-format
 msgid "Could not paste data: %1"
 msgstr "Daten laat sik nich infögen: %1"
 
-#: widgets/standardactionmanager.cpp:443
+#: widgets/standardactionmanager.cpp:460
 #, fuzzy, kde-format
 #| msgid "Paste failed"
 msgctxt "@title:window"
 msgid "Paste Failed"
 msgstr "Infögen fehlslaan"
 
-#: widgets/standardactionmanager.cpp:775
+#: widgets/standardactionmanager.cpp:792
 #, kde-format
 msgid "We can not add \"/\" in folder name."
 msgstr "En Ornernaam lett keen Dwarsstreek (\"/\") to."
 
-#: widgets/standardactionmanager.cpp:775 widgets/standardactionmanager.cpp:779
+#: widgets/standardactionmanager.cpp:792 widgets/standardactionmanager.cpp:796
 #, fuzzy, kde-format
 #| msgid "Create new folder error"
 msgctxt "@title:window"
 msgid "Create New Folder Error"
 msgstr "Fehler bi't Opstellen vun en niegen Orner"
 
-#: widgets/standardactionmanager.cpp:779
+#: widgets/standardactionmanager.cpp:796
 #, kde-format
 msgid "We can not add \".\" at begin or end of folder name."
 msgstr "En Ornernaam lett sik keen \".\" vör- oder achteranstellen."
 
-#: widgets/standardactionmanager.cpp:1636
+#: widgets/standardactionmanager.cpp:1671
 #, kde-format
 msgid "Move to This Folder"
 msgstr "Na dissen Orner verschuven"
 
-#: widgets/standardactionmanager.cpp:1636
+#: widgets/standardactionmanager.cpp:1671
 #, kde-format
 msgid "Copy to This Folder"
 msgstr "Na dissen Orner koperen"
