@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 03:01+0000\n"
+"POT-Creation-Date: 2026-12-28 03:15+0000\n"
 "PO-Revision-Date: 2026-11-05 16:49+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
@@ -153,12 +153,12 @@ msgstr "Kokoelmaa ei saatu noudetuksi määritteen synkronointia varten."
 msgid "The requested item no longer exists"
 msgstr "Pyydettyä kohdetta ei ole enää olemassa"
 
-#: agentbase/resourcebase.cpp:1298
+#: agentbase/resourcebase.cpp:1308
 #, kde-format
 msgid "Failed to fetch collection for collection sync."
 msgstr "Kokoelmaa ei saatu noudetuksi tahdistusta varten."
 
-#: agentbase/resourcebase.cpp:1334
+#: agentbase/resourcebase.cpp:1344
 #, kde-format
 msgid "Failed to fetch collection for collection attributes sync."
 msgstr "Kokoelmaa ei saatu noudetuksi määritteiden tahdistusta varten."

@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 03:01+0000\n"
+"POT-Creation-Date: 2026-12-28 03:15+0000\n"
 "PO-Revision-Date: 2024-09-19 14:56+0300\n"
 "Last-Translator: Antonis Geralis <capoiosct@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -154,13 +154,13 @@ msgstr "Αποτυχία ανάκτησης συλλογής για συγχρο
 msgid "The requested item no longer exists"
 msgstr "Το ζητούμενο αντικείμενο δεν υπάρχει πλέον."
 
-#: agentbase/resourcebase.cpp:1298
+#: agentbase/resourcebase.cpp:1308
 #, fuzzy, kde-format
 #| msgid "Failed to retrieve collection for sync."
 msgid "Failed to fetch collection for collection sync."
 msgstr "Αποτυχία ανάκτησης συλλογής για συγχρονισμό."
 
-#: agentbase/resourcebase.cpp:1334
+#: agentbase/resourcebase.cpp:1344
 #, fuzzy, kde-format
 #| msgid "Failed to retrieve collection for attribute sync."
 msgid "Failed to fetch collection for collection attributes sync."

@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 03:01+0000\n"
+"POT-Creation-Date: 2026-12-28 03:15+0000\n"
 "PO-Revision-Date: 2026-12-06 23:35+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
@@ -151,12 +151,12 @@ msgstr "Získání sbírky pro synchronizaci atributů selhalo."
 msgid "The requested item no longer exists"
 msgstr "Požadovaná položka už neexistuje"
 
-#: agentbase/resourcebase.cpp:1298
+#: agentbase/resourcebase.cpp:1308
 #, kde-format
 msgid "Failed to fetch collection for collection sync."
 msgstr "Získání sbírky pro synchronizaci selhalo."
 
-#: agentbase/resourcebase.cpp:1334
+#: agentbase/resourcebase.cpp:1344
 #, kde-format
 msgid "Failed to fetch collection for collection attributes sync."
 msgstr "Získání sbírky pro synchronizaci atributů selhalo."

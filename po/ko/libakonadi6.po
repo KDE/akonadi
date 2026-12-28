@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 03:01+0000\n"
+"POT-Creation-Date: 2026-12-28 03:15+0000\n"
 "PO-Revision-Date: 2026-11-21 23:26+0100\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -147,12 +147,12 @@ msgstr "속성 동기화할 모음집을 가져올 수 없습니다."
 msgid "The requested item no longer exists"
 msgstr "요청한 항목이 더 이상 없음"
 
-#: agentbase/resourcebase.cpp:1298
+#: agentbase/resourcebase.cpp:1308
 #, kde-format
 msgid "Failed to fetch collection for collection sync."
 msgstr "모음집 동기화에 사용할 모음집을 가져올 수 없습니다."
 
-#: agentbase/resourcebase.cpp:1334
+#: agentbase/resourcebase.cpp:1344
 #, kde-format
 msgid "Failed to fetch collection for collection attributes sync."
 msgstr "모음집 속성 동기화에 사용할 모음집을 가져올 수 없습니다."
