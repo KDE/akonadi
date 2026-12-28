@@ -25,10 +25,5 @@ if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
     )
 endif()
 
-set_target_properties(
-    protocolgen
-    PROPERTIES
-        MACOSX_BUNDLE
-            FALSE
-)
+ecm_mark_nongui_executable(protocolgen)
 target_link_libraries(protocolgen Qt::Core)

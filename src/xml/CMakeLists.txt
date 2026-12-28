@@ -51,12 +51,7 @@ if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
     )
 endif()
 
-set_target_properties(
-    akonadi2xml
-    PROPERTIES
-        MACOSX_BUNDLE
-            FALSE
-)
+ecm_mark_nongui_executable(akonadi2xml)
 
 target_link_libraries(
     akonadi2xml
