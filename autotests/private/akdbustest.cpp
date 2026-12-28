@@ -148,6 +148,15 @@ private Q_SLOTS:
                  QStringLiteral("org.freedesktop.Akonadi.AgentConfig.akonadi_maildir_resource_0.foo"));
     }
 
+    void testSpecialCollectionsLockName()
+    {
+        akTestSetInstanceIdentifier(QString());
+        QCOMPARE(DBus::specialCollectionsLockName(), QStringLiteral("org.kde.pim.SpecialCollections"));
+
+        akTestSetInstanceIdentifier(QStringLiteral("foo"));
+        QCOMPARE(DBus::specialCollectionsLockName(), QStringLiteral("org.kde.pim.SpecialCollectionsfoo"));
+    }
+
     void testFlatpak_data()
     {
         QTest::addColumn<QString>("instanceId");
@@ -185,6 +194,7 @@ private Q_SLOTS:
         QCOMPARE(service->agentType, DBus::Resource);
 
         QCOMPARE(DBus::agentConfigServiceName(agentId), QStringLiteral("org.kde.merkuro.nightly.Akonadi.AgentConfig.akonadi_maildir_resource_0") + suffix);
+        QCOMPARE(DBus::specialCollectionsLockName(), QStringLiteral("org.kde.merkuro.nightly.Akonadi.SpecialCollections") + suffix);
         QVERIFY(!DBus::parseAgentServiceName(QStringLiteral("org.freedesktop.Akonadi.Resource.akonadi_maildir_resource_0") + suffix).has_value());
     }
 };

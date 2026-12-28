@@ -119,6 +119,15 @@ QString DBus::agentConfigServiceName(const QString &agentIdentifier)
     return makeServiceName(name);
 }
 
+QString DBus::specialCollectionsLockName()
+{
+    if (!qEnvironmentVariableIsEmpty("FLATPAK_ID")) {
+        return makeServiceName(u"SpecialCollections");
+    }
+    // Historical name, without a dot before the instance
+    return u"org.kde.pim.SpecialCollections"_s + Instance::identifier();
+}
+
 std::optional<QString> DBus::parseInstanceIdentifier(const QString &serviceName)
 {
     const QString prefix = baseServiceName() + u'.';

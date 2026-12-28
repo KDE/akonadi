@@ -20,6 +20,7 @@
 #include "resourcesynchronizationjob.h"
 
 #include "akonadicore_debug.h"
+#include "private/dbus_p.h"
 
 #include <KCoreConfigSkeleton>
 #include <KLocalizedString>
@@ -49,15 +50,6 @@ static QString defaultResourceId(KCoreConfigSkeleton *settings)
     const KConfigSkeletonItem *item = settings->findItem(QStringLiteral("DefaultResourceId"));
     Q_ASSERT(item);
     return item->property().toString();
-}
-
-static QString dbusServiceName()
-{
-    const QString service = QStringLiteral("org.kde.pim.SpecialCollections");
-    if (ServerManager::hasInstanceIdentifier()) {
-        return service + ServerManager::instanceIdentifier();
-    }
-    return service;
 }
 
 static QMetaType::Type argumentType(const QMetaObject *metaObject, const QString &method)
@@ -594,16 +586,17 @@ void GetLockJobPrivate::doStart()
     // since we may *already* own the name, and then registerService() returns true.
 
     QDBusConnection bus = QDBusConnection::sessionBus();
-    const bool alreadyLocked = bus.interface()->isServiceRegistered(dbusServiceName());
-    const bool gotIt = bus.registerService(dbusServiceName());
+    const bool alreadyLocked = bus.interface()->isServiceRegistered(DBus::specialCollectionsLockName());
+    const bool gotIt = bus.registerService(DBus::specialCollectionsLockName());
 
     if (gotIt && !alreadyLocked) {
         // qCDebug(AKONADICORE_LOG) << "Got lock immediately.";
         q->emitResult();
     } else {
-        auto watcher = new QDBusServiceWatcher(dbusServiceName(), QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForUnregistration, q);
+        auto watcher =
+            new QDBusServiceWatcher(DBus::specialCollectionsLockName(), QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForUnregistration, q);
         QObject::connect(watcher, &QDBusServiceWatcher::serviceUnregistered, q, [this]() {
-            if (QDBusConnection::sessionBus().registerService(dbusServiceName())) {
+            if (QDBusConnection::sessionBus().registerService(DBus::specialCollectionsLockName())) {
                 mSafetyTimer->stop();
                 q->emitResult();
             }
@@ -621,7 +614,8 @@ void GetLockJobPrivate::doStart()
 
 void GetLockJobPrivate::timeout()
 {
-    qCWarning(AKONADICORE_LOG) << "Timeout trying to get lock. Check who has acquired the name" << dbusServiceName() << "on DBus, using qdbus or qdbusviewer.";
+    qCWarning(AKONADICORE_LOG) << "Timeout trying to get lock. Check who has acquired the name" << DBus::specialCollectionsLockName()
+                               << "on DBus, using qdbus or qdbusviewer.";
     q->setError(Job::Unknown);
     q->setErrorText(i18n("Timeout trying to get lock."));
     q->emitResult();
@@ -663,7 +657,7 @@ void Akonadi::setCollectionAttributes(Akonadi::Collection &collection,
 
 bool Akonadi::releaseLock()
 {
-    return QDBusConnection::sessionBus().unregisterService(dbusServiceName());
+    return QDBusConnection::sessionBus().unregisterService(DBus::specialCollectionsLockName());
 }
 
 #include "moc_specialcollectionshelperjobs_p.cpp"

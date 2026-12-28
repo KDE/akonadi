@@ -162,7 +162,7 @@ class GetLockJobPrivate;
 
   If SpecialCollectionsRequestJob needs to create a collection, it sets a lock so
   that other instances do not interfere. This lock is an
-  org.kde.pim.SpecialCollections name registered on D-Bus. This job is used to get
+  DBus::specialCollectionsLockName() name registered on D-Bus. This job is used to get
   that lock.
   This job will give the lock immediately if possible, or wait up to three
   seconds for the lock to be released.  If the lock is not released during

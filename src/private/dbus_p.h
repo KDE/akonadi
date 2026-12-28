@@ -73,6 +73,11 @@ AKONADIPRIVATE_EXPORT QString agentServiceName(const QString &agentIdentifier, D
  */
 AKONADIPRIVATE_EXPORT QString agentConfigServiceName(const QString &agentIdentifier);
 
+/*!
+ * Returns the D-Bus service name used as a lock while creating the default special collections.
+ */
+AKONADIPRIVATE_EXPORT QString specialCollectionsLockName();
+
 /**
  * Returns the Akonadi instance name encoded in the service name.
  */
