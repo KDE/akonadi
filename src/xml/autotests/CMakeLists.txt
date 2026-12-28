@@ -1,4 +1,3 @@
-find_package(Qt6 ${QT_REQUIRED_VERSION} CONFIG REQUIRED COMPONENTS Test)
 include(ECMMarkAsTest)
 
 macro(add_libakonadixml_test _source)

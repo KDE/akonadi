@@ -1,12 +1,3 @@
-find_package(
-    Qt6
-    ${QT_REQUIRED_VERSION}
-    CONFIG
-    REQUIRED
-        Test
-        DBus
-)
-
 if(EXECUTABLE_OUTPUT_PATH)
     set(PREVIOUS_EXEC_OUTPUT_PATH ${EXECUTABLE_OUTPUT_PATH})
 else()
