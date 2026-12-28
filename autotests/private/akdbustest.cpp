@@ -19,6 +19,11 @@ class DBusTest : public QObject
 {
     Q_OBJECT
 private Q_SLOTS:
+    void init()
+    {
+        qunsetenv("FLATPAK_ID");
+    }
+
     void testServiceName()
     {
         akTestSetInstanceIdentifier(QString());
@@ -130,6 +135,57 @@ private Q_SLOTS:
         if (hasInstance) {
             QCOMPARE(*identifier, QStringLiteral("instance"));
         }
+    }
+
+    void testAgentConfigServiceName()
+    {
+        akTestSetInstanceIdentifier(QString());
+        QCOMPARE(DBus::agentConfigServiceName(QStringLiteral("akonadi_maildir_resource_0")),
+                 QStringLiteral("org.freedesktop.Akonadi.AgentConfig.akonadi_maildir_resource_0"));
+
+        akTestSetInstanceIdentifier(QStringLiteral("foo"));
+        QCOMPARE(DBus::agentConfigServiceName(QStringLiteral("akonadi_maildir_resource_0")),
+                 QStringLiteral("org.freedesktop.Akonadi.AgentConfig.akonadi_maildir_resource_0.foo"));
+    }
+
+    void testFlatpak_data()
+    {
+        QTest::addColumn<QString>("instanceId");
+        QTest::addColumn<QString>("suffix");
+
+        QTest::newRow("no instance") << QString() << QString();
+        QTest::newRow("instance") << QStringLiteral("foo") << QStringLiteral(".foo");
+    }
+
+    void testFlatpak()
+    {
+        QFETCH(QString, instanceId);
+        QFETCH(QString, suffix);
+
+        // More components than org.freedesktop.Akonadi
+        qputenv("FLATPAK_ID", "org.kde.merkuro.nightly");
+        akTestSetInstanceIdentifier(instanceId);
+        const auto expectedInstance = instanceId.isEmpty() ? std::nullopt : std::optional(instanceId);
+        const QString agentId = QStringLiteral("akonadi_maildir_resource_0");
+
+        const QString server = DBus::serviceName(DBus::Server);
+        QCOMPARE(server, QStringLiteral("org.kde.merkuro.nightly.Akonadi") + suffix);
+        QCOMPARE(DBus::parseInstanceIdentifier(server), expectedInstance);
+
+        const QString lock = DBus::serviceName(DBus::ControlLock);
+        QCOMPARE(lock, QStringLiteral("org.kde.merkuro.nightly.Akonadi.Control.lock") + suffix);
+        QCOMPARE(DBus::parseInstanceIdentifier(lock), expectedInstance);
+
+        const QString resource = DBus::agentServiceName(agentId, DBus::Resource);
+        QCOMPARE(resource, QStringLiteral("org.kde.merkuro.nightly.Akonadi.Resource.akonadi_maildir_resource_0") + suffix);
+        QCOMPARE(DBus::parseInstanceIdentifier(resource), expectedInstance);
+        const auto service = DBus::parseAgentServiceName(resource);
+        QVERIFY(service.has_value());
+        QCOMPARE(service->identifier, agentId);
+        QCOMPARE(service->agentType, DBus::Resource);
+
+        QCOMPARE(DBus::agentConfigServiceName(agentId), QStringLiteral("org.kde.merkuro.nightly.Akonadi.AgentConfig.akonadi_maildir_resource_0") + suffix);
+        QVERIFY(!DBus::parseAgentServiceName(QStringLiteral("org.freedesktop.Akonadi.Resource.akonadi_maildir_resource_0") + suffix).has_value());
     }
 };
 

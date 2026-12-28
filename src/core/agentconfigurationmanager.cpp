@@ -6,7 +6,7 @@
 
 #include "agentconfigurationmanager_p.h"
 #include "akonadicore_debug.h"
-#include "servermanager.h"
+#include "private/dbus_p.h"
 
 #include <QCoreApplication>
 #include <QDBusConnectionInterface>
@@ -22,11 +22,7 @@ class AgentConfigurationManagerPrivate
 public:
     QString serviceName(const QString &instance) const
     {
-        QString service = QStringLiteral("org.freedesktop.Akonadi.AgentConfig.%1").arg(instance);
-        if (ServerManager::self()->hasInstanceIdentifier()) {
-            service += u'.' + ServerManager::self()->instanceIdentifier();
-        }
-        return service;
+        return DBus::agentConfigServiceName(instance);
     }
 };
 } // namespace Akonadi

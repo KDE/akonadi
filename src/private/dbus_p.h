@@ -15,6 +15,8 @@
 /**
  * Helper methods for obtaining D-Bus identifiers.
  * This should be used instead of hardcoded identifiers or constants to support multi-instance namespacing
+ *
+ * The names start with org.freedesktop.Akonadi, or with <application ID>.Akonadi inside a Flatpak sandbox.
  * @since 1.7
  */
 
@@ -65,6 +67,11 @@ AKONADIPRIVATE_EXPORT std::optional<AgentService> parseAgentServiceName(const QS
  * Returns the D-Bus service name of the agent @p agentIdentifier for type @p agentType.
  */
 AKONADIPRIVATE_EXPORT QString agentServiceName(const QString &agentIdentifier, DBus::AgentType agentType);
+
+/*!
+ * Returns the D-Bus service name registered while the agent \a agentIdentifier is being configured.
+ */
+AKONADIPRIVATE_EXPORT QString agentConfigServiceName(const QString &agentIdentifier);
 
 /**
  * Returns the Akonadi instance name encoded in the service name.
