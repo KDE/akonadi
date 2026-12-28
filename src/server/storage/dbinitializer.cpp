@@ -220,20 +220,20 @@ QString DbInitializer::errorMsg() const
 
 bool DbInitializer::updateIndexesAndConstraints()
 {
-    const auto tables = mSchema->tables();
-    for (const TableDescription &table : tables) {
-        // Make sure the foreign key constraints are all there
-        checkForeignKeys(table);
-        checkIndexes(table);
-    }
-    const auto relations = mSchema->relations();
-    for (const RelationDescription &relation : relations) {
-        RelationTableDescription relTable(relation);
-        checkForeignKeys(relTable);
-        checkIndexes(relTable);
-    }
-
     try {
+        const auto tables = mSchema->tables();
+        for (const TableDescription &table : tables) {
+            // Make sure the foreign key constraints are all there
+            checkForeignKeys(table);
+            checkIndexes(table);
+        }
+        const auto relations = mSchema->relations();
+        for (const RelationDescription &relation : relations) {
+            RelationTableDescription relTable(relation);
+            checkForeignKeys(relTable);
+            checkIndexes(relTable);
+        }
+
         if (!m_pendingIndexes.isEmpty()) {
             qCDebug(AKONADISERVER_LOG) << "Updating indexes";
             execPendingQueries(m_pendingIndexes);
@@ -252,7 +252,7 @@ bool DbInitializer::updateIndexesAndConstraints()
             m_pendingForeignKeys.clear();
         }
     } catch (const DbException &e) {
-        qCCritical(AKONADISERVER_LOG) << "Updating index failed: " << e.what();
+        mErrorMsg = QString::fromUtf8(e.what());
         return false;
     }
 
