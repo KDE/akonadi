@@ -1307,7 +1307,7 @@ void ResourceBasePrivate::slotCollectionListDone(KJob *job)
     Q_Q(ResourceBase);
     if (job->error()) {
         qCWarning(AKONADIAGENTBASE_LOG) << "Failed to fetch collection for collection sync: " << job->errorString();
-        q->cancelTask(i18n("Failed to fetch collection for collection sync."));
+        Q_EMIT q->error(i18n("Failed to fetch collection for collection sync."));
         return;
     }
 
@@ -1343,7 +1343,7 @@ void ResourceBasePrivate::slotCollectionListForAttributesDone(KJob *job)
     Q_Q(ResourceBase);
     if (job->error()) {
         qCWarning(AKONADIAGENTBASE_LOG) << "Failed to fetch collection for collection attributes sync: " << job->errorString();
-        q->cancelTask(i18n("Failed to fetch collection for collection attributes sync."));
+        Q_EMIT q->error(i18n("Failed to fetch collection for collection attributes sync."));
         return;
     }
 
