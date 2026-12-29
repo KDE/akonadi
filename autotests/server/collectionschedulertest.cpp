@@ -10,6 +10,7 @@
 #include "fakeintervalcheck.h"
 #include "shared/aktest.h"
 
+#include <QScopeGuard>
 #include <QTest>
 
 using namespace Akonadi;
@@ -108,6 +109,11 @@ private Q_SLOTS:
         colA.setCachePolicyInherit(false);
         colA.setCachePolicyCheckInterval(20); // in minutes
         QVERIFY(colA.update());
+        const auto restore = qScopeGuard([&colA] {
+            colA.setCachePolicyInherit(true);
+            colA.setCachePolicyCheckInterval(-1);
+            colA.update();
+        });
         sched->collectionChanged(2);
         // THEN
         // "in 20 minutes" is 15 minutes later than "in 5 minutes"
