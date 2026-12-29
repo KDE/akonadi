@@ -70,6 +70,10 @@ protected:
      */
     virtual int collectionScheduleInterval(const Collection &collection) = 0;
     /**
+     * @return Checks are delayed to the next multiple of this value, so that they run together. 0 to disable.
+     */
+    virtual std::chrono::minutes scheduleAlignment() const;
+    /**
      * Called when it's time to do something on that collection.
      * Notice: this method is called in the secondary thread
      */

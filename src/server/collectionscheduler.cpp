@@ -123,6 +123,11 @@ void CollectionScheduler::inhibit(bool inhibit)
     }
 }
 
+std::chrono::minutes CollectionScheduler::scheduleAlignment() const
+{
+    return 0min;
+}
+
 int CollectionScheduler::minimumInterval() const
 {
     return mMinInterval;
@@ -247,6 +252,13 @@ void CollectionScheduler::scheduleCollection(Collection collection, bool shouldS
 
     const int expireMinutes = qMax(mMinInterval, collectionScheduleInterval(collection));
     TimePoint nextCheck(std::chrono::steady_clock::now() + std::chrono::minutes(expireMinutes));
+
+    if (const auto alignment = scheduleAlignment(); alignment > 0min) {
+        nextCheck = std::chrono::ceil<std::chrono::minutes>(nextCheck);
+        if (const auto remainder = nextCheck.time_since_epoch() % alignment; remainder != TimePoint::duration::zero()) {
+            nextCheck += alignment - remainder;
+        }
+    }
 
     // Check whether there's another check scheduled within a minute after this one.
     // If yes, then delay this check so that it's scheduled together with the others
