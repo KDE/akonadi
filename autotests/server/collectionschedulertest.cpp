@@ -18,6 +18,7 @@ using namespace Akonadi::Server;
 using TimePoint = CollectionScheduler::TimePoint;
 
 using namespace std::literals::chrono_literals;
+using namespace Qt::StringLiterals;
 
 class CollectionSchedulerTest : public QObject
 {
@@ -121,6 +122,51 @@ private Q_SLOTS:
         QVERIFY(sched->nextScheduledTime(2) <= timeForColB + 16min);
         QVERIFY(sched->currentTimerInterval() > 4min); // unchanged
         QVERIFY(sched->currentTimerInterval() < 6min); // unchanged
+    }
+
+    void shouldCheckLessOftenOnBattery_data()
+    {
+        QTest::addColumn<bool>("onBattery");
+        QTest::addColumn<QString>("profile");
+        QTest::addColumn<int>("minimum");
+        QTest::addColumn<int>("alignment");
+
+        QTest::newRow("plugged in") << false << u"balanced"_s << 5 << 0;
+        QTest::newRow("plugged in, power saver") << false << u"power-saver"_s << 5 << 0;
+        QTest::newRow("battery") << true << u"balanced"_s << 15 << 5;
+        QTest::newRow("battery, power saver") << true << u"power-saver"_s << 60 << 5;
+    }
+
+    void shouldCheckLessOftenOnBattery()
+    {
+        QFETCH(bool, onBattery);
+        QFETCH(QString, profile);
+        QFETCH(int, minimum);
+        QFETCH(int, alignment);
+
+        // GIVEN
+        auto sched = AkThread::create<FakeIntervalCheck>(mAkonadi.itemRetrievalManager());
+        sched->waitForInit();
+        sched->setPowerState(onBattery, profile);
+        for (qint64 collectionId : {1, 3}) {
+            sched->collectionRemoved(collectionId);
+        }
+        const TimePoint start(std::chrono::steady_clock::now());
+        // WHEN
+        for (qint64 collectionId : {1, 3}) {
+            sched->collectionAdded(collectionId);
+        }
+        // THEN
+        for (qint64 collectionId : {1, 3}) {
+            QTRY_VERIFY(sched->nextScheduledTime(collectionId) != TimePoint{});
+            const auto next = sched->nextScheduledTime(collectionId);
+            QVERIFY(next > start + std::chrono::minutes(minimum - 1)); // may join a check up to 1 minute earlier
+            QVERIFY(next < start + std::chrono::minutes(minimum + alignment + 1));
+            if (alignment > 0) {
+                QVERIFY(next >= start + std::chrono::minutes(minimum));
+                QCOMPARE(next.time_since_epoch() % std::chrono::minutes(alignment), TimePoint::duration::zero());
+            }
+        }
     }
 };
 

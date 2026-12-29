@@ -25,13 +25,14 @@ protected:
 
 public:
     void waitForInit();
+    void setPowerState(bool onBattery, const QString &profile);
 
 protected:
     void init() override;
+    void watchPowerState() override;
 
     bool shouldScheduleCollection(const Collection &) override;
     bool hasChanged(const Collection &collection, const Collection &changed) override;
-    int collectionScheduleInterval(const Collection &collection) override;
     void collectionExpired(const Collection &collection) override;
 
 private:

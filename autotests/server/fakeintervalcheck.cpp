@@ -35,9 +35,20 @@ bool FakeIntervalCheck::hasChanged(const Collection &collection, const Collectio
     return collection.cachePolicyCheckInterval() != changed.cachePolicyCheckInterval();
 }
 
-int FakeIntervalCheck::collectionScheduleInterval(const Collection &collection)
+void FakeIntervalCheck::watchPowerState()
 {
-    return collection.cachePolicyCheckInterval();
+    // Don't depend on the power state of the machine running the tests
+}
+
+void FakeIntervalCheck::setPowerState(bool onBattery, const QString &profile)
+{
+    const QVariantMap changed{{QStringLiteral("OnBattery"), onBattery}, {QStringLiteral("ActiveProfile"), profile}};
+    QMetaObject::invokeMethod(this,
+                              "slotPowerPropertiesChanged",
+                              Qt::BlockingQueuedConnection,
+                              Q_ARG(QString, QString()),
+                              Q_ARG(QVariantMap, changed),
+                              Q_ARG(QStringList, QStringList()));
 }
 
 void FakeIntervalCheck::collectionExpired(const Collection &collection)
