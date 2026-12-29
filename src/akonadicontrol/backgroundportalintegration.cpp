@@ -9,6 +9,7 @@
 
 #include <QDBusConnection>
 #include <QDBusPendingReply>
+#include <QProcess>
 
 using namespace Qt::Literals;
 
@@ -25,7 +26,12 @@ void BackgroundPortalIntegration::requestBackgroundPermission()
                                                                 u"org.freedesktop.portal.Background"_s,
                                                                 u"RequestBackground"_s);
 
-    portalMessage.setArguments({QString(), QVariantMap{{u"autostart"_s, true}}});
+    QVariantMap options{{u"autostart"_s, true}};
+    // By default the portal starts the application itself, which would open its window at login
+    if (const auto command = QProcess::splitCommand(qEnvironmentVariable("AKONADI_AUTOSTART_COMMAND")); !command.isEmpty()) {
+        options.insert(u"commandline"_s, command);
+    }
+    portalMessage.setArguments({QString(), options});
 
     QDBusPendingCall asyncCall = QDBusConnection::sessionBus().asyncCall(portalMessage);
     auto *watcher = new QDBusPendingCallWatcher(asyncCall, this);
