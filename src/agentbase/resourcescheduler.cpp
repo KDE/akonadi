@@ -631,7 +631,9 @@ void ResourceScheduler::clear()
         TaskList &queue = mTaskList[i];
         queue.clear();
     }
-    clearCurrentTask();
+    if (mCurrentTask.type != Invalid) {
+        clearCurrentTask();
+    }
     mCurrentTasksQueue = -1;
 }
 
