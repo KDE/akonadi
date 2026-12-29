@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:05+0000\n"
+"POT-Creation-Date: 2026-12-29 00:59+0000\n"
 "PO-Revision-Date: 2026-11-11 17:44+0100\n"
 "Last-Translator: Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>\n"
 "Language-Team: pl\n"
@@ -450,7 +450,7 @@ msgstr ""
 "Nie można znaleźć zbioru do przywrócenia i zasób przywracania jest "
 "niedostępny"
 
-#: core/models/agentinstancemodel.cpp:199
+#: core/models/agentinstancemodel.cpp:202
 #, kde-format
 msgctxt "@title:column, name of a thing"
 msgid "Name"

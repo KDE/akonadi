@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:05+0000\n"
+"POT-Creation-Date: 2026-12-29 00:59+0000\n"
 "PO-Revision-Date: 2026-07-28 09:45+0200\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -455,7 +455,7 @@ msgstr ""
 "Ezin izan da aurkitu bilduma lehengoratzea eta baliabidea lehengoratzea ez "
 "dago erabilgarri"
 
-#: core/models/agentinstancemodel.cpp:199
+#: core/models/agentinstancemodel.cpp:202
 #, kde-format
 msgctxt "@title:column, name of a thing"
 msgid "Name"

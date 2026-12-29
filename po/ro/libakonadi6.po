@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:05+0000\n"
+"POT-Creation-Date: 2026-12-29 00:59+0000\n"
 "PO-Revision-Date: 2013-01-13 00:43+0200\n"
 "Last-Translator: Sergiu Bivol <sergiu@cip.md>\n"
 "Language-Team: Romanian <kde-i18n-ro@kde.org>\n"
@@ -461,7 +461,7 @@ msgstr ""
 "Colecția de restabilire nu a putut fi găsită și resursa de restabilire nu "
 "este disponibilă"
 
-#: core/models/agentinstancemodel.cpp:199
+#: core/models/agentinstancemodel.cpp:202
 #, kde-format
 msgctxt "@title:column, name of a thing"
 msgid "Name"

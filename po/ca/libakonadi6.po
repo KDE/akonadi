@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:05+0000\n"
-"PO-Revision-Date: 2026-12-03 12:25+0100\n"
+"POT-Creation-Date: 2026-12-29 00:59+0000\n"
+"PO-Revision-Date: 2026-12-28 09:27+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -458,7 +458,7 @@ msgstr ""
 "No s'ha pogut trobar la col·lecció a restaurar i el recurs de restauració no "
 "està disponible"
 
-#: core/models/agentinstancemodel.cpp:199
+#: core/models/agentinstancemodel.cpp:202
 #, kde-format
 msgctxt "@title:column, name of a thing"
 msgid "Name"
@@ -2451,56 +2451,48 @@ msgid "Item Deletion Failed"
 msgstr "Ha fallat la supressió de l'element"
 
 #: widgets/standardactionmanager.cpp:428
-#, fuzzy, kde-format
-#| msgid "Could not create folder: %1"
+#, kde-format
 msgid "Could not move folder to trash: %1"
-msgstr "No s'ha pogut crear la carpeta: %1"
+msgstr "No s'ha pogut moure la carpeta a la paperera: %1"
 
 #: widgets/standardactionmanager.cpp:431
-#, fuzzy, kde-format
-#| msgid "Move Folder To Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Moving Folder to Trash Failed"
-msgstr "Mou la carpeta a la paperera"
+msgstr "Ha fallat en moure una carpeta a la paperera"
 
 #: widgets/standardactionmanager.cpp:432
-#, fuzzy, kde-format
-#| msgid "Could not delete item: %1"
+#, kde-format
 msgid "Could not move item to trash: %1"
-msgstr "No s'ha pogut suprimir l'element: %1"
+msgstr "No s'ha pogut moure l'element a la paperera: %1"
 
 #: widgets/standardactionmanager.cpp:433
-#, fuzzy, kde-format
-#| msgid "Move Item To Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Moving Item to Trash Failed"
-msgstr "Mou l'element a la paperera"
+msgstr "Ha fallat en moure un element a la paperera"
 
 #: widgets/standardactionmanager.cpp:436
-#, fuzzy, kde-format
-#| msgid "Could not create folder: %1"
+#, kde-format
 msgid "Could not restore folder from trash: %1"
-msgstr "No s'ha pogut crear la carpeta: %1"
+msgstr "No s'ha pogut restaurar la carpeta des de la paperera: %1"
 
 #: widgets/standardactionmanager.cpp:439
-#, fuzzy, kde-format
-#| msgid "Restore Folder From Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Restoring Folder From Trash Failed"
-msgstr "Restaura la carpeta des de la paperera"
+msgstr "Ha fallat en restaurar una carpeta des de la paperera"
 
 #: widgets/standardactionmanager.cpp:440
-#, fuzzy, kde-format
-#| msgid "Could not delete item: %1"
+#, kde-format
 msgid "Could not restore item from trash: %1"
-msgstr "No s'ha pogut suprimir l'element: %1"
+msgstr "No s'ha pogut restaurar l'element des de la paperera: %1"
 
 #: widgets/standardactionmanager.cpp:443
-#, fuzzy, kde-format
-#| msgid "Restore Item From Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Restoring Item From Trash Failed"
-msgstr "Restaura l'element des de la paperera"
+msgstr "Ha fallat en restaurar un element des de la paperera"
 
 #: widgets/standardactionmanager.cpp:445
 #, kde-format

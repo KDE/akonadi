@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:05+0000\n"
+"POT-Creation-Date: 2026-12-29 00:59+0000\n"
 "PO-Revision-Date: 2026-12-16 20:18+0100\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
@@ -466,7 +466,7 @@ msgstr ""
 "Impossible de trouver la collection de restauration et la ressource de "
 "restauration n'est pas disponible"
 
-#: core/models/agentinstancemodel.cpp:199
+#: core/models/agentinstancemodel.cpp:202
 #, kde-format
 msgctxt "@title:column, name of a thing"
 msgid "Name"

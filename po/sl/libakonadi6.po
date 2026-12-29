@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:05+0000\n"
-"PO-Revision-Date: 2026-12-03 07:28+0100\n"
+"POT-Creation-Date: 2026-12-29 00:59+0000\n"
+"PO-Revision-Date: 2026-12-28 07:06+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -455,7 +455,7 @@ msgid "Could not find restore collection and restore resource is not available"
 msgstr ""
 "Zbirke za obnovitev ni bilo mogoče najti, vir za obnovitev pa ni na voljo"
 
-#: core/models/agentinstancemodel.cpp:199
+#: core/models/agentinstancemodel.cpp:202
 #, kde-format
 msgctxt "@title:column, name of a thing"
 msgid "Name"
@@ -2478,56 +2478,48 @@ msgid "Item Deletion Failed"
 msgstr "Brisanje predmeta ni uspelo"
 
 #: widgets/standardactionmanager.cpp:428
-#, fuzzy, kde-format
-#| msgid "Could not create folder: %1"
+#, kde-format
 msgid "Could not move folder to trash: %1"
-msgstr "Ni bilo mogoče ustvariti mape: %1"
+msgstr "Mape ni bilo mogoče premakniti v smeti: %1"
 
 #: widgets/standardactionmanager.cpp:431
-#, fuzzy, kde-format
-#| msgid "Move Folder To Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Moving Folder to Trash Failed"
-msgstr "Premakni mapo v smeti"
+msgstr "Premikanje mape v smeti ni uspelo"
 
 #: widgets/standardactionmanager.cpp:432
-#, fuzzy, kde-format
-#| msgid "Could not delete item: %1"
+#, kde-format
 msgid "Could not move item to trash: %1"
-msgstr "Ni bilo mogoče izbrisati predmeta: %1"
+msgstr "Predmeta ni bilo mogoče premakniti v smeti: %1"
 
 #: widgets/standardactionmanager.cpp:433
-#, fuzzy, kde-format
-#| msgid "Move Item To Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Moving Item to Trash Failed"
-msgstr "Premakni predmet v smeti"
+msgstr "Premikanje predmeta v smeti ni uspelo"
 
 #: widgets/standardactionmanager.cpp:436
-#, fuzzy, kde-format
-#| msgid "Could not create folder: %1"
+#, kde-format
 msgid "Could not restore folder from trash: %1"
-msgstr "Ni bilo mogoče ustvariti mape: %1"
+msgstr "Mape ni bilo mogoče obnoviti iz smeti: %1"
 
 #: widgets/standardactionmanager.cpp:439
-#, fuzzy, kde-format
-#| msgid "Restore Folder From Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Restoring Folder From Trash Failed"
-msgstr "Obnovi mapo iz smeti"
+msgstr "Obnavljanje mape iz smeti ni uspelo"
 
 #: widgets/standardactionmanager.cpp:440
-#, fuzzy, kde-format
-#| msgid "Could not delete item: %1"
+#, kde-format
 msgid "Could not restore item from trash: %1"
-msgstr "Ni bilo mogoče izbrisati predmeta: %1"
+msgstr "Ni bilo mogoče obnoviti predmeta iz smeti: %1"
 
 #: widgets/standardactionmanager.cpp:443
-#, fuzzy, kde-format
-#| msgid "Restore Item From Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Restoring Item From Trash Failed"
-msgstr "Obnovi predmet iz smeti"
+msgstr "Obnavljanje predmeta iz smeti ni uspelo"
 
 #: widgets/standardactionmanager.cpp:445
 #, kde-format

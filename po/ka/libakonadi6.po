@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:05+0000\n"
-"PO-Revision-Date: 2026-12-03 08:07+0100\n"
+"POT-Creation-Date: 2026-12-29 00:59+0000\n"
+"PO-Revision-Date: 2026-12-28 07:05+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgia <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -447,7 +447,7 @@ msgid "Could not find restore collection and restore resource is not available"
 msgstr ""
 "კოლექციის აღდგენის პოვნა შეუძლებელია და აღდგენის რესურსი ხელმიუწვდომელია"
 
-#: core/models/agentinstancemodel.cpp:199
+#: core/models/agentinstancemodel.cpp:202
 #, kde-format
 msgctxt "@title:column, name of a thing"
 msgid "Name"
@@ -2411,56 +2411,48 @@ msgid "Item Deletion Failed"
 msgstr "ჩანაწერის წაშლის შეცდომა"
 
 #: widgets/standardactionmanager.cpp:428
-#, fuzzy, kde-format
-#| msgid "Could not create folder: %1"
+#, kde-format
 msgid "Could not move folder to trash: %1"
-msgstr "საქაღალდის შექმნის შეცდომა: %1"
+msgstr "საქაღალდის ნაგვის ყუთში გადატანა შეუძლებელია: %1"
 
 #: widgets/standardactionmanager.cpp:431
-#, fuzzy, kde-format
-#| msgid "Move Folder To Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Moving Folder to Trash Failed"
-msgstr "საქაღალდის ნაგვის ყუთში გადატანა"
+msgstr "საქაღალდის ნაგვის ყუთში გადატანა ჩავარდა"
 
 #: widgets/standardactionmanager.cpp:432
-#, fuzzy, kde-format
-#| msgid "Could not delete item: %1"
+#, kde-format
 msgid "Could not move item to trash: %1"
-msgstr "რესურსის წაშლის შეცდომა: %1"
+msgstr "ელემენტის ნაგვის ყუთში გადატანა შეუძლებელია: %1"
 
 #: widgets/standardactionmanager.cpp:433
-#, fuzzy, kde-format
-#| msgid "Move Item To Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Moving Item to Trash Failed"
-msgstr "ელემენტის სანაგვე ყუთში გადატანა"
+msgstr "ელემენტის გადატანა ნაგვის ყუთში ჩავარდა"
 
 #: widgets/standardactionmanager.cpp:436
-#, fuzzy, kde-format
-#| msgid "Could not create folder: %1"
+#, kde-format
 msgid "Could not restore folder from trash: %1"
-msgstr "საქაღალდის შექმნის შეცდომა: %1"
+msgstr "ნაგვის ყუთიდან საქაღალდის აღდგენა შეუძლებელია: %1"
 
 #: widgets/standardactionmanager.cpp:439
-#, fuzzy, kde-format
-#| msgid "Restore Folder From Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Restoring Folder From Trash Failed"
-msgstr "საქაღალდის აღდგენა ნაგვის ყუთიდან"
+msgstr "საქაღალდის აღდგენა ნაგვის ყუთიდან ჩავარდა"
 
 #: widgets/standardactionmanager.cpp:440
-#, fuzzy, kde-format
-#| msgid "Could not delete item: %1"
+#, kde-format
 msgid "Could not restore item from trash: %1"
-msgstr "რესურსის წაშლის შეცდომა: %1"
+msgstr "ნაგვის ყუთიდან ელემენტის აღდგენა შეუძლებელია: %1"
 
 #: widgets/standardactionmanager.cpp:443
-#, fuzzy, kde-format
-#| msgid "Restore Item From Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Restoring Item From Trash Failed"
-msgstr "სანაგვე ყუთიდან ელემენტის აღდგენა"
+msgstr "სანაგვე ყუთიდან ელემენტის აღდგენა ჩავარდა"
 
 #: widgets/standardactionmanager.cpp:445
 #, kde-format
