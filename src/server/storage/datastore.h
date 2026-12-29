@@ -349,6 +349,7 @@ private:
     Q_DISABLE_COPY_MOVE(DataStore)
 
     void cleanupAfterRollback();
+    void removeConnection();
     QString m_connectionName;
     QSqlDatabase m_database;
     bool m_dbOpened;
