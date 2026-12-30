@@ -11,6 +11,7 @@
 #include "akonadifull-version.h"
 #include "collectiondeletejob.h"
 #include "collectionsync_p.h"
+#include "collectionsyncorder_p.h"
 #include "resourceadaptor.h"
 #include "resourcescheduler_p.h"
 #include "tagsync.h"
@@ -862,41 +863,6 @@ void ResourceBasePrivate::slotCollectionSyncDone(KJob *job)
     scheduler->taskDone();
 }
 
-namespace
-{
-bool sortCollectionsForSync(const Collection &l, const Collection &r)
-{
-    const auto lType = l.hasAttribute<SpecialCollectionAttribute>() ? l.attribute<SpecialCollectionAttribute>()->collectionType() : QByteArray();
-    const bool lInbox = (lType == "inbox") || (QStringView(l.remoteId()).mid(1).compare(QLatin1StringView("inbox"), Qt::CaseInsensitive) == 0);
-    const bool lFav = l.hasAttribute<FavoriteCollectionAttribute>();
-
-    const auto rType = r.hasAttribute<SpecialCollectionAttribute>() ? r.attribute<SpecialCollectionAttribute>()->collectionType() : QByteArray();
-    const bool rInbox = (rType == "inbox") || (QStringView(r.remoteId()).mid(1).compare(QLatin1StringView("inbox"), Qt::CaseInsensitive) == 0);
-    const bool rFav = r.hasAttribute<FavoriteCollectionAttribute>();
-
-    // inbox is always first
-    if (lInbox != rInbox) {
-        return lInbox;
-    }
-
-    // favorites right after inbox
-    if (lFav != rFav) {
-        return lFav;
-    }
-
-    // trash is always last (unless it's favorite)
-    const bool lTrash = (lType == "trash");
-    const bool rTrash = (rType == "trash");
-    if (lTrash != rTrash) {
-        return rTrash;
-    }
-
-    // Fallback to sorting by id
-    return l.id() < r.id();
-}
-
-} // namespace
-
 void ResourceBasePrivate::slotLocalListDone(KJob *job)
 {
     Q_Q(ResourceBase);
@@ -904,7 +870,7 @@ void ResourceBasePrivate::slotLocalListDone(KJob *job)
         Q_EMIT q->error(job->errorString());
     } else {
         Collection::List cols = static_cast<CollectionFetchJob *>(job)->collections();
-        std::sort(cols.begin(), cols.end(), sortCollectionsForSync);
+        std::sort(cols.begin(), cols.end(), Akonadi::sortCollectionsForSync);
         for (const Collection &col : std::as_const(cols)) {
             scheduler->scheduleSync(col);
         }
