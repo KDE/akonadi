@@ -25,6 +25,8 @@ public:
     }
     using ResourceBase::scheduleCustomTask;
     using ResourceBase::setOnline;
+    using ResourceBase::synchronizeCollection;
+    using ResourceBase::synchronizeCollectionAttributes;
     using ResourceBase::synchronizeCollectionTree;
     using ResourceBase::synchronizeTags;
     using ResourceBase::taskDone;
@@ -41,6 +43,12 @@ public:
     int calls = 0;
     bool holding = false;
     bool finished = false;
+
+    void scheduleHeldTask()
+    {
+        scheduleCustomTask(this, "holdTask", {});
+        scheduleCustomTask(this, "finishTask", {});
+    }
 
 private Q_SLOTS:
     void holdTask(const QVariant &)
@@ -128,6 +136,39 @@ private Q_SLOTS:
         QSignalSpy initialized(resource.get(), &AgentBase::onlineChanged);
         QTRY_VERIFY(!initialized.isEmpty());
         resource->setOnline(true);
+    }
+
+    void testFailedLookup_data()
+    {
+        QTest::addColumn<bool>("attributes");
+        QTest::newRow("collection") << false;
+        QTest::newRow("attributes") << true;
+    }
+
+    void testFailedLookup()
+    {
+        // Given a running task and another one waiting behind it
+        QFETCH(bool, attributes);
+        resource->holding = false;
+        resource->finished = false;
+        resource->scheduleHeldTask();
+        QTRY_VERIFY(resource->holding);
+
+        // When looking up a collection to sync fails
+        QSignalSpy errors(resource.get(), &AgentBase::error);
+        if (attributes) {
+            resource->synchronizeCollectionAttributes(999999999);
+        } else {
+            resource->synchronizeCollection(999999999);
+        }
+        QTRY_COMPARE(errors.size(), 1);
+
+        // Then the running task should not be affected
+        auto fetch = new CollectionFetchJob(Collection::root(), CollectionFetchJob::Base);
+        AKVERIFYEXEC(fetch);
+        QVERIFY(!resource->finished);
+        resource->taskDone();
+        QTRY_VERIFY(resource->finished);
     }
 
     void testInterruptedSync_data()
