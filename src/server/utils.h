@@ -84,8 +84,7 @@ static inline QVariant dateTimeToVariant(const QDateTime &dateTime, DataStore *d
         // information, so we are good here. At least someone gets it right...
         return QVariant(dateTime);
     default:
-        Q_UNREACHABLE();
-        return {};
+        Q_UNREACHABLE_RETURN({});
     }
 }
 
