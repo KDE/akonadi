@@ -23,6 +23,7 @@ public:
         : ResourceBase(id)
     {
     }
+    using ResourceBase::scheduleCustomTask;
     using ResourceBase::setOnline;
     using ResourceBase::synchronizeCollectionTree;
     using ResourceBase::synchronizeTags;
@@ -184,6 +185,25 @@ private Q_SLOTS:
         // The follow-up task can only start once the second sync has finished.
         QTRY_VERIFY(resource->finished);
         QCOMPARE(resource->calls, 2);
+    }
+
+    void testClearWhenIdle()
+    {
+        // Given a scheduler without a current task
+        resource->setOnline(false);
+        resource->finished = false;
+
+        // When clearing it
+        QDBusInterface debug(ServerManager::agentServiceName(ServerManager::Resource, resource->identifier()),
+                             QStringLiteral("/Debug"),
+                             QStringLiteral("org.kde.dfaure"));
+        const auto reply = debug.call(QStringLiteral("clear"));
+        QVERIFY2(reply.type() != QDBusMessage::ErrorMessage, qPrintable(reply.errorMessage()));
+
+        // Then it should still run new tasks
+        resource->setOnline(true);
+        resource->scheduleCustomTask(resource.get(), "finishTask", {});
+        QTRY_VERIFY(resource->finished);
     }
 };
 
