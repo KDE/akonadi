@@ -46,9 +46,8 @@ void CollectionEditorController::fetchCollection()
         }
         mCollection = collections.at(0);
         setDisplayName(mCollection.displayName());
-        if (auto attribute = mCollection.attribute<Akonadi::EntityDisplayAttribute>()) {
-            setIconName(attribute->iconName());
-        }
+        const auto *attribute = mCollection.attribute<Akonadi::EntityDisplayAttribute>();
+        setIconName(attribute ? attribute->iconName() : QString());
         setCachePolicy(mCollection.cachePolicy());
     });
 }
@@ -104,15 +103,17 @@ void CollectionEditorController::save()
         return;
     }
 
-    if (mDisplayName != mCollection.displayName() || mIconName != mCollection.attribute<Akonadi::EntityDisplayAttribute>()->iconName()) {
+    const auto *originDisplayAttribute = mCollection.attribute<Akonadi::EntityDisplayAttribute>();
+    const QString originIconName = originDisplayAttribute ? originDisplayAttribute->iconName() : QString();
+    if (mDisplayName != mCollection.displayName() || mIconName != originIconName) {
         auto displayAttribute = modifiedCollection.attribute<Akonadi::EntityDisplayAttribute>(Akonadi::Collection::AddIfMissing);
         displayAttribute->setDisplayName(mDisplayName);
         displayAttribute->setIconName(mIconName);
 
-        // TODO add copy constructor to EntityDisplayAttribute
-        auto originDisplayAttribute = mCollection.attribute<Akonadi::EntityDisplayAttribute>(Akonadi::Collection::AddIfMissing);
-        displayAttribute->setActiveIconName(originDisplayAttribute->activeIconName());
-        displayAttribute->setBackgroundColor(originDisplayAttribute->backgroundColor());
+        if (originDisplayAttribute) {
+            displayAttribute->setActiveIconName(originDisplayAttribute->activeIconName());
+            displayAttribute->setBackgroundColor(originDisplayAttribute->backgroundColor());
+        }
 
         modified = true;
     }
@@ -124,7 +125,7 @@ void CollectionEditorController::save()
 
     if (modified) {
         auto job = new Akonadi::CollectionModifyJob(modifiedCollection);
-        connect(job, &Akonadi::CollectionModifyJob::result, job, [this, job](KJob *) {
+        connect(job, &Akonadi::CollectionModifyJob::result, this, [this, job](KJob *) {
             if (job->error()) {
                 qWarning() << job->errorString();
             }

@@ -135,6 +135,12 @@ add_akonadi_isolated_test(SOURCE linktest.cpp)
 add_akonadi_isolated_test(SOURCE cachetest.cpp)
 add_akonadi_isolated_test(SOURCE collectionjobtest.cpp collectionjobtest.h)
 add_akonadi_isolated_test(SOURCE collectionmodifytest.cpp)
+add_akonadi_isolated_test(
+    SOURCE collectioneditorcontrollertest.cpp
+    ADDITIONAL_SOURCES ../../src/quick/collectioneditorcontroller.cpp
+    LINK_LIBRARIES Qt::Qml
+)
+target_include_directories(collectioneditorcontrollertest PRIVATE ../../src/quick)
 
 # FIXME: This is very unstable on Jenkins
 #add_akonadi_isolated_test(servermanagertest.cpp)

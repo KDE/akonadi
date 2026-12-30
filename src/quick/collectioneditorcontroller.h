@@ -44,7 +44,7 @@ Q_SIGNALS:
 private:
     void fetchCollection();
 
-    Akonadi::Collection::Id mId;
+    Akonadi::Collection::Id mId = -1;
     Akonadi::Collection mCollection;
 
     QString mDisplayName;
