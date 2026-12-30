@@ -2429,56 +2429,48 @@ msgid "Item Deletion Failed"
 msgstr "Elementni öçirib bölmadi"
 
 #: widgets/standardactionmanager.cpp:428
-#, fuzzy, kde-format
-#| msgid "Could not create folder: %1"
+#, kde-format
 msgid "Could not move folder to trash: %1"
-msgstr "Jild yaratib bölmadi: %1"
+msgstr "Jildni çiqit qutisiga köçirib bölmadi: %1"
 
 #: widgets/standardactionmanager.cpp:431
-#, fuzzy, kde-format
-#| msgid "Move Folder To Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Moving Folder to Trash Failed"
-msgstr "Jildni çiqit qutisiga köçiriş"
+msgstr "Jildni çiqit qutisiga köçirib bölmadi"
 
 #: widgets/standardactionmanager.cpp:432
-#, fuzzy, kde-format
-#| msgid "Could not delete item: %1"
+#, kde-format
 msgid "Could not move item to trash: %1"
-msgstr "Elementni öçirib bölmadi: %1"
+msgstr "Elementni çiqit qutisiga köçirib bölmadi: %1"
 
 #: widgets/standardactionmanager.cpp:433
-#, fuzzy, kde-format
-#| msgid "Move Item To Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Moving Item to Trash Failed"
-msgstr "Elementni çiqit qutisiga köçiriş"
+msgstr "Elementni çiqit qutisiga köçirib bölmadi"
 
 #: widgets/standardactionmanager.cpp:436
-#, fuzzy, kde-format
-#| msgid "Could not create folder: %1"
+#, kde-format
 msgid "Could not restore folder from trash: %1"
-msgstr "Jild yaratib bölmadi: %1"
+msgstr "Jildni çiqit qutisidan tiklab bölmadi: %1"
 
 #: widgets/standardactionmanager.cpp:439
-#, fuzzy, kde-format
-#| msgid "Restore Folder From Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Restoring Folder From Trash Failed"
-msgstr "Jildni çiqit qutisidan tiklaş"
+msgstr "Jildni çiqit qutisidan tiklab bölmadi"
 
 #: widgets/standardactionmanager.cpp:440
-#, fuzzy, kde-format
-#| msgid "Could not delete item: %1"
+#, kde-format
 msgid "Could not restore item from trash: %1"
-msgstr "Elementni öçirib bölmadi: %1"
+msgstr "Elementni çiqit qutisidan tiklab bölmadi: %1"
 
 #: widgets/standardactionmanager.cpp:443
-#, fuzzy, kde-format
-#| msgid "Restore Item From Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Restoring Item From Trash Failed"
-msgstr "Elementni çiqit qutisidan tiklaş"
+msgstr "Elementni çiqit qutisidan tiklab bölmadi"
 
 #: widgets/standardactionmanager.cpp:445
 #, kde-format

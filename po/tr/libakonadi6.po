@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-29 00:59+0000\n"
-"PO-Revision-Date: 2026-12-03 16:33+0300\n"
+"PO-Revision-Date: 2026-12-29 19:56+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -91,12 +91,12 @@ msgstr "Yapılandırılmamış"
 #, kde-format
 msgctxt "@label command line option"
 msgid "Resource identifier"
-msgstr "Özkaynak tanımlayıcı"
+msgstr "Kaynak tanımlayıcısı"
 
 #: agentbase/resourcebase.cpp:527
 #, kde-format
 msgid "Akonadi Resource"
-msgstr "Akonadi Özkaynağı"
+msgstr "Akonadi Kaynağı"
 
 #: agentbase/resourcebase.cpp:571
 #, kde-format
@@ -225,7 +225,7 @@ msgstr "Yapılandırma İletişim Kutusu"
 #: configdialog/main.cpp:24
 #, kde-format
 msgid "Allows to configure an agent or resource"
-msgstr "Bir aracıyı veya özkaynağı yapılandırmaya izin verir"
+msgstr "Bir aracıyı veya kaynağı yapılandırmaya izin verir"
 
 #: configdialog/main.cpp:26
 #, kde-format
@@ -292,13 +292,13 @@ msgstr "Geçersiz koleksiyon örneği."
 #: core/jobs/resourcesynchronizationjob.cpp:87
 #, kde-format
 msgid "Invalid resource instance."
-msgstr "Geçersiz özkaynak örneği."
+msgstr "Geçersiz kaynak örneği."
 
 #: core/jobs/collectionattributessynchronizationjob.cpp:103
 #: core/jobs/resourcesynchronizationjob.cpp:112
 #, kde-format
 msgid "Unable to obtain D-Bus interface for resource '%1'"
-msgstr "“%1” özkaynağı için D-Bus arayüzü edinilemedi"
+msgstr "“%1” kaynağı için D-Bus arayüzü edinilemedi"
 
 #: core/jobs/collectionattributessynchronizationjob.cpp:125
 #, kde-format
@@ -388,34 +388,34 @@ msgstr "Beklenmedik yanıt"
 #: core/jobs/resourcesynchronizationjob.cpp:138
 #, kde-format
 msgid "Resource synchronization timed out."
-msgstr "Özkaynak eşzamanlama işlemi zaman aşımına uğradı."
+msgstr "Kaynak eşzamanlama işlemi zaman aşımına uğradı."
 
 #: core/jobs/specialcollectionshelperjobs.cpp:146
 #, kde-format
 msgid "Could not fetch root collection of resource %1."
-msgstr "%1 özkaynağının kök koleksiyonu alınamadı."
+msgstr "%1 kaynağının kök koleksiyonu alınamadı."
 
 #: core/jobs/specialcollectionshelperjobs.cpp:190
 #, kde-format
 msgid "No resource ID given."
-msgstr "Bir özkaynak kimliği belirtilmedi."
+msgstr "Bir kaynak kimliği belirtilmedi."
 
 #: core/jobs/specialcollectionshelperjobs.cpp:333
 #, kde-format
 msgid "Invalid resource identifier '%1'"
-msgstr "Geçersiz özkaynak tanımlayıcısı “%1”"
+msgstr "Geçersiz kaynak tanımlayıcısı “%1”"
 
 #: core/jobs/specialcollectionshelperjobs.cpp:349
 #: core/jobs/specialcollectionshelperjobs.cpp:357
 #, kde-format
 msgid "Failed to configure default resource via D-Bus."
-msgstr "D-Bus aracılığıyla varsayılan özkaynak yapılandırması başarısız oldu."
+msgstr "D-Bus aracılığıyla varsayılan kaynak yapılandırması başarısız oldu."
 
 #: core/jobs/specialcollectionshelperjobs.cpp:439
 #: core/jobs/specialcollectionsrequestjob.cpp:185
 #, kde-format
 msgid "Failed to fetch the resource collection."
-msgstr "Özkaynak koleksiyonun alınması başarısız oldu."
+msgstr "Kaynak koleksiyonun alınması başarısız oldu."
 
 #: core/jobs/specialcollectionshelperjobs.cpp:626
 #, kde-format
@@ -1820,17 +1820,17 @@ msgstr "Geçerli Protokol sürümü %1."
 #: widgets/selftestdialog.cpp:479
 #, kde-format
 msgid "Resource agents found."
-msgstr "Özkaynak aracıları bulundu."
+msgstr "Kaynak aracıları bulundu."
 
 #: widgets/selftestdialog.cpp:479
 #, kde-format
 msgid "At least one resource agent has been found."
-msgstr "En azından bir özkaynak aracısı bulunmuş olmalı."
+msgstr "En azından bir kaynak aracısı bulunmuş olmalı."
 
 #: widgets/selftestdialog.cpp:482
 #, kde-format
 msgid "No resource agents found."
-msgstr "Bir özkaynak aracısı bulunamadı."
+msgstr "Bir kaynak aracısı bulunamadı."
 
 #: widgets/selftestdialog.cpp:483
 #, kde-format
@@ -1841,9 +1841,9 @@ msgid ""
 "XDG_DATA_DIRS environment variable is set to '%2'; make sure this includes "
 "all paths where Akonadi agents are installed."
 msgstr ""
-"Özkaynak aracısı bulunamadı. Akonadi en az bir tanesi olmadan kullanılabilir "
-"değildir. Bu, hiçbir özkaynak aracısının olmadığını veya bir kurulum sorunu "
-"olduğunu belirtir. Şu yollarda arama yapıldı: “%1”. XDG_DATA_DIRS çevre "
+"Kaynak aracısı bulunamadı. Akonadi en az bir tanesi olmadan kullanılabilir "
+"değildir. Bu, hiçbir kaynak aracısının olmadığını veya bir kurulum sorunu "
+"olduğunu belirtir. Şu yollarda arama yapıldı: “%1”. XDG_DATA_DIRS ortam "
 "değişkeni “%2” olarak ayarlanmış, bu değişkenin Akonadi araçlarının kurulu "
 "olduğu tüm yolları içerdiğinden emin olun."
 
@@ -2075,7 +2075,7 @@ msgstr "Yerel Üyelikleri Yönet"
 
 #: widgets/standardactionmanager.cpp:122
 msgid "Add to Favorite Folders"
-msgstr "Yer İmi Klasörlerine Ekle"
+msgstr "Sık Kullanılan Klasörlere Ekle"
 
 #: widgets/standardactionmanager.cpp:123
 msgid "Add to Favorite"
@@ -2137,11 +2137,11 @@ msgstr "Klasörü &Kes"
 
 #: widgets/standardactionmanager.cpp:180
 msgid "Create Resource"
-msgstr "Özkaynak Oluştur"
+msgstr "Kaynak Oluştur"
 
 #: widgets/standardactionmanager.cpp:188
 msgid "Delete Resource"
-msgstr "Özkaynağı Sil"
+msgstr "Kaynağı Sil"
 
 #: widgets/standardactionmanager.cpp:196
 msgid "&Resource Properties"
@@ -2149,7 +2149,7 @@ msgstr "Öz&kaynak Özellikleri"
 
 #: widgets/standardactionmanager.cpp:204
 msgid "Synchronize Resource"
-msgstr "Özkaynağı Eşzamanla"
+msgstr "Kaynağı Eşzamanla"
 
 #: widgets/standardactionmanager.cpp:212
 msgid "Work Offline"
@@ -2274,15 +2274,15 @@ msgstr[1] "%1 K&lasörü Eşzamanla"
 #, kde-format
 msgid "&Delete Resource"
 msgid_plural "&Delete %1 Resources"
-msgstr[0] "Özkaynağı &Sil"
-msgstr[1] "%1 Özkaynağı &Sil"
+msgstr[0] "Kaynağı &Sil"
+msgstr[1] "%1 Kaynağı &Sil"
 
 #: widgets/standardactionmanager.cpp:392
 #, kde-format
 msgid "&Synchronize Resource"
 msgid_plural "&Synchronize %1 Resources"
-msgstr[0] "Özkaynağı &Eşzamanla"
-msgstr[1] "%1 Özkaynağı &Eşzamanla"
+msgstr[0] "Kaynağı &Eşzamanla"
+msgstr[1] "%1 Kaynağı &Eşzamanla"
 
 #: widgets/standardactionmanager.cpp:394
 #, kde-format
@@ -2338,16 +2338,16 @@ msgstr[1] "%1 Klasörü Eşzamanla"
 msgctxt "@action"
 msgid "Delete Resource"
 msgid_plural "Delete %1 Resources"
-msgstr[0] "Özkaynağı Sil"
-msgstr[1] "%1 Özkaynağı Sil"
+msgstr[0] "Kaynağı Sil"
+msgstr[1] "%1 Kaynağı Sil"
 
 #: widgets/standardactionmanager.cpp:402
 #, kde-format
 msgctxt "@action"
 msgid "Synchronize Resource"
 msgid_plural "Synchronize %1 Resources"
-msgstr[0] "Özkaynağı Eşzamanla"
-msgstr[1] "%1 Özkaynağı Eşzamanla"
+msgstr[0] "Kaynağı Eşzamanla"
+msgstr[1] "%1 Kaynağı Eşzamanla"
 
 #: widgets/standardactionmanager.cpp:405
 #, kde-format
@@ -2417,56 +2417,48 @@ msgid "Item Deletion Failed"
 msgstr "Öge Silme Başarısız"
 
 #: widgets/standardactionmanager.cpp:428
-#, fuzzy, kde-format
-#| msgid "Could not create folder: %1"
+#, kde-format
 msgid "Could not move folder to trash: %1"
-msgstr "Klasör oluşturulamadı: %1"
+msgstr "Klasör çöp kutusuna taşınamadı: %1"
 
 #: widgets/standardactionmanager.cpp:431
-#, fuzzy, kde-format
-#| msgid "Move Folder To Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Moving Folder to Trash Failed"
-msgstr "Klasörü Çöp Kutusuna Taşı"
+msgstr "Klasör Çöp Kutusuna Taşınamadı"
 
 #: widgets/standardactionmanager.cpp:432
-#, fuzzy, kde-format
-#| msgid "Could not delete item: %1"
+#, kde-format
 msgid "Could not move item to trash: %1"
-msgstr "Öge silinemedi: %1"
+msgstr "Öge çöp kutusuna taşınamadı: %1"
 
 #: widgets/standardactionmanager.cpp:433
-#, fuzzy, kde-format
-#| msgid "Move Item To Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Moving Item to Trash Failed"
-msgstr "Ögeyi Çöp Kutusuna Taşı"
+msgstr "Öge Çöp Kutusuna Taşınamadı"
 
 #: widgets/standardactionmanager.cpp:436
-#, fuzzy, kde-format
-#| msgid "Could not create folder: %1"
+#, kde-format
 msgid "Could not restore folder from trash: %1"
-msgstr "Klasör oluşturulamadı: %1"
+msgstr "Klasör çöp kutusundan geri yüklenemedi: %1"
 
 #: widgets/standardactionmanager.cpp:439
-#, fuzzy, kde-format
-#| msgid "Restore Folder From Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Restoring Folder From Trash Failed"
-msgstr "Klasörü Çöpten Geri Yükle"
+msgstr "Klasör Çöp Kutusundan Geri Yüklenemedi"
 
 #: widgets/standardactionmanager.cpp:440
-#, fuzzy, kde-format
-#| msgid "Could not delete item: %1"
+#, kde-format
 msgid "Could not restore item from trash: %1"
-msgstr "Öge silinemedi: %1"
+msgstr "Öge çöp kutusundan geri yüklenemedi: %1"
 
 #: widgets/standardactionmanager.cpp:443
-#, fuzzy, kde-format
-#| msgid "Restore Item From Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Restoring Item From Trash Failed"
-msgstr "Ögeyi Çöpten Geri Yükle"
+msgstr "Öge Çöp Kutusundan Geri Yüklenemedi"
 
 #: widgets/standardactionmanager.cpp:445
 #, kde-format
@@ -2484,33 +2476,33 @@ msgstr "Ad:"
 #, kde-format
 msgctxt "@title:window"
 msgid "New Resource"
-msgstr "Yeni Özkaynak"
+msgstr "Yeni Kaynak"
 
 #: widgets/standardactionmanager.cpp:449
 #, kde-format
 msgid "Could not create resource: %1"
-msgstr "Özkaynak oluşturulamadı: %1"
+msgstr "Kaynak oluşturulamadı: %1"
 
 #: widgets/standardactionmanager.cpp:450
 #, kde-format
 msgctxt "@title:window"
 msgid "Resource Creation Failed"
-msgstr "Özkaynak Oluşturma Başarısız"
+msgstr "Kaynak Oluşturma Başarısız"
 
 #: widgets/standardactionmanager.cpp:454
 #, kde-format
 msgid "Do you really want to delete this resource?"
 msgid_plural "Do you really want to delete %1 resources?"
-msgstr[0] "Bu özkaynağı silmek istediğinizden emin misiniz?"
-msgstr[1] "%1 özkaynağı silmek istediğinizden emin misiniz?"
+msgstr[0] "Bu kaynağı silmek istediğinizden emin misiniz?"
+msgstr[1] "%1 kaynağı silmek istediğinizden emin misiniz?"
 
 #: widgets/standardactionmanager.cpp:457
 #, kde-format
 msgctxt "@title:window"
 msgid "Delete Resource?"
 msgid_plural "Delete Resources?"
-msgstr[0] "Özkaynak Silinsin mi?"
-msgstr[1] "Özkaynaklar Silinsin mi?"
+msgstr[0] "Kaynağı Sil?"
+msgstr[1] "Kaynakları Sil?"
 
 #: widgets/standardactionmanager.cpp:459
 #, kde-format

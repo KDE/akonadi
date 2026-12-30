@@ -14,14 +14,14 @@ msgstr ""
 "Project-Id-Version: libakonadi6\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-29 00:59+0000\n"
-"PO-Revision-Date: 2026-12-04 00:27+0100\n"
+"PO-Revision-Date: 2026-12-28 16:58+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #, kde-format
@@ -2456,56 +2456,48 @@ msgid "Item Deletion Failed"
 msgstr "El borrado del elemento ha fallado"
 
 #: widgets/standardactionmanager.cpp:428
-#, fuzzy, kde-format
-#| msgid "Could not create folder: %1"
+#, kde-format
 msgid "Could not move folder to trash: %1"
-msgstr "No se han podido crear la carpeta: %1"
+msgstr "No se ha podido mover la carpeta a la papelera: %1"
 
 #: widgets/standardactionmanager.cpp:431
-#, fuzzy, kde-format
-#| msgid "Move Folder To Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Moving Folder to Trash Failed"
-msgstr "Mover carpeta a la papelera"
+msgstr "Mover carpeta a la papelera ha fallado"
 
 #: widgets/standardactionmanager.cpp:432
-#, fuzzy, kde-format
-#| msgid "Could not delete item: %1"
+#, kde-format
 msgid "Could not move item to trash: %1"
-msgstr "No se ha podido borrar el elemento: %1"
+msgstr "No se ha podido mover el elemento a la papelera: %1"
 
 #: widgets/standardactionmanager.cpp:433
-#, fuzzy, kde-format
-#| msgid "Move Item To Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Moving Item to Trash Failed"
-msgstr "Mover elemento a la papelera"
+msgstr "Mover elemento a la papelera ha fallado"
 
 #: widgets/standardactionmanager.cpp:436
-#, fuzzy, kde-format
-#| msgid "Could not create folder: %1"
+#, kde-format
 msgid "Could not restore folder from trash: %1"
-msgstr "No se han podido crear la carpeta: %1"
+msgstr "No se ha podido restaurar la carpeta de la papelera: %1"
 
 #: widgets/standardactionmanager.cpp:439
-#, fuzzy, kde-format
-#| msgid "Restore Folder From Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Restoring Folder From Trash Failed"
-msgstr "Recuperar carpeta de la papelera"
+msgstr "Restaurar carpeta de la papelera ha fallado"
 
 #: widgets/standardactionmanager.cpp:440
-#, fuzzy, kde-format
-#| msgid "Could not delete item: %1"
+#, kde-format
 msgid "Could not restore item from trash: %1"
-msgstr "No se ha podido borrar el elemento: %1"
+msgstr "No se ha podido restaurar el elemento de la papelera: %1"
 
 #: widgets/standardactionmanager.cpp:443
-#, fuzzy, kde-format
-#| msgid "Restore Item From Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Restoring Item From Trash Failed"
-msgstr "Recuperar elemento de la papelera"
+msgstr "Restaurar elemento de la papelera ha fallado"
 
 #: widgets/standardactionmanager.cpp:445
 #, kde-format
@@ -2828,24 +2820,3 @@ msgstr "No es posible analizar el archivo de datos «%1»"
 #, kde-format
 msgid "Unable to find collection %1"
 msgstr "No es posible encontrar la colección %1"
-
-#~ msgid ""
-#~ "Before syncing folder \"%1\" it is necessary to have the resource online. "
-#~ "Do you want to make it online?"
-#~ msgstr ""
-#~ "Antes de sincronizar la carpeta «%1» es necesario tener el recurso en "
-#~ "línea. ¿Desea ponerlo en línea?"
-
-#~ msgid ""
-#~ "Before syncing \"%1\" it is necessary to have the resource online. Do you "
-#~ "want to make it online?"
-#~ msgstr ""
-#~ "Antes de sincronizar «%1» es necesario tener el recurso en línea. ¿Desea "
-#~ "ponerlo en línea?"
-
-#~ msgid "Account \"%1\" is offline"
-#~ msgstr "La cuenta «%1» está desconectada"
-
-#~ msgctxt "@action:button"
-#~ msgid "Go Online"
-#~ msgstr "Ponerse en línea"
