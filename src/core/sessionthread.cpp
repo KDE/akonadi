@@ -54,7 +54,7 @@ void SessionThread::doAddConnection(Connection *connection)
     Q_ASSERT(!mConnections.contains(connection));
 
     connect(connection, &QObject::destroyed, this, [this](QObject *obj) {
-        mConnections.removeOne(static_cast<Connection *>(obj));
+        mConnections.removeOne(obj);
     });
     mConnections.push_back(connection);
 }

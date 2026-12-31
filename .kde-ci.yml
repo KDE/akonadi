@@ -35,4 +35,5 @@ Options:
  run-qmllint: true
  require-passing-tests-on: ['Linux']
  enable-lsan: True
+ enable-ubsan: true
  run-installed-library-check-on: ['@all']
