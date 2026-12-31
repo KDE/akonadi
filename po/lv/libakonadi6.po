@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: libakonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-29 00:59+0000\n"
-"PO-Revision-Date: 2026-12-23 10:47+0200\n"
+"PO-Revision-Date: 2026-12-29 13:04+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -888,8 +888,8 @@ msgid ""
 "likely never uploaded to the destination server, so clearing this collection "
 "means that those <b>data will be lost</b>. Are you sure you want to proceed?"
 msgstr ""
-"Kolekcija „%1“ satur %2 vienumus bez attālinātā ID. Iespējams, šie vienumi "
-"nekad nav augšupielādēti galamērķa serverī, tāpēc šīs kolekcijas notīrīšana "
+"Kolekcija „%1“ satur %2 vienumus bez attālā ID. Iespējams, šie vienumi nekad "
+"nav augšupielādēti galamērķa serverī, tāpēc šīs kolekcijas notīrīšana "
 "nozīmē, ka <b>dati būs zuduši</b>. Vai tiešām vēlaties turpināt?"
 
 #: widgets/collectiondialog.cpp:58
@@ -2442,56 +2442,48 @@ msgid "Item Deletion Failed"
 msgstr "Vienuma dzēšana neizdevās"
 
 #: widgets/standardactionmanager.cpp:428
-#, fuzzy, kde-format
-#| msgid "Could not create folder: %1"
+#, kde-format
 msgid "Could not move folder to trash: %1"
-msgstr "Neizdevās izveidot mapi: %1"
+msgstr "Neizdevās pārvietot mapi uz atkritni: %1"
 
 #: widgets/standardactionmanager.cpp:431
-#, fuzzy, kde-format
-#| msgid "Move Folder To Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Moving Folder to Trash Failed"
-msgstr "Pārvietot mapi uz atkritni"
+msgstr "Mapes pārvietošana uz atkritni neizdevās"
 
 #: widgets/standardactionmanager.cpp:432
-#, fuzzy, kde-format
-#| msgid "Could not delete item: %1"
+#, kde-format
 msgid "Could not move item to trash: %1"
-msgstr "Neizdevās izdzēst vienumu: %1"
+msgstr "Neizdevās pārvietot vienumu uz atkritni: %1"
 
 #: widgets/standardactionmanager.cpp:433
-#, fuzzy, kde-format
-#| msgid "Move Item To Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Moving Item to Trash Failed"
-msgstr "Pārvietot vienumu uz atkritni"
+msgstr "Vienuma pārvietošana uz atkritni neizdevās"
 
 #: widgets/standardactionmanager.cpp:436
-#, fuzzy, kde-format
-#| msgid "Could not create folder: %1"
+#, kde-format
 msgid "Could not restore folder from trash: %1"
-msgstr "Neizdevās izveidot mapi: %1"
+msgstr "Neizdevās atjaunot mapi no atkritnes: %1"
 
 #: widgets/standardactionmanager.cpp:439
-#, fuzzy, kde-format
-#| msgid "Restore Folder From Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Restoring Folder From Trash Failed"
-msgstr "Atjaunot mapi no atkritnes"
+msgstr "Mapes atjaunošana no atkritnes neizdevās"
 
 #: widgets/standardactionmanager.cpp:440
-#, fuzzy, kde-format
-#| msgid "Could not delete item: %1"
+#, kde-format
 msgid "Could not restore item from trash: %1"
-msgstr "Neizdevās izdzēst vienumu: %1"
+msgstr "Neizdevās atjaunot vienumu no atkritnes: %1"
 
 #: widgets/standardactionmanager.cpp:443
-#, fuzzy, kde-format
-#| msgid "Restore Item From Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Restoring Item From Trash Failed"
-msgstr "Atjaunot vienumu no atkritnes"
+msgstr "Vienuma atjaunošana no atkritnes neizdevās"
 
 #: widgets/standardactionmanager.cpp:445
 #, kde-format
