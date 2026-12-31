@@ -31,7 +31,7 @@ public:
         T vals = values;
         std::sort(vals.begin(), vals.end());
         for (int i = 0; i < vals.count(); ++i) {
-            const int begin = vals[i];
+            const ImapInterval::Id begin = vals[i];
             Q_ASSERT(begin >= 0);
             if (i == vals.count() - 1) {
                 intervals << ImapInterval(begin, begin);

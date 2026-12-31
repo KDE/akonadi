@@ -47,6 +47,13 @@ void ImapSetTest::testAddList_data()
     source << 12;
     intervals << ImapInterval(12, 12);
     QTest::newRow("double interval") << source << intervals << QByteArray("2:8,12");
+
+    // ids above INT_MAX must not be truncated
+    source.clear();
+    source << Q_INT64_C(4294967296) << Q_INT64_C(2147483649) << Q_INT64_C(2147483648);
+    intervals.clear();
+    intervals << ImapInterval(Q_INT64_C(2147483648), Q_INT64_C(2147483649)) << ImapInterval(Q_INT64_C(4294967296), Q_INT64_C(4294967296));
+    QTest::newRow("ids above INT_MAX") << source << intervals << QByteArray("2147483648:2147483649,4294967296");
 }
 
 void ImapSetTest::testAddList()
