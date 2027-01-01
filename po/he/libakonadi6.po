@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: akonadi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-29 00:59+0000\n"
-"PO-Revision-Date: 2026-12-15 09:12+0200\n"
+"PO-Revision-Date: 2026-12-31 09:26+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
 "Language: he\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && "
 "n % 10 == 0) ? 2 : 3));\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -2429,56 +2429,48 @@ msgid "Item Deletion Failed"
 msgstr "מחיקת פריט נכשלה"
 
 #: widgets/standardactionmanager.cpp:428
-#, fuzzy, kde-format
-#| msgid "Could not create folder: %1"
+#, kde-format
 msgid "Could not move folder to trash: %1"
-msgstr "לא ניתן ליצור תיקייה: %1"
+msgstr "לא ניתן להעביר את התיקייה לאשפה: %1"
 
 #: widgets/standardactionmanager.cpp:431
-#, fuzzy, kde-format
-#| msgid "Move Folder To Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Moving Folder to Trash Failed"
-msgstr "העברת תיקייה לאשפה"
+msgstr "העברת תיקייה לאשפה נכשלה"
 
 #: widgets/standardactionmanager.cpp:432
-#, fuzzy, kde-format
-#| msgid "Could not delete item: %1"
+#, kde-format
 msgid "Could not move item to trash: %1"
-msgstr "לא ניתן למחוק פריט: %1"
+msgstr "לא ניתן להעביר פריט לאשפה: %1"
 
 #: widgets/standardactionmanager.cpp:433
-#, fuzzy, kde-format
-#| msgid "Move Item To Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Moving Item to Trash Failed"
-msgstr "העברת פריט לאשפה"
+msgstr "העברת פריט לאשפה נכשלה"
 
 #: widgets/standardactionmanager.cpp:436
-#, fuzzy, kde-format
-#| msgid "Could not create folder: %1"
+#, kde-format
 msgid "Could not restore folder from trash: %1"
-msgstr "לא ניתן ליצור תיקייה: %1"
+msgstr "לא ניתן לשחזר את התיקייה מהאשפה: %1"
 
 #: widgets/standardactionmanager.cpp:439
-#, fuzzy, kde-format
-#| msgid "Restore Folder From Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Restoring Folder From Trash Failed"
-msgstr "שחזור תיקייה מהאשפה"
+msgstr "שחזור תיקייה מהאשפה נכשל"
 
 #: widgets/standardactionmanager.cpp:440
-#, fuzzy, kde-format
-#| msgid "Could not delete item: %1"
+#, kde-format
 msgid "Could not restore item from trash: %1"
-msgstr "לא ניתן למחוק פריט: %1"
+msgstr "לא ניתן לשחזר פריט מהאשפה: %1"
 
 #: widgets/standardactionmanager.cpp:443
-#, fuzzy, kde-format
-#| msgid "Restore Item From Trash"
+#, kde-format
 msgctxt "@title:window"
 msgid "Restoring Item From Trash Failed"
-msgstr "שחזור פריט מהאשפה"
+msgstr "שחזור פריט מהאשפה נכשל"
 
 #: widgets/standardactionmanager.cpp:445
 #, kde-format
