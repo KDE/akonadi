@@ -53,7 +53,9 @@ bool CollectionQueryHelper::hasAllowedName(const Collection &collection, const Q
     if (parent > 0) {
         qb.addValueCondition(Collection::parentIdColumn(), Query::Equals, parent);
     } else {
+        // Two resources can have top-level collections with the same name.
         qb.addValueCondition(Collection::parentIdColumn(), Query::Is, QVariant());
+        qb.addValueCondition(Collection::resourceIdColumn(), Query::Equals, collection.resourceId());
     }
     qb.addValueCondition(Collection::nameColumn(), Query::Equals, name);
     if (!qb.exec()) {

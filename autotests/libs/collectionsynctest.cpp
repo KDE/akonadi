@@ -20,7 +20,10 @@
 #include <KRandom>
 
 #include <QObject>
+#include <QScopeGuard>
 #include <QSignalSpy>
+
+#include <algorithm>
 
 using namespace Akonadi;
 
@@ -388,6 +391,75 @@ private Q_SLOTS:
                 QVERIFY(resultCol.contentMimeTypes().contains(QLatin1StringView("default")));
             }
         }
+    }
+
+    void testRenameTopLevelCollection_data()
+    {
+        QTest::addColumn<bool>("nameUsedByOtherResource");
+        QTest::newRow("unique name") << false;
+        QTest::newRow("name used by another resource") << true;
+    }
+
+    // Switching a resource to another account renames its top-level collection
+    // and replaces the collections below it.
+    void testRenameTopLevelCollection()
+    {
+        QFETCH(bool, nameUsedByOtherResource);
+        const QString resource(QStringLiteral("akonadi_knut_resource_2"));
+
+        const auto findRoot = [](const Collection::List &collections) {
+            const auto it = std::find_if(collections.cbegin(), collections.cend(), [](const Collection &col) {
+                return col.parentCollection() == Collection::root();
+            });
+            return it == collections.cend() ? Collection() : *it;
+        };
+        const auto createChild = [&resource](const QString &name, const Collection &parent) {
+            Collection col;
+            col.setName(name);
+            col.setRemoteId(name);
+            col.setParentCollection(parent);
+            col.setResource(resource);
+            col.setContentMimeTypes({Collection::mimeType()});
+            return col;
+        };
+
+        const Collection::List origCols = fetchCollections(resource);
+        const Collection origRoot = findRoot(origCols);
+        QVERIFY(origRoot.isValid());
+        const Collection otherRoot = findRoot(fetchCollections(QStringLiteral("akonadi_knut_resource_0")));
+        QVERIFY(otherRoot.isValid());
+
+        const auto restore = qScopeGuard([&] {
+            auto syncer = new CollectionSync(resource, this);
+            syncer->setRemoteCollections(origCols);
+            AKVERIFYEXEC(syncer);
+        });
+
+        auto syncer = new CollectionSync(resource, this);
+        syncer->setRemoteCollections(Collection::List(origCols) << createChild(QStringLiteral("old account"), origRoot));
+        AKVERIFYEXEC(syncer);
+
+        Collection newRoot = origRoot;
+        newRoot.setName(nameUsedByOtherResource ? otherRoot.name() : QStringLiteral("unique name"));
+        QVERIFY(newRoot.name() != origRoot.name());
+
+        syncer = new CollectionSync(resource, this);
+        syncer->setRemoteCollections({newRoot, createChild(QStringLiteral("new account"), newRoot)});
+        const bool synced = syncer->exec();
+        const QString error = syncer->errorString();
+
+        // Check the tree first, a failed sync leaves it half updated.
+        const Collection::List resultCols = fetchCollections(resource);
+        QStringList children;
+        for (const Collection &col : resultCols) {
+            if (col.parentCollection().id() == origRoot.id()) {
+                children << col.name();
+            }
+        }
+        children.sort();
+        QCOMPARE(children.join(u','), QStringLiteral("new account"));
+        QCOMPARE(findRoot(resultCols).name(), newRoot.name());
+        QVERIFY2(synced, qPrintable(error));
     }
 
     void testCancelation()

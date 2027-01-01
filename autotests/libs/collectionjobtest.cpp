@@ -540,8 +540,12 @@ void CollectionJobTest::testIllegalModify()
     QVERIFY(!mod->exec());
 
     // rename to already existing name
-    col = Collection(res1ColId);
-    col.setName(QStringLiteral("res2"));
+    auto list = new CollectionFetchJob(Collection(res1ColId), CollectionFetchJob::FirstLevel, this);
+    AKVERIFYEXEC(list);
+    QVERIFY(findCol(list->collections(), QStringLiteral("foo")).isValid());
+    col = findCol(list->collections(), QStringLiteral("foo2"));
+    QVERIFY(col.isValid());
+    col.setName(QStringLiteral("foo"));
     mod = new CollectionModifyJob(col, this);
     QVERIFY(!mod->exec());
 }
