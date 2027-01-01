@@ -13,9 +13,9 @@
 #include "itemcopyjob.h"
 #include "itemcreatejob.h"
 #include "itemmovejob.h"
+#include "job.h"
 #include "linkjob.h"
 #include "session.h"
-#include "transactionsequence.h"
 #include "unlinkjob.h"
 
 #include "akonadicore_debug.h"
@@ -27,7 +27,7 @@
 
 using namespace Akonadi;
 
-class PasteHelperJob : public Akonadi::TransactionSequence
+class PasteHelperJob : public Akonadi::Job
 {
     Q_OBJECT
 
@@ -38,6 +38,12 @@ public:
                             const Akonadi::Collection &destination,
                             QObject *parent = nullptr);
     ~PasteHelperJob() override;
+
+protected:
+    void doStart() override;
+
+protected Q_SLOTS:
+    void slotResult(KJob *job) override;
 
 private Q_SLOTS:
     void onDragSourceCollectionFetched(KJob *job);
@@ -59,22 +65,21 @@ PasteHelperJob::PasteHelperJob(Qt::DropAction action,
                                const Collection::List &collections,
                                const Collection &destination,
                                QObject *parent)
-    : TransactionSequence(parent)
+    : Job(parent)
     , mItems(items)
     , mCollections(collections)
     , mDestCollection(destination)
     , mAction(action)
 {
-    // FIXME: The below code disables transactions in order to avoid data loss due to nested
-    // transactions (copy and colcopy in the server doesn't see the items retrieved into the cache and copies empty payloads).
-    // Remove once this is fixed properly, see the other FIXME comments.
-    setProperty("transactionsDisabled", true);
+}
 
+void PasteHelperJob::doStart()
+{
     Collection dragSourceCollection;
-    if (!items.isEmpty() && items.first().parentCollection().isValid()) {
+    if (!mItems.isEmpty() && mItems.first().parentCollection().isValid()) {
         // Check if all items have the same parent collection ID
-        const Collection parent = items.first().parentCollection();
-        if (!std::any_of(items.cbegin(), items.cend(), [parent](const Item &item) {
+        const Collection parent = mItems.first().parentCollection();
+        if (!std::any_of(mItems.cbegin(), mItems.cend(), [parent](const Item &item) {
                 return item.parentCollection() != parent;
             })) {
             dragSourceCollection = parent;
@@ -82,14 +87,21 @@ PasteHelperJob::PasteHelperJob(Qt::DropAction action,
     }
 
     if (dragSourceCollection.isValid()) {
-        // Disable autocommitting, because starting a Link/Unlink/Copy/Move job
-        // after the transaction has ended leaves the job hanging
-        setAutomaticCommittingEnabled(false);
-
         auto fetch = new CollectionFetchJob(dragSourceCollection, CollectionFetchJob::Base, this);
         QObject::connect(fetch, &KJob::finished, this, &PasteHelperJob::onDragSourceCollectionFetched);
     } else {
         runActions();
+        if (!hasSubjobs()) {
+            emitResult();
+        }
+    }
+}
+
+void PasteHelperJob::slotResult(KJob *job)
+{
+    Job::slotResult(job);
+    if (!job->error() && !hasSubjobs()) {
+        emitResult();
     }
 }
 
@@ -101,9 +113,11 @@ void PasteHelperJob::onDragSourceCollectionFetched(KJob *job)
 {
     auto fetch = qobject_cast<CollectionFetchJob *>(job);
     qCDebug(AKONADICORE_LOG) << fetch->error() << fetch->collections().count();
-    if (fetch->error() || fetch->collections().count() != 1) {
+    if (fetch->error()) {
+        return; // handled by slotResult
+    }
+    if (fetch->collections().count() != 1) {
         runActions();
-        commit();
         return;
     }
 
@@ -122,12 +136,16 @@ void PasteHelperJob::onDragSourceCollectionFetched(KJob *job)
             }
             break;
         case Qt::MoveAction:
-            new UnlinkJob(sourceCollection, mItems, this);
+            if (sourceCollection == mDestCollection) {
+                break;
+            }
+            // first link and then unlink
             if (mDestCollection.isVirtual()) {
                 new LinkJob(mDestCollection, mItems, this);
             } else {
                 new ItemCopyJob(mItems, mDestCollection, this);
             }
+            new UnlinkJob(sourceCollection, mItems, this);
             break;
         case Qt::LinkAction:
             new LinkJob(mDestCollection, mItems, this);
@@ -136,12 +154,9 @@ void PasteHelperJob::onDragSourceCollectionFetched(KJob *job)
             Q_ASSERT(false);
         }
         runCollectionsActions();
-        commit();
     } else {
         runActions();
     }
-
-    commit();
 }
 
 void PasteHelperJob::runActions()
