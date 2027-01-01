@@ -50,13 +50,12 @@ bool ItemCopyHandler::copyItem(const PimItem &item, const Collection &target)
     return store->appendPimItem(newParts, item.flags(), item.mimeType(), target, QDateTime::currentDateTimeUtc(), QString(), QString(), item.gid(), newItem);
 }
 
-void ItemCopyHandler::processItems(const QList<qint64> &ids)
+bool ItemCopyHandler::processItems(const QList<qint64> &ids)
 {
     SelectQueryBuilder<PimItem> qb;
     ItemQueryHelper::itemSetToQuery(ids, qb);
     if (!qb.exec()) {
-        failureResponse(QStringLiteral("Unable to retrieve items"));
-        return;
+        return failureResponse(QStringLiteral("Unable to retrieve items"));
     }
     const PimItem::List items = qb.result();
     qb.query().finish();
@@ -66,15 +65,15 @@ void ItemCopyHandler::processItems(const QList<qint64> &ids)
 
     for (const PimItem &item : items) {
         if (!copyItem(item, mTargetCollection)) {
-            failureResponse(QStringLiteral("Unable to copy item"));
-            return;
+            return failureResponse(QStringLiteral("Unable to copy item"));
         }
     }
 
     if (!transaction.commit()) {
-        failureResponse(QStringLiteral("Cannot commit transaction."));
-        return;
+        return failureResponse(QStringLiteral("Cannot commit transaction."));
     }
+
+    return true;
 }
 
 bool ItemCopyHandler::parseStream()
@@ -102,12 +101,15 @@ bool ItemCopyHandler::parseStream()
     ItemRetriever retriever(akonadi().itemRetrievalManager(), connection(), connection()->context());
     retriever.setItemSet(cmd.items().uidSet());
     retriever.setRetrieveFullPayload(true);
-    QObject::connect(&retriever, &ItemRetriever::itemsRetrieved, &retriever, [this](const QList<qint64> &ids) {
-        processItems(ids);
+    bool success = true;
+    QObject::connect(&retriever, &ItemRetriever::itemsRetrieved, &retriever, [this, &success](const QList<qint64> &ids) {
+        if (success) {
+            success = processItems(ids);
+        }
     });
     if (!retriever.exec()) {
         return failureResponse(retriever.lastError());
     }
 
-    return successResponse<Protocol::CopyItemsResponse>();
+    return success && successResponse<Protocol::CopyItemsResponse>();
 }
