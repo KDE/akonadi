@@ -66,9 +66,8 @@ public:
     */
     void endJob(Job *job);
 
-    void jobDone(KJob *job);
+    void jobDone(Akonadi::Job *job);
     void jobWriteFinished(Akonadi::Job *job);
-    void jobDestroyed(QObject *job);
 
     bool canPipelineNext();
 

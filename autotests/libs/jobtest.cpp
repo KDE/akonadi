@@ -119,6 +119,30 @@ private Q_SLOTS:
         QCOMPARE(sessionReconnectSpy.size(), 2);
     }
 
+    void testDeleteQueuedJob()
+    {
+        // GIVEN
+        FakeSession session("fakeSession", FakeSession::EndJobsManually);
+
+        auto job1 = new FakeJob(&session);
+        auto job2 = new FakeJob(&session);
+        auto job3 = new FakeJob(&session);
+
+        QSignalSpy job1AboutToStartSpy(job1, &Job::aboutToStart);
+        QVERIFY(job1AboutToStartSpy.isValid());
+        QSignalSpy job3AboutToStartSpy(job3, &Job::aboutToStart);
+        QVERIFY(job3AboutToStartSpy.isValid());
+        QVERIFY(job1AboutToStartSpy.wait());
+
+        // WHEN
+        delete job2;
+        job1->done();
+
+        // THEN
+        QTRY_COMPARE(job3AboutToStartSpy.size(), 1);
+        job3->done();
+    }
+
     void testKillQueuedJob()
     {
         FakeSession session("fakeSession", FakeSession::EndJobsManually);

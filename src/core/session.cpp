@@ -207,9 +207,9 @@ void SessionPrivate::endJob(Job *job)
     job->emitResult();
 }
 
-void SessionPrivate::jobDone(KJob *job)
+void SessionPrivate::jobDone(Job *job)
 {
-    // ### careful, this method can be called from the QObject dtor of job (see jobDestroyed() below)
+    // ### careful, this method can be called from the QObject dtor of job (see addJob() below)
     // so don't call any methods on job itself
     if (job == currentJob) {
         if (pipeline.isEmpty()) {
@@ -221,9 +221,9 @@ void SessionPrivate::jobDone(KJob *job)
         startNext();
     } else {
         // non-current job finished, likely canceled while still in the queue
-        queue.removeAll(static_cast<Akonadi::Job *>(job));
+        queue.removeAll(job);
         // ### likely not enough to really cancel already running jobs
-        pipeline.removeAll(static_cast<Akonadi::Job *>(job));
+        pipeline.removeAll(job);
     }
 }
 
@@ -235,23 +235,17 @@ void SessionPrivate::jobWriteFinished(Akonadi::Job *job)
     startNext();
 }
 
-void SessionPrivate::jobDestroyed(QObject *job)
-{
-    // careful, accessing non-QObject methods of job will fail here already
-    jobDone(static_cast<KJob *>(job));
-}
-
 void SessionPrivate::addJob(Job *job)
 {
     queue.append(job);
-    QObject::connect(job, &KJob::result, mParent, [this](KJob *job) {
+    QObject::connect(job, &KJob::result, mParent, [this, job]() {
         jobDone(job);
     });
     QObject::connect(job, &Job::writeFinished, mParent, [this](Job *job) {
         jobWriteFinished(job);
     });
-    QObject::connect(job, &QObject::destroyed, mParent, [this](QObject *o) {
-        jobDestroyed(o);
+    QObject::connect(job, &QObject::destroyed, mParent, [this, job]() {
+        jobDone(job);
     });
     startNext();
 }
