@@ -5,6 +5,9 @@
 */
 
 #include "storage/querycache.h"
+#include "aktest.h"
+#include "fakeakonadiserver.h"
+#include "storage/selectquerybuilder.h"
 
 #include <QSqlDatabase>
 #include <QSqlQuery>
@@ -15,6 +18,14 @@ using namespace Akonadi::Server;
 class QueryCacheTest : public QObject
 {
     Q_OBJECT
+    FakeAkonadiServer mAkonadi;
+
+public:
+    QueryCacheTest()
+    {
+        mAkonadi.init();
+    }
+
 private Q_SLOTS:
     void init()
     {
@@ -28,6 +39,19 @@ private Q_SLOTS:
         QVERIFY(!QueryCache::query(QSqlDatabase(), queryStatement).has_value());
         QueryCache::insert(QSqlDatabase(), queryStatement, QSqlQuery());
         QVERIFY(QueryCache::query(QSqlDatabase(), queryStatement).has_value());
+    }
+
+    void testFinishedQueryIsCached()
+    {
+        QString queryStatement;
+        {
+            SelectQueryBuilder<Collection> qb;
+            QVERIFY(qb.exec());
+            queryStatement = qb.query().executedQuery();
+            QVERIFY(!qb.result().isEmpty());
+            QVERIFY(!qb.query().isActive());
+        }
+        QVERIFY(QueryCache::query(DataStore::self()->database(), queryStatement).has_value());
     }
 
     void testConnectionIsolation()
@@ -85,6 +109,6 @@ private Q_SLOTS:
     }
 };
 
-QTEST_GUILESS_MAIN(QueryCacheTest)
+AKTEST_FAKESERVER_MAIN(QueryCacheTest)
 
 #include "querycachetest.moc"

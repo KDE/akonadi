@@ -376,6 +376,7 @@ private:
     int mOffset;
     bool mDistinct;
     bool mForUpdate = false;
+    bool mExecuted = false;
 #ifdef QUERYBUILDER_UNITTEST
     QString mStatement;
     friend class ::QueryBuilderTest;

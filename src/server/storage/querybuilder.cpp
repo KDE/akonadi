@@ -24,6 +24,8 @@
 #include <QSqlField>
 #include <QSqlRecord>
 
+#include <utility>
+
 using namespace Akonadi::Server;
 using namespace AkRanges;
 
@@ -177,6 +179,7 @@ QueryBuilder::QueryBuilder(QueryBuilder &&other) noexcept
     , mOffset(other.mOffset)
     , mDistinct(other.mDistinct)
     , mForUpdate(other.mForUpdate)
+    , mExecuted(std::exchange(other.mExecuted, false))
 {
     // a moved-from QSqlQuery has null d-pointer, so calling any method on it results
     // in a crash. As a workaround, we re-initialize the moved-from QSqlQuery to an invalid one.
@@ -207,6 +210,7 @@ QueryBuilder &QueryBuilder::operator=(QueryBuilder &&other) noexcept
         mOffset = other.mOffset;
         mDistinct = other.mDistinct;
         mForUpdate = other.mForUpdate;
+        mExecuted = std::exchange(other.mExecuted, false);
 
         other.mQuery = QSqlQuery(); // see the comment in move constructor
     }
@@ -215,7 +219,8 @@ QueryBuilder &QueryBuilder::operator=(QueryBuilder &&other) noexcept
 
 QueryBuilder::~QueryBuilder()
 {
-    if (mQuery.isActive()) {
+    // Don't check QSqlQuery::isActive(), the query may already be finished
+    if (mExecuted) {
         mQuery.finish();
 #ifndef QUERYBUILDER_UNITTEST
         // Cache the query now that we won't need it.
@@ -504,6 +509,8 @@ void QueryBuilder::buildQuery(QString *statement)
 
 bool QueryBuilder::exec()
 {
+    mExecuted = false;
+
     QString statement;
     statement.reserve(1024);
     buildQuery(&statement);
@@ -610,6 +617,7 @@ bool QueryBuilder::exec()
         qCCritical(AKONADISERVER_LOG) << "  Query:" << statement;
         return false;
     }
+    mExecuted = true;
 #else
     mStatement = statement;
 #endif
