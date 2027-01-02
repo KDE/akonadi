@@ -873,24 +873,20 @@ bool sortCollectionsForSync(const Collection &l, const Collection &r)
     const bool rFav = r.hasAttribute<FavoriteCollectionAttribute>();
 
     // inbox is always first
-    if (lInbox) {
-        return true;
-    } else if (rInbox) {
-        return false;
+    if (lInbox != rInbox) {
+        return lInbox;
     }
 
     // favorites right after inbox
-    if (lFav) {
-        return !rInbox;
-    } else if (rFav) {
-        return false; // if lInbox was true we would have returned above
+    if (lFav != rFav) {
+        return lFav;
     }
 
     // trash is always last (unless it's favorite)
-    if (lType == "trash") {
-        return false;
-    } else if (rType == "trash") {
-        return true;
+    const bool lTrash = (lType == "trash");
+    const bool rTrash = (rType == "trash");
+    if (lTrash != rTrash) {
+        return rTrash;
     }
 
     // Fallback to sorting by id
