@@ -816,6 +816,10 @@ void StorageJanitor::vacuum()
             "vacuuming database, that'll take some time and require a lot of "
             "temporary disk space...");
         QSqlQuery q(m_dataStore->database());
+        // Before VACUUM, which makes the other connections reload the statistics
+        if (!q.exec(QLatin1StringView("PRAGMA optimize=0x10002"))) {
+            qCWarning(AKONADISERVER_LOG) << "failed to update the database statistics:" << q.lastError().text();
+        }
         if (!q.exec(QLatin1StringView("VACUUM"))) {
             qCCritical(AKONADISERVER_LOG) << "failed to optimize database:" << q.lastError().text();
         }

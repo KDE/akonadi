@@ -267,6 +267,10 @@ void DbConfigSqlite::setup()
             return;
         }
 
+        // Update missing or outdated statistics of all tables, so that sqlite picks the right indexes.
+        // See https://www.sqlite.org/pragma.html#pragma_optimize
+        setPragma(db, query, QStringLiteral("optimize=0x10002"));
+
         db.close();
     }
 
