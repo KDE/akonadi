@@ -143,7 +143,7 @@ bool ItemCreateHandler::insertItem(const Protocol::CreateItemCommand &cmd, PimIt
 
     const bool seen = flags.contains(AKONADI_FLAG_SEEN) || flags.contains(AKONADI_FLAG_IGNORED);
     notify(item, seen, item.collection());
-    sendResponse(item, Protocol::CreateItemCommand::None);
+    sendResponse(item, cmd.mergeModes());
 
     return true;
 }

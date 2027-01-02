@@ -239,6 +239,23 @@ private Q_SLOTS:
         QTest::newRow("single-part") << scenarios << Notifications{notification} << pimItem << parts << flags << tags << uidnext << datetime << false;
 
         notification = Protocol::ItemChangeNotificationPtr::create(*notification);
+        updatePimItem(pimItem, QStringLiteral("TEST-SILENT"), 0);
+        updateParts(parts, {});
+        updateNotifcationEntity(notification, pimItem);
+        ++uidnext;
+        {
+            auto cmd = createCommand(pimItem, datetime, {});
+            cmd->setMergeModes(Protocol::CreateItemCommand::MergeModes(Protocol::CreateItemCommand::RemoteID) | Protocol::CreateItemCommand::Silent);
+            auto rsp = Protocol::FetchItemsResponsePtr::create(uidnext);
+            rsp->setMTime(datetime);
+            scenarios = FakeAkonadiServer::loginScenario();
+            scenarios << TestScenario::create(5, TestScenario::ClientCmd, cmd) << TestScenario::create(5, TestScenario::ServerCmd, rsp)
+                      << TestScenario::create(5, TestScenario::ServerCmd, Protocol::CreateItemResponsePtr::create());
+        }
+        QTest::newRow("new item with silent merge") << scenarios << Notifications{notification} << pimItem << parts << flags << tags << uidnext << datetime
+                                                    << false;
+
+        notification = Protocol::ItemChangeNotificationPtr::create(*notification);
         updatePimItem(pimItem, QStringLiteral("TEST-2"), 20);
         updateParts(parts, {{QLatin1StringView("PLD:DATA"), "Random Data", 11}, {QLatin1StringView("PLD:PLDTEST"), "Test Data", 9}});
         updateNotifcationEntity(notification, pimItem);
