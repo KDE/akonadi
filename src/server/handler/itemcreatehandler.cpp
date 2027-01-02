@@ -102,14 +102,14 @@ bool ItemCreateHandler::insertItem(const Protocol::CreateItemCommand &cmd, PimIt
         }
     }
 
-    // Handle individual parts
+    // Handle individual parts, a new item can't have any yet
     qint64 partSizes = 0;
     PartStreamer streamer(connection(), item);
     const auto parts = cmd.parts();
     for (const QByteArray &partName : parts) {
         qint64 partSize = 0;
         try {
-            streamer.stream(true, partName, partSize);
+            streamer.stream(false, partName, partSize);
         } catch (const PartStreamerException &e) {
             return failureResponse(e.what());
         }
@@ -118,7 +118,7 @@ bool ItemCreateHandler::insertItem(const Protocol::CreateItemCommand &cmd, PimIt
     const Protocol::Attributes attrs = cmd.attributes();
     for (auto iter = attrs.cbegin(), end = attrs.cend(); iter != end; ++iter) {
         try {
-            streamer.streamAttribute(true, iter.key(), iter.value());
+            streamer.streamAttribute(false, iter.key(), iter.value());
         } catch (const PartStreamerException &e) {
             return failureResponse(e.what());
         }
