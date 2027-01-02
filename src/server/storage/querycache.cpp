@@ -5,8 +5,8 @@
  */
 
 #include "querycache.h"
-#include "dbtype.h"
 
+#include <QSqlDatabase>
 #include <QSqlQuery>
 #include <QThreadStorage>
 #include <QTimer>
@@ -16,7 +16,6 @@
 #include <unordered_map>
 
 using namespace std::chrono_literals;
-using namespace Akonadi;
 using namespace Akonadi::Server;
 
 namespace
@@ -98,18 +97,22 @@ Cache *perThreadCache()
     return g_queryCache.localData();
 }
 
+// A thread can have several databases open, for example in the database migrator
+QString cacheKey(const QSqlDatabase &db, const QString &queryStatement)
+{
+    return db.connectionName() + u'\n' + queryStatement;
+}
+
 } // namespace
 
-std::optional<QSqlQuery> QueryCache::query(const QString &queryStatement)
+std::optional<QSqlQuery> QueryCache::query(const QSqlDatabase &db, const QString &queryStatement)
 {
-    return perThreadCache()->query(queryStatement);
+    return perThreadCache()->query(cacheKey(db, queryStatement));
 }
 
 void QueryCache::insert(const QSqlDatabase &db, const QString &queryStatement, QSqlQuery query)
 {
-    if (DbType::type(db) != DbType::Sqlite) {
-        perThreadCache()->insert(queryStatement, std::move(query));
-    }
+    perThreadCache()->insert(cacheKey(db, queryStatement), std::move(query));
 }
 
 void QueryCache::clear()

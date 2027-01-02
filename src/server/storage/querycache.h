@@ -24,15 +24,15 @@ namespace QueryCache
 {
 
 /**
- * Return a cached QSqlQuery for given @p queryStatement.
+ * Return a cached QSqlQuery for given @p queryStatement on @p db.
  *
  * If no query is cached for @p queryStatement, an empty optional is returned. Otherwise
  * the cached query is removed from the cache and must be returned with insert()
  * after use.
  */
-std::optional<QSqlQuery> query(const QString &queryStatement);
+std::optional<QSqlQuery> query(const QSqlDatabase &db, const QString &queryStatement);
 
-/// Insert @p query into the cache for @p queryStatement.
+/// Insert @p query into the cache for @p queryStatement on @p db.
 void insert(const QSqlDatabase &db, const QString &queryStatement, QSqlQuery query);
 
 /// Clears all queries from current thread

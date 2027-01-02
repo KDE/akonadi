@@ -25,9 +25,24 @@ private Q_SLOTS:
     {
         const QString queryStatement = QStringLiteral("SELECT * FROM table");
 
-        QVERIFY(!QueryCache::query(queryStatement).has_value());
+        QVERIFY(!QueryCache::query(QSqlDatabase(), queryStatement).has_value());
         QueryCache::insert(QSqlDatabase(), queryStatement, QSqlQuery());
-        QVERIFY(QueryCache::query(queryStatement).has_value());
+        QVERIFY(QueryCache::query(QSqlDatabase(), queryStatement).has_value());
+    }
+
+    void testConnectionIsolation()
+    {
+        const QString queryStatement = QStringLiteral("SELECT * FROM table");
+        {
+            const auto db1 = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), QStringLiteral("connection1"));
+            const auto db2 = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), QStringLiteral("connection2"));
+
+            QueryCache::insert(db1, queryStatement, QSqlQuery());
+            QVERIFY(!QueryCache::query(db2, queryStatement).has_value());
+            QVERIFY(QueryCache::query(db1, queryStatement).has_value());
+        }
+        QSqlDatabase::removeDatabase(QStringLiteral("connection1"));
+        QSqlDatabase::removeDatabase(QStringLiteral("connection2"));
     }
 
     void testThreadIsolation()
@@ -35,21 +50,21 @@ private Q_SLOTS:
         const QString queryStatement = QStringLiteral("SELECT * FROM table1");
         const QString queryStatement2 = QStringLiteral("SELECT * FROM table2");
 
-        QVERIFY(!QueryCache::query(queryStatement).has_value());
+        QVERIFY(!QueryCache::query(QSqlDatabase(), queryStatement).has_value());
         QueryCache::insert(QSqlDatabase(), queryStatement, QSqlQuery());
-        QVERIFY(QueryCache::query(queryStatement).has_value());
+        QVERIFY(QueryCache::query(QSqlDatabase(), queryStatement).has_value());
 
         auto thread = std::unique_ptr<QThread>(QThread::create([&]() {
-            QVERIFY(!QueryCache::query(queryStatement).has_value());
+            QVERIFY(!QueryCache::query(QSqlDatabase(), queryStatement).has_value());
 
-            QVERIFY(!QueryCache::query(queryStatement2).has_value());
+            QVERIFY(!QueryCache::query(QSqlDatabase(), queryStatement2).has_value());
             QueryCache::insert(QSqlDatabase(), queryStatement2, QSqlQuery());
-            QVERIFY(QueryCache::query(queryStatement2).has_value());
+            QVERIFY(QueryCache::query(QSqlDatabase(), queryStatement2).has_value());
         }));
         thread->start();
         thread->wait();
 
-        QVERIFY(!QueryCache::query(queryStatement2).has_value());
+        QVERIFY(!QueryCache::query(QSqlDatabase(), queryStatement2).has_value());
     }
 
     void testLRU()
@@ -64,9 +79,9 @@ private Q_SLOTS:
         QueryCache::insert(QSqlDatabase(), queryStatement, QSqlQuery());
 
         // The new query is inserted into the cache
-        QVERIFY(QueryCache::query(queryStatement).has_value());
+        QVERIFY(QueryCache::query(QSqlDatabase(), queryStatement).has_value());
         // The oldest query should have been evicted
-        QVERIFY(!QueryCache::query(QStringLiteral("SELECT * FROM table0")).has_value());
+        QVERIFY(!QueryCache::query(QSqlDatabase(), QStringLiteral("SELECT * FROM table0")).has_value());
     }
 };
 

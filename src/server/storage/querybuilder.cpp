@@ -509,7 +509,7 @@ bool QueryBuilder::exec()
     buildQuery(&statement);
 
 #ifndef QUERYBUILDER_UNITTEST
-    auto query = QueryCache::query(statement);
+    auto query = QueryCache::query(mDataStore->database(), statement);
     if (query) {
         mQuery = std::move(*query);
     } else {
