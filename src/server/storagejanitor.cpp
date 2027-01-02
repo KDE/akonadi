@@ -15,6 +15,7 @@
 #include "search/searchrequest.h"
 #include "storage/collectionstatistics.h"
 #include "storage/datastore.h"
+#include "storage/dbdeadlockcatcher.h"
 #include "storage/dbtype.h"
 #include "storage/query.h"
 #include "storage/selectquerybuilder.h"
@@ -147,7 +148,14 @@ void StorageJanitor::check() // implementation of `akonadictl fsck`
 
     for (const auto &[idx, task] : m_tasks | Views::enumerate(1)) {
         inform(QStringLiteral("%1/%2 %3").arg(idx, 2).arg(m_tasks.size()).arg(task.name));
-        std::invoke(task.func, this);
+        try {
+            DbDeadlockCatcher catcher([this, &task]() {
+                std::invoke(task.func, this);
+            });
+        } catch (const DbDeadlockException &e) {
+            qCCritical(AKONADISERVER_LOG) << "StorageJanitor task failed:" << task.name << e.what();
+            inform("The database is busy, skipping the rest of this check");
+        }
     }
 
     inform("Consistency check done.");
@@ -617,6 +625,7 @@ void StorageJanitor::verifyExternalParts()
         inform("Failed to query existing parts, skipping test");
         return;
     }
+    Part::List missingParts;
     while (qb.query().next()) {
         const auto filename = qb.query().value(0).toByteArray();
         const auto pimItemId = qb.query().value(1).value<Entity::Id>();
@@ -639,10 +648,15 @@ void StorageJanitor::verifyExternalParts()
             part.setData(QByteArray());
             part.setDatasize(0);
             part.setStorage(Part::Internal);
-            part.update(m_dataStore.get());
+            missingParts.push_back(part);
         }
     }
     qb.query().finish();
+
+    // SQLite refuses to write while reading if another connection has written in between
+    for (Part &part : missingParts) {
+        part.update(m_dataStore.get());
+    }
     inform(QLatin1StringView("Found ") + QString::number(usedFiles.size()) + QLatin1StringView(" external parts."));
 
     // see what's left and move it to lost+found
